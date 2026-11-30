@@ -10,7 +10,7 @@ Katherine Kehoe’s portfolio of applied AI and product development projects. Ea
 
 The e-commerce project is included as a Git submodule. It also has its own [project repository](https://github.com/kehoekatherine/ecommerce-sentiment-analysis) with training code, evaluations, and the application workflow. Clone this portfolio with `--recurse-submodules` to include its project files.
 
-SentimentIQ runs the original Colab notebook’s trained multilingual XLM-RoBERTa model in the browser. Its ONNX export achieved 91.09% accuracy on the reconstructed 1,437-review holdout.
+SentimentIQ runs the original Colab notebook’s trained multilingual XLM-RoBERTa model in the browser. Its ONNX export achieved 91.09% accuracy on the reconstructed 1,437-review holdout. The original notebook reported 92.14% for XLM-RoBERTa and 75.78% for the baseline.
 
 ## Website
 
