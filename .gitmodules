@@ -1,0 +1,4 @@
+[submodule "ecommerce-sentiment-analysis"]
+	path = ecommerce-sentiment-analysis
+	url = https://github.com/kehoekatherine/ecommerce-sentiment-analysis.git
+	branch = main

@@ -1,28 +1,28 @@
 # Project title
 
-## Business problem
-
-State the user, workflow, problem and decision the project supports. Include the research question and measurable hypothesis.
-
 ## Reviewer links
 
-- Repository:
-- Notebook or reproducibility instructions:
-- Live demo or walkthrough:
-- Model card and technical documentation:
+- Source repository
+- Research notebook and reproducibility instructions
+- Live application or demonstration
+- Model card and technical documentation
 
-## Methods and evaluation
+## Portfolio rubric
 
-Summarise the baseline, architecture, data provenance and licence, labelling method and holdout design. Record dataset/model versions, split sizes, hardware and runtime. Report measured results with the evaluation date and distinguish them from targets and illustrative results.
+Use every component in new Oxford AI portfolio projects. Mark pending evidence as pending and link to supporting material when it is available.
 
-## Responsible AI and deployment
+| Portfolio component | What it demonstrates | What to include |
+| --- | --- | --- |
+| Business problem | Product thinking | Define the user, workflow and decision the project supports. |
+| Market opportunity | Commercial understanding | Identify the audience, need, alternatives and evidence for demand. |
+| Research hypothesis | Scientific thinking | State a measurable hypothesis, baseline and evaluation design. |
+| Academic references | Research capability | Credit authors, methods, datasets and teaching materials using the required citation style. |
+| Solution architecture | Technical expertise | Document data flow, model provenance, inference, deployment and rollback. |
+| Working source code | Development capability | Link reproducible code, dependency versions, setup and checks. |
+| Model evaluation | AI and data science expertise | Record the holdout, metrics, per-group performance, uncertainty and limitations. |
+| Live application | Product execution | Link the current deployment and describe what is available. |
+| Responsible AI considerations | Governance and leadership | Record dataset licences, intended use, risks, privacy and human review. |
+| Business KPIs | Outcome-oriented product management | Define leading and lagging indicators, baselines and measurement methods. |
+| Future roadmap | Strategic thinking | Prioritise subsequent experiments, product work and release criteria. |
 
-Record intended use, failure modes, audience, privacy controls, access, inference cost and evaluation by relevant slices. Explain manual fallback, model promotion, rollback and monitoring.
-
-## Business evaluation
-
-Define leading and lagging indicators, measurement design and criteria for release. Identify follow-up experiments and limitations.
-
-## References
-
-Credit original tutorials, datasets, model authors and research using the programme’s required citation style. Confirm assessment publication and AI disclosure requirements. Verify links and remove restricted data, credentials and identifying excerpts before release.
+Confirm assessment publication and AI disclosure requirements, verify all reviewer links and check that material is cleared for release.

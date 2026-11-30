@@ -1,11 +1,17 @@
 # Oxford AI portfolio
 
-Katherine Kehoe’s portfolio of applied AI and product development projects.
+Katherine Kehoe’s portfolio of applied AI and product development projects. Each new project follows the [publication template](template/PROJECT.md) and belongs in this portfolio.
 
-- [E-commerce sentiment analysis](https://github.com/kehoekatherine/ecommerce-sentiment-analysis)
-- [Original Colab research notebook](https://colab.research.google.com/drive/1Q9W_kmUsiglc0ZrNsxUhGaNdMtlVKkhS)
-- [Reusable project publication template](template/PROJECT.md)
+## Projects
+
+| Project | Model source | Application |
+| --- | --- | --- |
+| [E-commerce sentiment analysis](ecommerce-sentiment-analysis) | [Original Google Colab notebook](https://colab.research.google.com/drive/1Q9W_kmUsiglc0ZrNsxUhGaNdMtlVKkhS) | [SentimentIQ](https://kehoekatherine.github.io/ecommerce-sentiment-analysis/) |
+
+The e-commerce project is included as a Git submodule. It also has its own [project repository](https://github.com/kehoekatherine/ecommerce-sentiment-analysis) with training code, evaluations, and the application workflow. Clone this portfolio with `--recurse-submodules` to include its project files.
+
+SentimentIQ will invoke the original Colab notebook’s trained multilingual XLM-RoBERTa model after its checkpoint is exported, validated and deployed. The site is public and predictions are pending the model release.
 
 ## Website
 
-The static site is in `docs/`. Preview it with `python -m http.server 8000 --directory docs`. After publishing the two repositories, set **Settings → Pages → Source → GitHub Actions** in each, then run their Pages workflows. The project workflow deploys the independent SentimentIQ app after repository checks. Confirm both public pages load and the links on the portfolio point to the published artifacts.
+[Visit the Oxford AI portfolio](https://kehoekatherine.github.io/oxford-ai-portfolio/). The static site source is in `docs/` and GitHub Actions deploys it to GitHub Pages.
