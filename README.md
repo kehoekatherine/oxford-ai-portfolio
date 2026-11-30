@@ -6,7 +6,7 @@ Katherine Kehoe’s portfolio of applied AI and product development projects. Ea
 
 | Project | Model source | Application |
 | --- | --- | --- |
-| [E-commerce sentiment analysis](ecommerce-sentiment-analysis) | [Original Google Colab notebook](https://colab.research.google.com/drive/1Q9W_kmUsiglc0ZrNsxUhGaNdMtlVKkhS) | [SentimentIQ](https://kehoekatherine.github.io/ecommerce-sentiment-analysis/) |
+| [E-commerce sentiment analysis](https://github.com/kehoekatherine/ecommerce-sentiment-analysis) | [Original Google Colab notebook](https://colab.research.google.com/drive/1Q9W_kmUsiglc0ZrNsxUhGaNdMtlVKkhS) | [SentimentIQ](https://kehoekatherine.github.io/ecommerce-sentiment-analysis/) |
 
 The e-commerce project is included as a Git submodule. It also has its own [project repository](https://github.com/kehoekatherine/ecommerce-sentiment-analysis) with training code, evaluations, and the application workflow. Clone this portfolio with `--recurse-submodules` to include its project files.
 
