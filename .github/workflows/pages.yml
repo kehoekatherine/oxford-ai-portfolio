@@ -53,7 +53,7 @@ jobs:
                 core.setOutput('page_url', deployment.page_url);
                 return;
               }
-              if (!['queued', 'in_progress', 'syncing', 'deploying', 'updating'].includes(data.status)) {
+              if (['deployment_failed', 'deployment_content_failed', 'deployment_cancelled', 'deployment_lost'].includes(data.status)) {
                 throw new Error('Pages deployment returned status ' + data.status);
               }
               await pause();
