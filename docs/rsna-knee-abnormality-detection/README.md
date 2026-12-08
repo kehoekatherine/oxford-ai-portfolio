@@ -16,6 +16,14 @@ The project helps AI students and portfolio reviewers understand how a detector 
 
 A small neural network can learn to identify an injected bright spot using two local contrast features. The constant-class baseline scores 50% on a balanced holdout. Using generator seed 512 for 160 training examples, model seed 932, 350 full-batch updates at learning rate 0.13 and a decision threshold of 0.5, the model correctly classified 100 of 100 examples in each class from a separate generator stream seeded at 811. Both splits share the same image generator, so the result measures performance under controlled synthetic conditions. Robustness across other generators, scanners or clinical populations remains unmeasured. The clinical examples have descriptive captions and no pixel-level reference masks for a localization score. A sensible next baseline is a threshold on peak contrast alone.
 
+### Split audit and stress test
+
+Training and test images used separate seeds. The evaluation script checks SHA-256 hashes of displayed pixel arrays and found zero exact training duplicates in either test split. Both tests are synthetic. The original holdout used the same generator settings and achieved 200/200. The shifted test used seed 913, a weaker injected spot, more noise, narrower shapes and tilt. The unchanged model scored 110/200 (55%), with 10/100 sensitivity for injected spots and 100/100 correct on the no-spot class. The balanced constant-class baseline scored 100/200. This tests generator sensitivity and provides no estimate of clinical performance.
+
+### External model for full MRI studies
+
+The authors of [RSNA v76](https://github.com/huanghoujing/kaggle_rsna2026_knee) report private leaderboard macro AUROC of 0.950 for 12 study-level findings. Their [inference instructions and notebook](https://github.com/huanghoujing/kaggle_rsna2026_knee/blob/reproduce/docs/submission.md) use multiple DICOM series per study and separately released weights. V76 is an external research model, and its reported benchmark is independent of this portfolio. The six published image exports lack the complete study series needed by that workflow. The browser review surfaces source-based anatomy and source findings, while the image algorithm provides a contrast overlay.
+
 ## Architecture and model card
 
 - **Synthetic reveal.** The 12 selectable grayscale knee phantoms vary in width, position, tilt and noise, and six contain an injected spot. The image feeds a local contrast filter. Peak contrast and the number of flagged locations feed a 2 → 6 → 1 network with tanh hidden units and a sigmoid head.

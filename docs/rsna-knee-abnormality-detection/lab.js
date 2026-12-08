@@ -54,7 +54,7 @@ class Network {
 }
 
 function phantom(size, label, random, anatomy = {}) {
-  const { shift = 0, tilt = 0, width = 1 } = anatomy;
+  const { shift = 0, tilt = 0, width = 1, spotStrength = 141, noise = 17 } = anatomy;
   const spotX = .35 + random() * .3;
   const spotY = .38 + random() * .25;
   return Float32Array.from({ length: size ** 2 }, (_, index) => {
@@ -66,8 +66,8 @@ function phantom(size, label, random, anatomy = {}) {
     const bone = Math.min(femur, tibia);
     const tissue = 12 + 46 * Math.exp(-ellipse(.5, .5, .33, .42));
     const rim = 46 * Math.exp(-((bone - 1) ** 2) / .047);
-    const spot = label * 141 * Math.exp(-ellipse(spotX, spotY, .039, .039));
-    return tissue + 51 * Math.exp(-bone * 1.7) + rim + spot + 17 * random();
+    const spot = label * spotStrength * Math.exp(-ellipse(spotX, spotY, .039, .039));
+    return tissue + 51 * Math.exp(-bone * 1.7) + rim + spot + noise * random();
   });
 }
 
