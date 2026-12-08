@@ -11,9 +11,9 @@
 </head>
 <body><main>
 <nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/rsna-knee-abnormality-detection">Source and case study</a></nav>
-<header class="hero"><p>KAGGLE COMPETITION</p><h1>RSNA Knee<br>Abnormality Detection</h1><p>Study-level MRI findings and evaluation for the pretrained Kaggle v76 model.</p></header>
+<header class="hero"><p>KAGGLE COMPETITION</p><h1>RSNA Knee<br>Abnormality Detection</h1><p>Results from a 58-exam evaluation of the pretrained L34 model against RSNA expert labels.</p></header>
 <section aria-labelledby="study-title" id="pretrained-review">
-<h2 id="study-title">How well does v76 detect knee abnormalities?</h2>
+<h2 id="study-title">How well did L34 agree with RSNA experts?</h2>
 <div class="panel evaluation" id="gold58-results"><h3>L34 results against RSNA expert labels</h3><p><strong>90.2% test finding accuracy (368/408)</strong> · <strong>0.957 test macro AUROC</strong> · 34 test exams.</p><p>At the frozen 0.45 threshold, L34 correctly classified 368 of 408 finding decisions on 34 test exams. It missed 28 expert-positive findings and raised 12 false alarms. Balanced accuracy was 87.8%, a 0.7 percentage-point gain over the fixed 0.50 threshold. Training accuracy for the pretrained weights was unavailable. The fitting row measures the threshold fitted on those same 12 exams.</p><table class="study-scores"><thead><tr><th scope="col">Split</th><th scope="col">Exams</th><th scope="col">Accuracy</th><th scope="col">Balanced accuracy</th><th scope="col">Macro AUROC</th><th scope="col">Misses</th><th scope="col">False alarms</th></tr></thead><tbody><tr><th scope="row">Threshold fitting</th><td>12</td><td>88.2%</td><td>86.6%</td><td>0.929</td><td>11</td><td>6</td></tr>
 <tr><th scope="row">Validation</th><td>12</td><td>85.4%</td><td>82.7%</td><td>0.907</td><td>11</td><td>10</td></tr>
 <tr><th scope="row">Test</th><td>34</td><td>90.2%</td><td>87.8%</td><td>0.957</td><td>28</td><td>12</td></tr></tbody></table><p class="note">Validation AUROC averages 11 findings with both positive and negative examples. The fitting and test splits cover all 12.</p><details><summary>See all 12 findings on the test exams</summary><table class="study-scores"><thead><tr><th scope="col">Finding</th><th scope="col">Expert positives</th><th scope="col">Misses</th><th scope="col">False alarms</th><th scope="col">AUROC</th></tr></thead><tbody><tr><th scope="row">ACL</th><td>9</td><td>1</td><td>0</td><td>1.000</td></tr>
@@ -27,8 +27,8 @@
 <tr><th scope="row">Synovitis</th><td>20</td><td>4</td><td>1</td><td>0.921</td></tr>
 <tr><th scope="row">Baker’s cyst</th><td>7</td><td>0</td><td>1</td><td>0.974</td></tr>
 <tr><th scope="row">Bone contusion</th><td>10</td><td>0</td><td>1</td><td>0.996</td></tr>
-<tr><th scope="row">Fracture</th><td>8</td><td>2</td><td>0</td><td>0.942</td></tr></tbody></table><p>Lateral meniscal tears accounted for the most misses (8 of 14). Effusion accounted for the most false alarms (7). The model missed 2 of 8 fractures and flagged 1 false bone contusion.</p></details><p>MRI slices, expert labels and case-level scores remain in the private Kaggle notebook.</p><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/blob/main/docs/rsna-knee-abnormality-detection/expert-evaluation/rsna-gold58-l34.ipynb">Open the reproducible evaluation notebook</a></div>
-<div class="panel study-review">
+<tr><th scope="row">Fracture</th><td>8</td><td>2</td><td>0</td><td>0.942</td></tr></tbody></table><p>Lateral meniscal tears accounted for the most misses (8 of 14). Effusion accounted for the most false alarms (7). The model missed 2 of 8 fractures and flagged 1 false bone contusion.</p></details><p>MRI slices, expert labels and case-level scores are available to authorised viewers in the <a href="https://www.kaggle.com/code/katherinekehoe/rsna-gold-58-expert-evaluation/notebook?scriptVersionId=379916867">private Kaggle run</a>.</p><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/blob/main/docs/rsna-knee-abnormality-detection/expert-evaluation/rsna-gold58-l34.ipynb">Open the reproducible evaluation notebook</a></div>
+<div class="panel study-review" id="v76-examples">
 <h3>Published v76 example scores</h3>
 <p>The three public examples have model scores but no expert labels. They show which findings v76 prioritised. Whether those findings match an expert assessment remains unknown.</p>
 <div class="toolbar" id="study-toolbar" hidden>
@@ -69,7 +69,7 @@
 </section>
 <section aria-labelledby="reveal-title">
 <h2 id="reveal-title">Published MRI teaching cases</h2>
-<p>Explore the published findings and anatomy for each image. These are teaching images with source captions. <a href="#pretrained-review">View v76 study predictions</a>.</p>
+<p>Explore the published findings and anatomy for each image. These are teaching images with source captions. <a href="#v76-examples">View v76 study predictions</a>.</p>
 <div class="panel" id="mri-review">
 <div class="toolbar"><label>Case <select id="cases"></select></label><button id="sample">Next sample</button></div>
 <div class="viewer review-viewer">
