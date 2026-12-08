@@ -46,3 +46,10 @@ blockquote { border-inline-start: 3px solid #214f4c; margin-inline: 0; padding-i
 .study-scores { border-collapse: collapse; width: 100%; text-align: left; font-variant-numeric: tabular-nums; }
 .study-scores th, .study-scores td { padding: .45rem; border-bottom: 1px solid #b7cdc2; }
 .study-scores tbody th { font-weight: normal; }
+
+.study-conclusion { margin: 1rem 0; padding: 1rem; border-left: .25rem solid #214f4c; background: #f8faf7; }
+.study-conclusion p { margin: .35rem 0 0; }
+.study-actions, .study-import { margin-top: 1rem; }
+.study-import summary { cursor: pointer; color: #205352; font-weight: 600; }
+.study-scores small { font-weight: normal; }
+.study-scores td { font-variant-numeric: tabular-nums; }

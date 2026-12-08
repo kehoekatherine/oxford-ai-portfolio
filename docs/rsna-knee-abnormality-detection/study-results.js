@@ -54,6 +54,21 @@ function readStudyCsv(text, reference = false) {
   return studies;
 }
 
+function compareFindings(scores, reference) {
+  const rows = findings.map(([, name], index) => {
+    const score = scores[index];
+    const label = reference?.[index] ?? null;
+    return { name, score, label, difference: label === null ? null : Math.abs(score - label) };
+  });
+  const ranked = [...rows].sort((a, b) => b.score - a.score);
+  const matched = rows.filter(row => row.label !== null).sort((a, b) => b.difference - a.difference);
+  const unmatched = ranked.filter(row => row.label === null);
+  const brier = matched.length
+    ? matched.reduce((sum, row) => sum + row.difference ** 2, 0) / matched.length
+    : null;
+  return { ranked, matched, unmatched, brier };
+}
+
 function initialiseStudyReview() {
   const $ = id => document.getElementById(id);
   const picker = $("study-choice");
@@ -68,26 +83,29 @@ function initialiseStudyReview() {
     $("study-table").hidden = !scores;
     if (!scores) return;
     const reference = published ? undefined : references.get(picker.value);
-    let compared = 0;
-    let squaredError = 0;
-    findings.forEach(([, name], index) => {
-      const score = scores[index];
-      const label = reference?.[index] ?? null;
+    const { ranked, matched, unmatched, brier } = compareFindings(scores, reference);
+    const scoreLabel = row => `${row.name} (${row.score.toFixed(3)})`;
+    $("study-verdict").textContent = matched.length
+      ? `Expert comparison available for ${matched.length} of 12 findings`
+      : "Expert agreement cannot be determined";
+    $("study-summary").textContent = matched.length
+      ? `Mean squared difference (Brier score): ${brier.toFixed(3)} across matched labels. Lower is closer. Expert labels are scored as 1 for present and 0 for absent.`
+      : published ? "No expert reference was published for this example." : "No expert findings matched this study. Load labels with the same StudyInstanceUID to compare.";
+    const largest = matched[0];
+    $("study-highlights").textContent = largest
+      ? `Largest difference: ${scoreLabel(largest)}. Expert: ${largest.label ? "present" : "absent"}. Difference: ${largest.difference.toFixed(3)}.`
+      : `Highest model scores: ${ranked.slice(0, 2).map(scoreLabel).join(" and ")}.`;
+
+    for (const { name, score, label, difference } of [...matched, ...unmatched]) {
       const row = results.insertRow();
       const heading = document.createElement("th");
       heading.scope = "row";
       heading.textContent = name;
       row.append(heading);
       row.insertCell().textContent = score.toFixed(3);
-      row.insertCell().textContent = label === null ? "—" : label ? "Present" : "Absent";
-      if (label !== null) {
-        compared++;
-        squaredError += (score - label) ** 2;
-      }
-    });
-    $("study-summary").textContent = compared
-      ? `Compared ${compared} of 12 findings. Mean squared probability error (Brier score): ${(squaredError / compared).toFixed(3)}. Lower is better.`
-      : "Reference labels are unavailable for this study.";
+      row.insertCell().textContent = label === null ? "Unavailable" : label ? "Present" : "Absent";
+      row.insertCell().textContent = difference === null ? "—" : difference.toFixed(3);
+    }
   }
 
   function showStudies(data, fromPublishedSource = false) {
@@ -132,6 +150,7 @@ function initialiseStudyReview() {
   connect("study-predictions", "prediction-status", false);
   connect("study-reference", "reference-status", true);
   picker.onchange = render;
+  $("study-published").click();
   $("study-next").onclick = () => {
     picker.selectedIndex = (picker.selectedIndex + 1) % picker.options.length;
     render();
@@ -139,4 +158,4 @@ function initialiseStudyReview() {
 }
 
 if (typeof document !== "undefined") initialiseStudyReview();
-if (typeof module !== "undefined") module.exports = { readStudyCsv, publishedScores };
+if (typeof module !== "undefined") module.exports = { readStudyCsv, publishedScores, compareFindings };
