@@ -31,3 +31,13 @@ blockquote { border-inline-start: 3px solid #214f4c; margin-inline: 0; padding-i
 .legend { display: flex; justify-content: space-between; border-top: .35rem solid transparent; border-image: linear-gradient(90deg, #df984b, #f7f5ec, #4e97bc) 1; font-size: .78rem; margin: .65rem 0 .45rem; }
 @media (max-width: 780px) { .sim-layout { grid-template-columns: minmax(105px, 1fr) minmax(0, 3fr); } .sim-output { grid-column: 2; } }
 @media (max-width: 510px) { .sim-layout { grid-template-columns: 1fr; } .sim-output { grid-column: auto; } }
+
+.mri-review { padding-top: 2rem; }
+.mri-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+.mri-grid figure { margin: 0; padding: 1rem; border: 1px solid #c3d1c8; border-radius: .7rem; background: #e4ece6; }
+.mri-grid h4 { margin: 0 0 .45rem; }
+.mri-grid img { width: 100%; height: 17rem; object-fit: contain; display: block; border-radius: .35rem; background: #162222; color: #fff; }
+.mri-grid .mri-wide { grid-column: 1 / -1; }
+.mri-grid .mri-wide img { height: auto; min-height: 8rem; }
+.mri-grid summary { cursor: pointer; color: #205352; margin-top: .6rem; font-weight: 600; }
+.mri-grid details p { margin: .5rem 0 0; }

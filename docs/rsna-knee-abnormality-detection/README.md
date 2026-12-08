@@ -21,9 +21,20 @@ A small neural network can learn to identify an injected bright spot using two l
 
 Open index.html in a modern browser from a checkout. Choose a case from Blind sample or use Next sample, then select Run detector and Reveal sample label. Upload a photo and rerun the detector to inspect local contrast. In the simulation, use Step for one mini-batch or Play for continuous training. Run `node --check lab.js` to check JavaScript syntax.
 
+## Published MRI review cases
+
+The live demonstration includes six Creative Commons–licensed images from Wikimedia Commons. Findings are paraphrased from each source and revealed on demand. Original images may include annotations. Cases 3 and 4 come from the same study. The images are teaching examples and are excluded from training and evaluation.
+
+- [MRI case 1](https://commons.wikimedia.org/wiki/File:MRT_ACL_PCL_01.jpg) by Marios G. Lykissas, George I. Mataliotakis, Nikolaos Paschos, Christos Panovrakos, Alexandros E. Beris and Christos D. Papageorgiou, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+- [MRI case 2](https://commons.wikimedia.org/wiki/File:MRI_meniscus_tear.jpg) by Ciernik M, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- [MRI case 3](https://commons.wikimedia.org/wiki/File:MRT_VKB-Riss_T1.jpg) by Hellerhoff, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [MRI case 4](https://commons.wikimedia.org/wiki/File:MRT_Bakerzyste.jpg) by Hellerhoff, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [MRI case 5](https://commons.wikimedia.org/wiki/File:Meniscofemorale_Baender_MRT_Haemarthros_Pseudotear.png) by Hellerhoff, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- [MRI case 6](https://commons.wikimedia.org/wiki/File:Unhappy_triad_und_Kontusion_dorsolateral_-_MRT_PDW_SPIR_sag_cor_sag_sag_001.jpg) by Hellerhoff, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
 ## Responsible AI
 
-Data and model weights are generated locally. Uploaded files stay in the browser tab. Bright regions can arise from lighting, edges and texture. The demo has no clinical validation and should be used only for education. The project contains no competition DICOMs, reports, patient images, trained competition weights or leaderboard results.
+Data and model weights are generated locally. Uploaded files stay in the browser tab. Bright regions can arise from lighting, edges and texture. The demo has no clinical validation and should be used only for education. The project contains no competition DICOMs, reports, trained competition weights or leaderboard results.
 
 ## KPIs and roadmap
 
