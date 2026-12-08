@@ -1,0 +1,17 @@
+.hero { padding-bottom: 1rem; }
+section { max-width: none; }
+section > p, blockquote { max-width: 75ch; }
+.panel { background: #e4ece6; border: 1px solid #c3d1c8; border-radius: 1rem; padding: clamp(1rem, 4vw, 2rem); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+button, select { font: inherit; border: 1px solid #214f4c; border-radius: .45rem; padding: .4rem .8rem; }
+button { background: #214f4c; color: white; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+.upload { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+input[type=file] { max-width: 100%; }
+.viewer, .simulation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 640px; margin: 1rem 0; }
+canvas { width: 100%; max-width: 288px; height: auto; background: #172426; border-radius: .5rem; display: block; }
+h3 { margin: 0 0 .5rem; }
+.note { font-size: .9rem; }
+#result { min-height: 3em; }
+blockquote { border-inline-start: 3px solid #214f4c; margin-inline: 0; padding-inline-start: 1rem; }
+@media (max-width: 510px) { .viewer, .simulation { grid-template-columns: 1fr; } }

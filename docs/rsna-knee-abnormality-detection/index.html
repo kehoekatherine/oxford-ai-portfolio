@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaggle Competition: RSNA Knee Abnormality Detection</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="lab.css">
+<script defer src="lab.js"></script>
+</head>
+<body><main>
+<nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/rsna-knee-abnormality-detection">Source and case study</a></nav>
+<header class="hero"><p>KAGGLE COMPETITION</p><h1>RSNA Knee<br>Abnormality Detection</h1><p>An interactive study in image anomalies and neural network learning.</p></header>
+<section aria-labelledby="reveal-title">
+<h2 id="reveal-title">Test reveal</h2>
+<p>Try a blind synthetic case, run the detector, then reveal whether a bright spot was added. Or upload a knee photo to inspect unusually bright pixel regions. Photo results describe image contrast only. For example, a reflection or lighting change can trigger the overlay.</p>
+<div class="panel">
+<div class="toolbar"><button id="sample">New blind sample</button><label class="upload">Upload knee image <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<div class="viewer">
+<div><h3>Input image</h3><canvas id="input" width="288" height="288" role="img" aria-label="Image being inspected"></canvas></div>
+<div><h3>Pixel contrast overlay</h3><canvas id="overlay" width="288" height="288" role="img" aria-label="Image with amber markers on unusually bright regions"></canvas></div>
+</div>
+<div class="toolbar"><button id="detect">Run detector</button><button id="reveal" disabled>Reveal sample label</button></div>
+<p id="result" role="status"></p>
+<p class="note">PNG, JPEG or WebP up to 10 MB. Images are processed in this tab. This educational demo is unsuitable for medical decisions.</p>
+</div>
+</section>
+<section aria-labelledby="sim-title">
+<h2 id="sim-title">Neural network in action</h2>
+<p>Train a small tanh network to separate points inside and outside a circle. The background shows its predictions. Toggle the held-out points to see how well the boundary generalises.</p>
+<div class="panel">
+<div class="toolbar"><button id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button><label>Learning rate <select id="rate"><option>0.01</option><option selected>0.03</option><option>0.1</option><option>0.3</option></select></label><label><input id="test" type="checkbox"> Show holdout</label></div>
+<div class="simulation"><canvas id="plot" width="288" height="288" role="img" aria-label="Decision surface for the circle classification exercise"></canvas><div><h3>Network</h3><p>x, y → 4 → 5 → 7 → 2 → probability</p><p id="metrics"></p><p class="note">Blue means inside the circle. Amber means outside. The network trains with batches of 18 and uses 20% of points for training.</p></div></div>
+</div>
+</section>
+<section aria-labelledby="sources"><h2 id="sources">Sources</h2>
+<p>The <a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview">RSNA Kaggle challenge</a> uses complete knee MRI studies to predict 12 findings. The <a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data">data guide</a> describes the DICOM series and radiology reports.</p>
+<blockquote>“We’ve open sourced it on <a href="https://github.com/tensorflow/playground"><strong>GitHub</strong></a> with the hope that it can make neural networks a little more accessible and easier to learn. You’re free to use it in any way that follows our <a href="https://github.com/tensorflow/playground/blob/master/LICENSE"><strong>Apache License</strong></a>. And if you have any suggestions for additions or changes, please <a href="https://github.com/tensorflow/playground/issues"><strong>let us know</strong></a>.”</blockquote>
+<p>— Daniel Smilkov and Shan Carter, <a href="https://playground.tensorflow.org/#activation=tanh&amp;batchSize=18&amp;dataset=circle&amp;learningRate=0.03&amp;networkShape=4,5,7,2&amp;percTrainData=20">TensorFlow Playground</a>. This project implements its own training code.</p>
+</section>
+</main></body></html>

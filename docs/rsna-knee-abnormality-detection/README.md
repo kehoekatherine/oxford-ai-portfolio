@@ -1,0 +1,35 @@
+# Kaggle Competition: RSNA Knee Abnormality Detection
+
+[Live demonstration](https://kehoekatherine.github.io/oxford-ai-portfolio/rsna-knee-abnormality-detection/) · [Source](lab.js) · [Kaggle overview](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview) · [Kaggle data guide](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data)
+
+## Business problem and opportunity
+
+The project helps AI students and portfolio reviewers understand how a detector can learn a signal and how easily that signal can depend on the data source. A learner can compare a blind synthetic case, an uploaded photo and a live classification simulation in a single browser session. The RSNA challenge provides the research context. Demand and commercial applicability have yet to be measured.
+
+## Hypothesis and evaluation
+
+A small neural network can learn to identify an injected bright spot using two local contrast features. The constant-class baseline scores 50% on a balanced holdout. Using generator seed 512 for 160 training examples, model seed 932, 350 full-batch updates at learning rate 0.13 and a decision threshold of 0.5, the model correctly classified 100 of 100 examples in each class from a separate generator stream seeded at 811. Both splits share the same image generator, so the result measures performance under controlled synthetic conditions. A sensible next baseline is a threshold on peak contrast alone.
+
+## Architecture and model card
+
+- **Synthetic reveal.** A procedural grayscale knee phantom, optionally with an injected spot, feeds a local contrast filter. Peak contrast and the number of flagged locations feed a 2 → 6 → 1 network with tanh hidden units and a sigmoid head.
+- **Photo upload.** The browser decodes PNG, JPEG or WebP and resizes it into a 72 × 72 image. The detector highlights pixels whose local brightness contrast exceeds the fixed threshold. The synthetic classifier is reserved for generated samples.
+- **Learning simulation.** A separate 2 → 4 → 5 → 7 → 2 → 1 network trains on a circle classification task. The interface shows the decision surface and binary cross-entropy on separate training and holdout points.
+- **Deployment.** Static HTML, CSS and JavaScript run without dependencies or a backend. GitHub Pages serves the portfolio's docs directory. Revert the publishing commit and redeploy to roll back.
+
+## Reproduce locally
+
+Open index.html in a modern browser from a checkout. Use New blind sample, Run detector and Reveal sample label in that order. Upload a photo and rerun the detector to inspect local contrast. In the simulation, use Step for one mini-batch or Play for continuous training. Run `node --check lab.js` to check JavaScript syntax.
+
+## Responsible AI
+
+Data and model weights are generated locally. Uploaded files stay in the browser tab. Bright regions can arise from lighting, edges and texture. The demo has no clinical validation and should be used only for education. The project contains no competition DICOMs, reports, patient images, trained competition weights or leaderboard results.
+
+## KPIs and roadmap
+
+Measure blind-case reveal completion and whether learners can explain the difference between pixel contrast and an MRI finding after using the demo. Establish a baseline in a moderated learner pilot. For a competition baseline, obtain authorised access, build a study-level DICOM preprocessing pipeline, train 12-label outputs, evaluate with patient- or study-grouped splits and test calibration and per-finding performance before considering deployment.
+
+## References
+
+- Radiological Society of North America. [RSNA Knee Abnormality Detection AI Challenge (2026)](https://www.rsna.org/artificial-intelligence/ai-image-challenge/knee-mri-ai-challenge).
+- Daniel Smilkov and Shan Carter. [TensorFlow Playground](https://playground.tensorflow.org/). The [upstream source](https://github.com/tensorflow/playground) is available under the [Apache License 2.0](https://github.com/tensorflow/playground/blob/master/LICENSE). This demo uses its own implementation of the training simulation.
