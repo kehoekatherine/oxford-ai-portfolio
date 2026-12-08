@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neural Network Simulator | Oxford AI Portfolio</title>
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="simulator.css">
-<script defer src="simulator.js"></script>
+<link rel="stylesheet" href="simulator.css?v=2">
+<script defer src="simulator.js?v=2"></script>
 </head>
 <body><main>
 <nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/neural-network-simulator">Source and case study</a></nav>
@@ -15,7 +15,7 @@
 <h2 id="sim-title">Neural network in action</h2>
 <p>Train a tanh network and watch the neurons and their connections change. Compare the circle and XOR datasets, or toggle the holdout to check how well the decision boundary generalises.</p>
 <div class="panel simulator">
-<div class="toolbar sim-toolbar"><button id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button><label>Learning rate <select id="rate"><option>0.01</option><option selected>0.03</option><option>0.1</option><option>0.3</option></select></label><span id="steps">Batch steps 0</span></div>
+<div class="toolbar sim-toolbar"><button id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button><label>Learning rate <select id="rate"><option>0.01</option><option selected>0.03</option><option>0.1</option><option>0.3</option></select></label><label>Loss function <select id="objective"><option value="cross-entropy">Cross-entropy</option><option value="mse">Mean squared error</option></select></label><span id="steps">Batch steps 0</span></div>
 <div class="sim-layout">
 <div class="sim-data">
 <h3>Data</h3>
@@ -27,14 +27,19 @@
 </div>
 <div class="sim-network">
 <h3>Features and hidden layers</h3>
-<p class="layer-shape">x, y → 4 → 5 → 7 → 2 → output</p>
+<div class="architecture-controls">
+<label>Hidden layers <select id="layers"><option>0</option><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+<div id="width-controls" class="width-controls" aria-label="Neurons per hidden layer"></div>
+</div>
+<p class="layer-shape" id="layer-shape"></p>
+<p class="note">Changes to architecture, loss function or label noise restart training. If Play is active, the new run starts automatically.</p>
 <div class="network-scroll"><canvas id="network" width="680" height="414" role="img" aria-label="Live activation maps for the input features and four hidden layers, with weighted connections"></canvas></div>
 <p class="note">Tiles show how each neuron responds across the input space. Blue connections carry positive weights. Amber connections carry negative weights. Thicker lines indicate larger weights.</p>
 </div>
 <div class="sim-output">
 <h3>Output</h3>
-<p id="metrics"></p>
-<canvas id="loss" width="288" height="66" role="img" aria-label="Training and holdout loss curves"></canvas>
+<p id="metrics"></p><p id="classification-error" class="note"></p>
+<canvas id="loss" width="288" height="66" role="img" aria-label="Training and holdout loss curves"></canvas><p class="loss-key"><span>Training loss</span><span>Holdout loss</span></p>
 <canvas id="plot" width="288" height="288" role="img" aria-label="Decision surface for the classification exercise"></canvas>
 <div class="legend"><span>Class 0</span><span>Class 1</span></div>
 <label><input id="test" type="checkbox"> Show holdout</label>

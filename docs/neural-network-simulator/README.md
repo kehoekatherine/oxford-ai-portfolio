@@ -8,7 +8,7 @@ The simulator helps learners investigate how a classifier’s decision boundary 
 
 ## Model and evaluation
 
-The browser generates 450 seeded points for a circle or XOR classification problem. The default training share is 20%. The rest form the holdout. A feed-forward network uses hidden layers of 4, 5, 7 and 2 tanh units, a sigmoid output, and mini-batch gradient descent. The interface visualises activations, signed connection weights, the decision surface, and the two losses. Data and labels are generated in the browser, with an optional label-noise control.
+The browser generates 450 seeded points for a circle or XOR classification problem. The default training share is 20%. The rest form the holdout. A feed-forward network supports zero to five hidden layers, one to eight tanh units per layer, a sigmoid output, and mini-batch gradient descent. The default hidden widths are 4, 5, 7 and 2. Choose cross-entropy or mean squared error. The simulator also reports the percentage of misclassified points at a 0.5 score threshold. The interface visualises activations, signed connection weights, the decision surface, and the two losses. Data and labels are generated in the browser, with an optional label-noise control.
 
 ## Reproduce and use
 

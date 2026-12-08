@@ -7,6 +7,17 @@ function randomGenerator(seed) {
   };
 }
 
+const objectives = {
+  "cross-entropy": {
+    value: (score, label) => -Math.log(Math.max(1e-8, label ? score : 1 - score)),
+    delta: (score, label) => score - label
+  },
+  mse: {
+    value: (score, label) => (score - label) ** 2,
+    delta: (score, label) => 2 * (score - label) * score * (1 - score)
+  }
+};
+
 class Network {
   constructor(shape, seed) {
     const random = randomGenerator(seed);
@@ -32,11 +43,11 @@ class Network {
     return this.forward(input).at(-1)[0];
   }
 
-  train(batch, rate) {
+  train(batch, rate, objective) {
     const gradients = this.layers.map(layer => layer.map(weights => weights.map(() => 0)));
     for (const { input, label } of batch) {
       const activations = this.forward(input);
-      let delta = [activations.at(-1)[0] - label];
+      let delta = [objective.delta(activations.at(-1)[0], label)];
       for (let layer = this.layers.length - 1; layer >= 0; layer--) {
         const previous = activations[layer];
         delta.forEach((error, neuron) => {
@@ -60,12 +71,33 @@ function startSimulation($) {
   surface.width = surface.height = resolution;
   const surfaceContext = surface.getContext("2d");
   const frame = surfaceContext.createImageData(resolution, resolution);
-  const graph = $("network").getContext("2d");
+  const graphCanvas = $("network");
+  const graph = graphCanvas.getContext("2d");
   const historyPlot = $("loss").getContext("2d");
   const tileSize = 26;
   const tile = graph.createImageData(tileSize, tileSize);
   let seed = 748;
-  let training, holdout, network, step, timer, batchRandom, history;
+  let training, holdout, network, step, timer, batchRandom, history, objective;
+  const widths = [4, 5, 7, 2, 4];
+
+  function renderWidthControls() {
+    const controls = $("width-controls");
+    controls.replaceChildren();
+    const count = Number($("layers").value);
+    for (let layer = 0; layer < count; layer++) {
+      const label = document.createElement("label");
+      label.textContent = `Layer ${layer + 1} neurons`;
+      const select = document.createElement("select");
+      for (let width = 1; width <= 8; width++) select.append(new Option(width, width));
+      select.value = String(widths[layer]);
+      select.onchange = () => {
+        widths[layer] = Number(select.value);
+        restart();
+      };
+      label.append(select);
+      controls.append(label);
+    }
+  }
 
   function generate() {
     const random = randomGenerator(seed);
@@ -88,15 +120,14 @@ function startSimulation($) {
   }
 
   function drawNetwork() {
-    graph.clearRect(0, 0, 680, 414);
-    const widths = [2, ...network.layers.map(layer => layer.length)];
-    const nodes = widths.map((count, layer) => Array.from({ length: count }, (_, n) =>
+    graph.clearRect(0, 0, graphCanvas.width, graphCanvas.height);
+    const columnWidths = [2, ...network.layers.map(layer => layer.length)];
+    const nodes = columnWidths.map((count, layer) => Array.from({ length: count }, (_, n) =>
       ({ x: 19 + layer * 124, y: 45 + n * 50 })));
     graph.font = "15px system-ui";
     graph.fillStyle = "#1b2c32";
-    for (const [index, title] of ["Features", "Layer 1", "Layer 2", "Layer 3", "Layer 4", "Output"].entries()) {
-      graph.fillText(title, nodes[index][0].x, 23);
-    }
+    const titles = ["Features", ...nodes.slice(1, -1).map((_, index) => `Layer ${index + 1}`), "Output"];
+    titles.forEach((title, index) => graph.fillText(title, nodes[index][0].x, 23));
 
     for (const [layer, weights] of network.layers.entries()) {
       weights.forEach((neuron, target) => {
@@ -133,7 +164,7 @@ function startSimulation($) {
 
   function drawLoss() {
     historyPlot.clearRect(0, 0, 288, 66);
-    const ceiling = Math.max(.8, ...history.flat());
+    const ceiling = Math.max(.05, ...history.flat()) * 1.05;
     historyPlot.lineWidth = 2;
     for (const [index, stroke] of ["#256a8a", "#a85819"].entries()) {
       historyPlot.strokeStyle = stroke;
@@ -148,11 +179,15 @@ function startSimulation($) {
     }
   }
 
-  function loss(data) {
-    return data.reduce((sum, point) => {
-      const score = network.predict(point.input);
-      return sum - Math.log(Math.max(1e-8, point.label ? score : 1 - score));
-    }, 0) / data.length;
+  function measure(data) {
+    let loss = 0;
+    let wrong = 0;
+    for (const { input, label } of data) {
+      const score = network.predict(input);
+      loss += objective.value(score, label);
+      wrong += Number(Number(score >= .5) !== label);
+    }
+    return { loss: loss / data.length, error: 100 * wrong / data.length };
   }
 
   function draw() {
@@ -174,13 +209,15 @@ function startSimulation($) {
       context.strokeStyle = "#fff";
       context.stroke();
     }
-    const losses = [loss(training), loss(holdout)];
+    const [trainMetrics, holdoutMetrics] = [measure(training), measure(holdout)];
+    const losses = [trainMetrics.loss, holdoutMetrics.loss];
     if (history.at(-1)?.step !== step) {
       history.push(Object.assign(losses, { step }));
       if (history.length > 150) history.shift();
     }
     $("steps").textContent = `Batch steps ${step}`;
     $("metrics").textContent = `Training loss ${losses[0].toFixed(3)} · Holdout loss ${losses[1].toFixed(3)}`;
+    $("classification-error").textContent = `Misclassified at 0.5: training ${trainMetrics.error.toFixed(1)}% · holdout ${holdoutMetrics.error.toFixed(1)}%`;
     drawNetwork();
     drawLoss();
   }
@@ -188,7 +225,7 @@ function startSimulation($) {
   function advance(steps) {
     for (let i = 0; i < steps; i++) {
       const batch = Array.from({ length: Number($("batch").value) }, () => training[Math.floor(batchRandom() * training.length)]);
-      network.train(batch, Number($("rate").value));
+      network.train(batch, Number($("rate").value), objective);
       step++;
     }
     draw();
@@ -202,7 +239,14 @@ function startSimulation($) {
 
   function reset() {
     pause();
-    network = new Network([2, 4, 5, 7, 2, 1], 40511);
+    const hidden = widths.slice(0, Number($("layers").value));
+    const shape = [2, ...hidden, 1];
+    objective = objectives[$("objective").value];
+    network = new Network(shape, 40511);
+    graphCanvas.width = 77 + (shape.length - 1) * 124;
+    graphCanvas.height = 30 + Math.max(...shape) * 50;
+    graphCanvas.style.maxWidth = `${graphCanvas.width}px`;
+    $("layer-shape").textContent = ["x, y", ...hidden, "output"].join(" → ");
     batchRandom = randomGenerator(469);
     step = 0;
     history = [];
@@ -210,25 +254,36 @@ function startSimulation($) {
     draw();
   }
 
-  $("play").onclick = () => {
-    if (timer) {
-      pause();
-      return;
-    }
+  function play() {
     timer = setInterval(() => advance(20), 120);
     $("play").textContent = "Pause";
+  }
+
+  function restart() {
+    const wasPlaying = timer !== undefined;
+    reset();
+    if (wasPlaying) play();
+  }
+
+  $("play").onclick = () => { if (timer !== undefined) pause(); else play(); };
+  $("layers").onchange = () => {
+    renderWidthControls();
+    restart();
   };
+  $("objective").onchange = restart;
   $("step").onclick = () => { pause(); advance(1); };
   $("reset").onclick = reset;
   $("test").onchange = draw;
   $("discrete").onchange = draw;
-  $("dataset").onchange = reset;
+  $("dataset").onchange = restart;
   for (const [id, suffix] of [["share", "%"], ["noise", "%"], ["batch", ""]]) {
     $(id).oninput = () => { $(id + "-value").textContent = $(id).value + suffix; };
-    if (id !== "batch") $(id).onchange = reset;
+    if (id !== "batch") $(id).onchange = restart;
   }
-  $("regenerate").onclick = () => { seed++; reset(); };
+  $("regenerate").onclick = () => { seed++; restart(); };
+  renderWidthControls();
   reset();
 }
 
-startSimulation(id => document.getElementById(id));
+if (typeof document !== "undefined") startSimulation(id => document.getElementById(id));
+if (typeof module !== "undefined") module.exports = { Network, objectives };

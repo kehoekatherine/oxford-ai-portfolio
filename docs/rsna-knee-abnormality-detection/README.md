@@ -27,6 +27,8 @@ v76 is the published 26.4-million-parameter RSNA submission. It uses a RadImageN
 | Three public example exams | Twelve scores per study | Original v76 notebook output. Expert labels are unavailable for these rows. |
 | External expert-labelled cohort | Pending | Independent matched predictions and expert labels are needed. |
 
+The authors report using a separate external set for model selection and did not release that set with the repository. The private Kaggle split supplies the published test score. The three publicly viewable predictions are example outputs and carry no expert reference. Splitting the 58 cases now cannot make them unseen by the released checkpoint.
+
 Sources: [v76 release and leaderboard results](https://github.com/huanghoujing/kaggle_rsna2026_knee), [58-study check and training membership](https://github.com/huanghoujing/kaggle_rsna2026_knee/blob/reproduce/docs/training.md#the-gold-58-check), [published model output](https://www.kaggle.com/code/houjinghuang/rsna-knee-v76-inference/output).
 
 ## Reproduce and compare

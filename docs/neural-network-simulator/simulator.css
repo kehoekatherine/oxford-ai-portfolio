@@ -26,9 +26,18 @@ blockquote { border-inline-start: 3px solid #214f4c; margin-inline: 0; padding-i
 .sim-data select { display: block; margin-top: .25rem; }
 .layer-shape, #metrics { font-size: .82rem; margin: 0 0 .5rem; font-variant-numeric: tabular-nums; }
 .network-scroll { overflow-x: auto; }
-#network { width: 100%; min-width: 350px; max-width: none; background: #f9faf7; }
+#network { width: 100%; min-width: 0; max-width: none; background: #f9faf7; }
 #loss { margin-bottom: .5rem; background: #f9faf7; }
 .legend { display: flex; justify-content: space-between; border-top: .35rem solid transparent; border-image: linear-gradient(90deg, #df984b, #f7f5ec, #4e97bc) 1; font-size: .78rem; margin: .65rem 0 .45rem; }
 @media (max-width: 780px) { .sim-layout { grid-template-columns: minmax(105px, 1fr) minmax(0, 3fr); } .sim-output { grid-column: 2; } }
 @media (max-width: 510px) { .sim-layout { grid-template-columns: 1fr; } .sim-output { grid-column: auto; } }
 
+
+.architecture-controls, .width-controls { display: flex; flex-wrap: wrap; gap: .45rem .65rem; align-items: end; }
+.architecture-controls label { display: grid; gap: .15rem; font-size: .78rem; }
+.architecture-controls select { padding: .2rem .45rem; }
+.width-controls { margin-top: .25rem; }
+.architecture-controls { margin-bottom: .65rem; }
+.loss-key { display: flex; flex-wrap: wrap; gap: .45rem; font-size: .75rem; margin: 0 0 .5rem; }
+.loss-key span { border-bottom: .15rem solid #256a8a; }
+.loss-key span + span { border-color: #a85819; }
