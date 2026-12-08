@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaggle Competition: RSNA Knee Abnormality Detection</title>
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="lab.css?v=9">
-<script defer src="lab.js?v=8"></script>
+<link rel="stylesheet" href="lab.css?v=10">
+<script defer src="lab.js?v=10"></script>
 <script defer src="study-results.js?v=3"></script>
 </head>
 <body><main>
@@ -48,17 +48,18 @@
 </section>
 <section aria-labelledby="reveal-title">
 <h2 id="reveal-title">Teaching cases</h2>
-<p>Reveal the published anatomy and findings for each teaching image. Some images include the source’s annotations. For model predictions on complete exams, <a href="#pretrained-review">review the published v76 studies</a>.</p>
+<p>Read the published finding beside each scan and use Next sample to compare cases. Some images include the source’s annotations. For model predictions on complete exams, <a href="#pretrained-review">review the published v76 studies</a>.</p>
 <div class="panel" id="mri-review">
 <div class="toolbar"><label>Sample set <select id="mode"><option value="mri" selected>Real knee MRI</option><option value="synthetic">Synthetic blind test</option></select></label><label>Case <select id="cases"></select></label><button id="sample">Next sample</button><label class="upload">Upload knee image <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
 <div class="viewer review-viewer">
 <div><h3>Input image</h3><img id="original-mri" alt="Published knee MRI" referrerpolicy="no-referrer" hidden><canvas id="input" width="288" height="288" role="img" aria-label="Image being inspected"></canvas></div>
 <div id="contrast-panel" hidden><h3>Pixel contrast overlay</h3><canvas id="overlay" width="288" height="288" role="img" aria-label="Image with amber markers on unusually bright regions"></canvas></div>
+<div id="reference-panel" hidden><h3 id="reference-title">Published finding</h3><div id="reference"></div></div>
 </div>
 <div class="toolbar"><button id="detect" hidden>Analyze image</button><button id="reveal" disabled>Reveal reference finding</button></div>
 <div class="review-findings">
 <div id="analysis-panel" hidden><h3>Image analysis</h3><p id="result" role="status"></p></div>
-<div id="reference-panel" hidden><h3>Reference anatomy and finding</h3><div id="reference"></div></div>
+
 <div id="comparison-panel" hidden><h3>Agreement with reference</h3><p id="comparison" role="status"></p></div>
 </div>
 <p class="note">Uploads accept PNG, JPEG or WebP up to 10 MB and are processed in this tab. This educational demo is unsuitable for medical decisions.</p>
@@ -76,32 +77,32 @@
 <figure>
 <h4>MRI case 1</h4>
 <img data-src="https://upload.wikimedia.org/wikipedia/commons/b/bd/MRT_ACL_PCL_01.jpg" alt="Knee MRI review case 1" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-<details><summary>Reveal published finding</summary><p><strong>Published anatomy.</strong> Anterior and posterior cruciate ligaments in the centre of the knee.</p><p>The source reports normal signal in the anterior and posterior cruciate ligaments.</p><p class="note">Image by Marios G. Lykissas, George I. Mataliotakis, Nikolaos Paschos, Christos Panovrakos, Alexandros E. Beris and Christos D. Papageorgiou. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRT_ACL_PCL_01.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p></details>
+<details><summary>Published finding</summary><p><strong>The source reports normal signal in the anterior and posterior cruciate ligaments.</strong></p><p class="teaching-takeaway">This is an example of normal signal in the two cruciate ligaments shown. It does not establish that every structure in the knee is normal.</p><p><strong>Anatomy shown.</strong> Anterior and posterior cruciate ligaments in the centre of the knee.</p><p class="note">Image by Marios G. Lykissas, George I. Mataliotakis, Nikolaos Paschos, Christos Panovrakos, Alexandros E. Beris and Christos D. Papageorgiou. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRT_ACL_PCL_01.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p></details>
 </figure>
 <figure>
 <h4>MRI case 2</h4>
 <img data-src="https://upload.wikimedia.org/wikipedia/commons/9/9e/MRI_meniscus_tear.jpg" alt="Knee MRI review case 2" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-<details><summary>Reveal published finding</summary><p><strong>Published anatomy.</strong> The meniscus, a fibrocartilage pad between the femur and tibia.</p><p>The source identifies a meniscal tear.</p><p class="note">Image by Ciernik M. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRI_meniscus_tear.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></details>
+<details><summary>Published finding</summary><p><strong>The source identifies a meniscal tear.</strong></p><p class="teaching-takeaway">The source identifies a tear but does not specify which meniscus or the tear pattern.</p><p><strong>Anatomy shown.</strong> The meniscus, a fibrocartilage pad between the femur and tibia.</p><p class="note">Image by Ciernik M. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRI_meniscus_tear.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></details>
 </figure>
 <figure>
 <h4>MRI case 3</h4>
 <img data-src="https://upload.wikimedia.org/wikipedia/commons/7/74/MRT_VKB-Riss_T1.jpg" alt="Knee MRI review case 3" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-<details><summary>Reveal published finding</summary><p><strong>Published anatomy.</strong> The anterior cruciate ligament within the notch between the femoral condyles.</p><p>The source identifies an anterior cruciate ligament tear on a T1-weighted image.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRT_VKB-Riss_T1.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
+<details><summary>Published finding</summary><p><strong>The source identifies an anterior cruciate ligament tear on a T1-weighted image.</strong></p><p class="teaching-takeaway">This image illustrates the tear described by the source on a T1-weighted view. Case 4 shows a different finding from the same study.</p><p><strong>Anatomy shown.</strong> The anterior cruciate ligament within the notch between the femoral condyles.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRT_VKB-Riss_T1.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
 </figure>
 <figure>
 <h4>MRI case 4</h4>
 <img data-src="https://upload.wikimedia.org/wikipedia/commons/3/32/MRT_Bakerzyste.jpg" alt="Knee MRI review case 4" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-<details><summary>Reveal published finding</summary><p><strong>Published anatomy.</strong> The back of the knee, where a Baker’s cyst can form.</p><p>The source identifies a Baker’s cyst in a knee with an anterior cruciate ligament rupture. Cases 3 and 4 are views from the same study.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRT_Bakerzyste.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
+<details><summary>Published finding</summary><p><strong>The source identifies a Baker’s cyst in a knee with an anterior cruciate ligament rupture. Cases 3 and 4 are views from the same study.</strong></p><p class="teaching-takeaway">This view illustrates the cyst. Case 3 shows the ligament injury from the same study, so these are two views of one case rather than independent examples.</p><p><strong>Anatomy shown.</strong> The back of the knee, where a Baker’s cyst can form.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRT_Bakerzyste.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
 </figure>
 <figure>
 <h4>MRI case 5</h4>
 <img data-src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Meniscofemorale_Baender_MRT_Haemarthros_Pseudotear.png" alt="Knee MRI review case 5" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-<details><summary>Reveal published finding</summary><p><strong>Published anatomy.</strong> The posterior meniscofemoral ligament beside the back of the lateral meniscus, and the joint cavity.</p><p>The source describes a posterior meniscofemoral ligament that mimics a meniscal tear, along with blood in the joint following trauma.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:Meniscofemorale_Baender_MRT_Haemarthros_Pseudotear.png">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
+<details><summary>Published finding</summary><p><strong>The source describes a posterior meniscofemoral ligament that mimics a meniscal tear, along with blood in the joint following trauma.</strong></p><p class="teaching-takeaway">The source distinguishes a structure that can resemble a meniscal tear from a separate finding of blood in the joint.</p><p><strong>Anatomy shown.</strong> The posterior meniscofemoral ligament beside the back of the lateral meniscus, and the joint cavity.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:Meniscofemorale_Baender_MRT_Haemarthros_Pseudotear.png">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
 </figure>
 <figure class="mri-wide">
 <h4>MRI case 6</h4>
 <img data-src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Unhappy_triad_und_Kontusion_dorsolateral_-_MRT_PDW_SPIR_sag_cor_sag_sag_001.jpg" alt="Knee MRI review case 6" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-<details><summary>Reveal published finding</summary><p><strong>Published anatomy.</strong> From left to right, the anterior cruciate ligament, medial collateral ligament, medial meniscus and posterolateral tibial plateau.</p><p>From left to right, the source identifies an anterior cruciate ligament tear, a medial collateral ligament tear, a complex medial meniscal tear and a bone bruise in the outer tibial plateau.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:Unhappy_triad_und_Kontusion_dorsolateral_-_MRT_PDW_SPIR_sag_cor_sag_sag_001.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
+<details><summary>Published finding</summary><p><strong>From left to right, the source identifies an anterior cruciate ligament tear, a medial collateral ligament tear, a complex medial meniscal tear and a bone bruise in the outer tibial plateau.</strong></p><p class="teaching-takeaway">The four panels illustrate separate findings in the same knee. Read them from left to right.</p><p><strong>Anatomy shown.</strong> From left to right, the anterior cruciate ligament, medial collateral ligament, medial meniscus and posterolateral tibial plateau.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:Unhappy_triad_und_Kontusion_dorsolateral_-_MRT_PDW_SPIR_sag_cor_sag_sag_001.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
 </figure>
 </div>
 </section>

@@ -33,7 +33,7 @@ The authors of [RSNA v76](https://github.com/huanghoujing/kaggle_rsna2026_knee) 
 
 ## Reproduce locally
 
-Open `index.html` in a modern browser. Choose Real knee MRI or Synthetic blind test, select a case, choose Analyze image, then Reveal reference finding. Use Next sample to continue. Run `node evaluate.cjs` with Node.js 18 or later to reproduce the held-out experiment, and `node --check lab.js` to check syntax. No packages need to be installed.
+Open `index.html` in a modern browser. Choose Real knee MRI or Synthetic blind test, select a case, then read the published finding or analyze and reveal the synthetic label. Use Next sample to continue. Run `node evaluate.cjs` with Node.js 18 or later to reproduce the held-out experiment, and `node --check lab.js` to check syntax. No packages need to be installed.
 
 ### Full-study examples
 
@@ -43,7 +43,7 @@ The portfolio can load three sets of study-level model scores from [version 2 of
 
 ## Published MRI review cases
 
-The live demonstration includes six Creative Commons–licensed images from Wikimedia Commons. The teaching case review shows the published image and reveals the source anatomy and findings with attribution. The local-brightness overlay is available for synthetic cases and uploaded images. Full-study model scores are available in the v76 viewer. Original images may include annotations. Cases 3 and 4 come from the same study. The images are teaching examples and are excluded from training and evaluation.
+The live demonstration includes six Creative Commons–licensed images from Wikimedia Commons. The teaching case review shows the published image alongside the published finding, the relevant anatomy, a short interpretation, and source attribution. The local-brightness overlay is available for synthetic cases and uploaded images. Full-study model scores are available in the v76 viewer. Original images may include annotations. Cases 3 and 4 come from the same study. The images are teaching examples and are excluded from training and evaluation.
 
 - [MRI case 1](https://commons.wikimedia.org/wiki/File:MRT_ACL_PCL_01.jpg) by Marios G. Lykissas, George I. Mataliotakis, Nikolaos Paschos, Christos Panovrakos, Alexandros E. Beris and Christos D. Papageorgiou, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 - [MRI case 2](https://commons.wikimedia.org/wiki/File:MRI_meniscus_tear.jpg) by Ciernik M, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

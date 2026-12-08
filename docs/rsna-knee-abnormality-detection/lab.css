@@ -53,3 +53,8 @@ blockquote { border-inline-start: 3px solid #214f4c; margin-inline: 0; padding-i
 .study-import summary { cursor: pointer; color: #205352; font-weight: 600; }
 .study-scores small { font-weight: normal; }
 .study-scores td { font-variant-numeric: tabular-nums; }
+
+#reference-panel { padding: 1rem; border-left: .25rem solid #214f4c; background: #f8faf7; border-radius: .35rem; align-self: start; }
+#reference-panel p { margin: .55rem 0 0; }
+.teaching-takeaway { color: #405a56; }
+@media (max-width: 510px) { .study-scores th, .study-scores td { padding: .3rem; font-size: .8rem; } }

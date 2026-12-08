@@ -139,6 +139,7 @@ function initialise() {
     $("contrast-panel").hidden = !visible;
     $("analysis-panel").hidden = !visible;
     $("detect").hidden = !visible;
+    $("reveal").hidden = !visible;
   }
 
   function readImage(image) {
@@ -172,7 +173,10 @@ function initialise() {
       const url = originals[index].querySelector("img").dataset.src;
       original.alt = `Published knee MRI, case ${index + 1} of ${count}`;
       original.src = url;
-      $("reveal").disabled = false;
+      const reference = originals[index].querySelectorAll("details p");
+      $("reference-title").textContent = "Published finding";
+      $("reference").replaceChildren(...Array.from(reference, item => item.cloneNode(true)));
+      $("reference-panel").hidden = false;
       return;
     } else {
       const example = blindCases[index];
@@ -213,6 +217,7 @@ function initialise() {
     mode = "upload";
     clearAnalysis();
     showAnalysisControls(true);
+    $("reveal").hidden = true;
     $("input").hidden = false;
     $("original-mri").hidden = true;
     show("Loading image…");
@@ -250,16 +255,13 @@ function initialise() {
   };
 
   $("reveal").onclick = () => {
-    if (mode === "mri") {
-      const reference = originals[index].querySelectorAll("details p");
-      $("reference").replaceChildren(...Array.from(reference, item => item.cloneNode(true)));
-    } else {
-      const label = blindCases[index].label;
-      $("reference").textContent = label ? "A bright spot was added." : "No bright spot was added.";
-      $("comparison").textContent = Number(score >= .5) === label ? "The prediction matches the synthetic label." : "The prediction differs from the synthetic label.";
-    }
+    if (mode !== "synthetic") return;
+    const label = blindCases[index].label;
+    $("reference-title").textContent = "Synthetic reference";
+    $("reference").textContent = label ? "A bright spot was added." : "No bright spot was added.";
+    $("comparison").textContent = Number(score >= .5) === label ? "The prediction matches the synthetic label." : "The prediction differs from the synthetic label.";
     $("reference-panel").hidden = false;
-    $("comparison-panel").hidden = mode !== "synthetic";
+    $("comparison-panel").hidden = false;
     $("reveal").disabled = true;
   };
 
