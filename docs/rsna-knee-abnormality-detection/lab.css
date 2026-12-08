@@ -15,3 +15,19 @@ h3 { margin: 0 0 .5rem; }
 #result { min-height: 3em; }
 blockquote { border-inline-start: 3px solid #214f4c; margin-inline: 0; padding-inline-start: 1rem; }
 @media (max-width: 510px) { .viewer, .simulation { grid-template-columns: 1fr; } }
+
+.simulator { padding: clamp(.8rem, 2vw, 1.5rem); }
+.sim-toolbar { padding-bottom: 1rem; border-bottom: 1px solid #b7cdc2; }
+#steps { margin-left: auto; font-variant-numeric: tabular-nums; }
+.sim-layout { display: grid; grid-template-columns: minmax(105px, .65fr) minmax(0, 3fr) minmax(155px, 1.25fr); gap: 1rem; padding-top: 1rem; }
+.sim-layout h3 { font-size: 1rem; }
+.sim-data label, .sim-output label { display: block; margin-bottom: .6rem; font-size: .85rem; }
+.sim-data input[type=range] { display: block; width: 100%; accent-color: #214f4c; }
+.sim-data select { display: block; margin-top: .25rem; }
+.layer-shape, #metrics { font-size: .82rem; margin: 0 0 .5rem; font-variant-numeric: tabular-nums; }
+.network-scroll { overflow-x: auto; }
+#network { width: 100%; min-width: 350px; max-width: none; background: #f9faf7; }
+#loss { margin-bottom: .5rem; background: #f9faf7; }
+.legend { display: flex; justify-content: space-between; border-top: .35rem solid transparent; border-image: linear-gradient(90deg, #df984b, #f7f5ec, #4e97bc) 1; font-size: .78rem; margin: .65rem 0 .45rem; }
+@media (max-width: 780px) { .sim-layout { grid-template-columns: minmax(105px, 1fr) minmax(0, 3fr); } .sim-output { grid-column: 2; } }
+@media (max-width: 510px) { .sim-layout { grid-template-columns: 1fr; } .sim-output { grid-column: auto; } }

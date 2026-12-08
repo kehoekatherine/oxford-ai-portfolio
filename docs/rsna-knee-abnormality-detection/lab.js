@@ -223,14 +223,93 @@ function startSimulation($) {
   surface.width = surface.height = resolution;
   const surfaceContext = surface.getContext("2d");
   const frame = surfaceContext.createImageData(resolution, resolution);
-  const random = randomGenerator(748);
-  const points = Array.from({ length: 450 }, () => {
-    const input = [random() * 2 - 1, random() * 2 - 1];
-    return { input, label: Number(Math.hypot(...input) < .78) };
-  });
-  const training = points.slice(0, 90);
-  const holdout = points.slice(90);
-  let network, step, timer, batchRandom;
+  const graph = $("network").getContext("2d");
+  const historyPlot = $("loss").getContext("2d");
+  const tileSize = 26;
+  const tile = graph.createImageData(tileSize, tileSize);
+  let seed = 748;
+  let training, holdout, network, step, timer, batchRandom, history;
+
+  function generate() {
+    const random = randomGenerator(seed);
+    const isCircle = $("dataset").value === "circle";
+    const noise = Number($("noise").value) / 100;
+    const points = Array.from({ length: 450 }, () => {
+      const input = [random() * 2 - 1, random() * 2 - 1];
+      const label = isCircle ? Math.hypot(...input) < .78 : input[0] * input[1] >= 0;
+      return { input, label: Number(label !== (random() < noise)) };
+    });
+    const count = Math.round(points.length * Number($("share").value) / 100);
+    training = points.slice(0, count);
+    holdout = points.slice(count);
+  }
+
+  function colour(value) {
+    const strength = Math.min(1, Math.abs(value));
+    const target = value >= 0 ? [65, 145, 190] : [227, 144, 61];
+    return target.map((channel, i) => Math.round(248 - i * 3 + strength * (channel - 248 + i * 3)));
+  }
+
+  function drawNetwork() {
+    graph.clearRect(0, 0, 680, 414);
+    const widths = [2, ...network.layers.map(layer => layer.length)];
+    const nodes = widths.map((count, layer) => Array.from({ length: count }, (_, n) =>
+      ({ x: 19 + layer * 124, y: 45 + n * 50 })));
+    graph.font = "15px system-ui";
+    graph.fillStyle = "#1b2c32";
+    for (const [index, title] of ["Features", "Layer 1", "Layer 2", "Layer 3", "Layer 4", "Output"].entries()) {
+      graph.fillText(title, nodes[index][0].x, 23);
+    }
+
+    for (const [layer, weights] of network.layers.entries()) {
+      weights.forEach((neuron, target) => {
+        const end = nodes[layer + 1][target];
+        nodes[layer].forEach((start, feature) => {
+          const weight = neuron[feature];
+          graph.beginPath();
+          graph.moveTo(start.x + tileSize, start.y + tileSize / 2);
+          graph.bezierCurveTo(start.x + 72, start.y + tileSize / 2,
+            end.x - 42, end.y + tileSize / 2, end.x, end.y + tileSize / 2);
+          graph.strokeStyle = `rgb(${colour(Math.tanh(weight)).join(" ")})`;
+          graph.lineWidth = .65 + 3.2 * Math.tanh(Math.abs(weight));
+          graph.stroke();
+        });
+      });
+    }
+
+    const grid = Array.from({ length: tileSize ** 2 }, (_, i) => network.forward([
+      (2 * (i % tileSize) + 1) / tileSize - 1,
+      1 - (2 * Math.floor(i / tileSize) + 1) / tileSize
+    ]));
+    nodes.forEach((column, layer) => column.forEach(({ x, y }, neuron) => {
+      for (const [pixel, activation] of grid.entries()) {
+        const value = activation[layer][neuron];
+        tile.data.set([...colour(layer === nodes.length - 1 ? 2 * value - 1 : value), 255], pixel * 4);
+      }
+      graph.putImageData(tile, x, y);
+      graph.strokeStyle = "#375952";
+      graph.lineWidth = 1.5;
+      graph.strokeRect(x, y, tileSize, tileSize);
+      if (!layer) graph.fillText(neuron === 0 ? "x" : "y", x + 35, y + 18);
+    }));
+  }
+
+  function drawLoss() {
+    historyPlot.clearRect(0, 0, 288, 66);
+    const ceiling = Math.max(.8, ...history.flat());
+    historyPlot.lineWidth = 2;
+    for (const [index, stroke] of ["#256a8a", "#a85819"].entries()) {
+      historyPlot.strokeStyle = stroke;
+      historyPlot.beginPath();
+      history.forEach((pair, i) => {
+        const x = 4 + i * 280 / Math.max(history.length - 1, 1);
+        const y = 62 - 56 * pair[index] / ceiling;
+        if (i) historyPlot.lineTo(x, y);
+        else historyPlot.moveTo(x, y);
+      });
+      historyPlot.stroke();
+    }
+  }
 
   function loss(data) {
     return data.reduce((sum, point) => {
@@ -243,7 +322,8 @@ function startSimulation($) {
     for (let y = 0; y < resolution; y++) {
       for (let x = 0; x < resolution; x++) {
         const p = network.predict([(2 * x + 1) / resolution - 1, 1 - (2 * y + 1) / resolution]);
-        frame.data.set([243 - 145 * p, 162 + 12 * p, 79 + 144 * p, 255], (y * resolution + x) * 4);
+        const value = $("discrete").checked ? (p >= .5 ? 1 : -1) : 2 * p - 1;
+        frame.data.set([...colour(value), 255], (y * resolution + x) * 4);
       }
     }
     surfaceContext.putImageData(frame, 0, 0);
@@ -257,12 +337,20 @@ function startSimulation($) {
       context.strokeStyle = "#fff";
       context.stroke();
     }
-    $("metrics").textContent = `Batch steps ${step} · Training loss ${loss(training).toFixed(3)} · Holdout loss ${loss(holdout).toFixed(3)}`;
+    const losses = [loss(training), loss(holdout)];
+    if (history.at(-1)?.step !== step) {
+      history.push(Object.assign(losses, { step }));
+      if (history.length > 150) history.shift();
+    }
+    $("steps").textContent = `Batch steps ${step}`;
+    $("metrics").textContent = `Training loss ${losses[0].toFixed(3)} · Holdout loss ${losses[1].toFixed(3)}`;
+    drawNetwork();
+    drawLoss();
   }
 
   function advance(steps) {
     for (let i = 0; i < steps; i++) {
-      const batch = Array.from({ length: 18 }, () => training[Math.floor(batchRandom() * training.length)]);
+      const batch = Array.from({ length: Number($("batch").value) }, () => training[Math.floor(batchRandom() * training.length)]);
       network.train(batch, Number($("rate").value));
       step++;
     }
@@ -280,6 +368,8 @@ function startSimulation($) {
     network = new Network([2, 4, 5, 7, 2, 1], 40511);
     batchRandom = randomGenerator(469);
     step = 0;
+    history = [];
+    generate();
     draw();
   }
 
@@ -294,6 +384,13 @@ function startSimulation($) {
   $("step").onclick = () => { pause(); advance(1); };
   $("reset").onclick = reset;
   $("test").onchange = draw;
+  $("discrete").onchange = draw;
+  $("dataset").onchange = reset;
+  for (const [id, suffix] of [["share", "%"], ["noise", "%"], ["batch", ""]]) {
+    $(id).oninput = () => { $(id + "-value").textContent = $(id).value + suffix; };
+    if (id !== "batch") $(id).onchange = reset;
+  }
+  $("regenerate").onclick = () => { seed++; reset(); };
   reset();
 }
 
