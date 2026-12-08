@@ -135,6 +135,12 @@ function initialise() {
     $("comparison-panel").hidden = true;
   }
 
+  function showAnalysisControls(visible) {
+    $("contrast-panel").hidden = !visible;
+    $("analysis-panel").hidden = !visible;
+    $("detect").hidden = !visible;
+  }
+
   function readImage(image) {
     const scale = size / Math.max(image.width, image.height);
     const width = image.width * scale;
@@ -150,8 +156,8 @@ function initialise() {
       .2126 * rgba[i * 4] + .7152 * rgba[i * 4 + 1] + .0722 * rgba[i * 4 + 2]);
   }
 
-  async function newSample(nextIndex) {
-    const version = ++renderVersion;
+  function newSample(nextIndex) {
+    renderVersion++;
     mode = $("mode").value;
     index = nextIndex;
     cases.value = String(index);
@@ -159,29 +165,15 @@ function initialise() {
     clearAnalysis();
     $("input").hidden = mode === "mri";
     $("original-mri").hidden = mode !== "mri";
+    showAnalysisControls(mode !== "mri");
     const count = mode === "mri" ? originals.length : blindCases.length;
     if (mode === "mri") {
       const original = $("original-mri");
       const url = originals[index].querySelector("img").dataset.src;
       original.alt = `Published knee MRI, case ${index + 1} of ${count}`;
       original.src = url;
-      show(`Loading MRI case ${index + 1} of ${count}…`);
-      try {
-        const response = await fetch(url, { referrerPolicy: "no-referrer" });
-        if (!response.ok) throw new Error("MRI request failed");
-        const bitmap = await createImageBitmap(await response.blob());
-        try {
-          if (version !== renderVersion) return;
-          readImage(bitmap);
-        } finally {
-          bitmap.close();
-        }
-      } catch {
-        if (version !== renderVersion) return;
-        show("The source image could not be read for contrast analysis. You can still reveal its published finding.");
-        $("reveal").disabled = false;
-        return;
-      }
+      $("reveal").disabled = false;
+      return;
     } else {
       const example = blindCases[index];
       pixels = phantom(size, example.label, randomGenerator(example.seed), example);
@@ -220,6 +212,7 @@ function initialise() {
     const version = ++renderVersion;
     mode = "upload";
     clearAnalysis();
+    showAnalysisControls(true);
     $("input").hidden = false;
     $("original-mri").hidden = true;
     show("Loading image…");
@@ -240,6 +233,7 @@ function initialise() {
   };
 
   $("detect").onclick = () => {
+    if (!pixels) return;
     const features = inspect(pixels, size, bounds);
     overlay.drawImage(source, 0, 0, 288, 288);
     overlay.fillStyle = "rgba(255, 183, 74, .65)";
@@ -259,14 +253,13 @@ function initialise() {
     if (mode === "mri") {
       const reference = originals[index].querySelectorAll("details p");
       $("reference").replaceChildren(...Array.from(reference, item => item.cloneNode(true)));
-      $("comparison").textContent = "Clinical agreement is unscored. The algorithm measures pixel contrast, while the published caption describes anatomy and clinical findings. The reference has no pixel-level labels for an overlap score.";
     } else {
       const label = blindCases[index].label;
       $("reference").textContent = label ? "A bright spot was added." : "No bright spot was added.";
       $("comparison").textContent = Number(score >= .5) === label ? "The prediction matches the synthetic label." : "The prediction differs from the synthetic label.";
     }
     $("reference-panel").hidden = false;
-    $("comparison-panel").hidden = false;
+    $("comparison-panel").hidden = mode !== "synthetic";
     $("reveal").disabled = true;
   };
 

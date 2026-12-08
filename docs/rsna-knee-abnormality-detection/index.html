@@ -6,7 +6,7 @@
 <title>Kaggle Competition: RSNA Knee Abnormality Detection</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="lab.css?v=7">
-<script defer src="lab.js?v=6"></script>
+<script defer src="lab.js?v=8"></script>
 <script defer src="study-results.js?v=2"></script>
 </head>
 <body><main>
@@ -40,16 +40,16 @@
 </section>
 <section aria-labelledby="reveal-title">
 <h2 id="reveal-title">Teaching cases</h2>
-<p>Review published anatomy and findings or try the synthetic blind test. These sample images are individual exports. The v76 model above uses full MRI studies. Some teaching images include the source’s annotations.</p>
+<p>Reveal the published anatomy and findings for each teaching image. Some images include the source’s annotations. For model predictions on complete exams, <a href="#pretrained-review">review the published v76 studies</a>.</p>
 <div class="panel" id="mri-review">
 <div class="toolbar"><label>Sample set <select id="mode"><option value="mri" selected>Real knee MRI</option><option value="synthetic">Synthetic blind test</option></select></label><label>Case <select id="cases"></select></label><button id="sample">Next sample</button><label class="upload">Upload knee image <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
 <div class="viewer review-viewer">
 <div><h3>Input image</h3><img id="original-mri" alt="Published knee MRI" referrerpolicy="no-referrer" hidden><canvas id="input" width="288" height="288" role="img" aria-label="Image being inspected"></canvas></div>
-<div><h3>Pixel contrast overlay</h3><canvas id="overlay" width="288" height="288" role="img" aria-label="Image with amber markers on unusually bright regions"></canvas></div>
+<div id="contrast-panel" hidden><h3>Pixel contrast overlay</h3><canvas id="overlay" width="288" height="288" role="img" aria-label="Image with amber markers on unusually bright regions"></canvas></div>
 </div>
-<div class="toolbar"><button id="detect">Analyze image</button><button id="reveal" disabled>Reveal reference finding</button></div>
+<div class="toolbar"><button id="detect" hidden>Analyze image</button><button id="reveal" disabled>Reveal reference finding</button></div>
 <div class="review-findings">
-<div><h3>Image analysis</h3><p id="result" role="status"></p></div>
+<div id="analysis-panel" hidden><h3>Image analysis</h3><p id="result" role="status"></p></div>
 <div id="reference-panel" hidden><h3>Reference anatomy and finding</h3><div id="reference"></div></div>
 <div id="comparison-panel" hidden><h3>Agreement with reference</h3><p id="comparison" role="status"></p></div>
 </div>

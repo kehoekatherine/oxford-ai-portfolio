@@ -43,7 +43,7 @@ The portfolio can load three sets of study-level model scores from [version 2 of
 
 ## Published MRI review cases
 
-The live demonstration includes six Creative Commons–licensed images from Wikimedia Commons. The case review shows the published image and a computed local-brightness overlay side by side. Published findings are paraphrased and revealed with the source and licence. Clinical agreement is unscored because the artifact detector and source captions measure different outcomes. Original images may include annotations. Cases 3 and 4 come from the same study. The images are teaching examples and are excluded from training and evaluation.
+The live demonstration includes six Creative Commons–licensed images from Wikimedia Commons. The teaching case review shows the published image and reveals the source anatomy and findings with attribution. The local-brightness overlay is available for synthetic cases and uploaded images. Full-study model scores are available in the v76 viewer. Original images may include annotations. Cases 3 and 4 come from the same study. The images are teaching examples and are excluded from training and evaluation.
 
 - [MRI case 1](https://commons.wikimedia.org/wiki/File:MRT_ACL_PCL_01.jpg) by Marios G. Lykissas, George I. Mataliotakis, Nikolaos Paschos, Christos Panovrakos, Alexandros E. Beris and Christos D. Papageorgiou, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 - [MRI case 2](https://commons.wikimedia.org/wiki/File:MRI_meniscus_tear.jpg) by Ciernik M, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
