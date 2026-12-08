@@ -5,59 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaggle Competition: RSNA Knee Abnormality Detection</title>
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="lab.css?v=4">
-<script defer src="lab.js?v=3"></script>
+<link rel="stylesheet" href="lab.css?v=5">
+<script defer src="lab.js?v=5"></script>
 </head>
 <body><main>
 <nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/rsna-knee-abnormality-detection">Source and case study</a></nav>
 <header class="hero"><p>KAGGLE COMPETITION</p><h1>RSNA Knee<br>Abnormality Detection</h1><p>An interactive study in image anomalies and neural network learning.</p></header>
 <section aria-labelledby="reveal-title">
 <h2 id="reveal-title">Test reveal</h2>
-<p>Choose from 12 synthetic knee images, run the detector, then reveal whether a bright spot was added. Or upload a knee photo to inspect unusually bright pixel regions. Photo results describe image contrast only. <a href="#mri-review">Jump to the real MRI review cases</a>. For example, a reflection or lighting change can trigger the overlay.</p>
-<div class="panel">
-<div class="toolbar"><label>Blind sample <select id="cases"></select></label><button id="sample">Next sample</button><label class="upload">Upload knee image <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
-<div class="viewer">
-<div><h3>Input image</h3><canvas id="input" width="288" height="288" role="img" aria-label="Image being inspected"></canvas></div>
+<p>Review one case at a time. Analyze the image, reveal the reference finding, then move to the next sample. Real MRI examples may include the source’s annotations.</p>
+<div class="panel" id="mri-review">
+<div class="toolbar"><label>Sample set <select id="mode"><option value="mri" selected>Real knee MRI</option><option value="synthetic">Synthetic blind test</option></select></label><label>Case <select id="cases"></select></label><button id="sample">Next sample</button><label class="upload">Upload knee image <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<div class="viewer review-viewer">
+<div><h3>Input image</h3><img id="original-mri" alt="Published knee MRI" referrerpolicy="no-referrer" hidden><canvas id="input" width="288" height="288" role="img" aria-label="Image being inspected"></canvas></div>
 <div><h3>Pixel contrast overlay</h3><canvas id="overlay" width="288" height="288" role="img" aria-label="Image with amber markers on unusually bright regions"></canvas></div>
 </div>
-<div class="toolbar"><button id="detect">Run detector</button><button id="reveal" disabled>Reveal sample label</button></div>
-<p id="result" role="status"></p>
-<p class="note">PNG, JPEG or WebP up to 10 MB. Images are processed in this tab. This educational demo is unsuitable for medical decisions.</p>
+<div class="toolbar"><button id="detect">Analyze image</button><button id="reveal" disabled>Reveal reference finding</button></div>
+<div class="review-findings">
+<div><h3>Algorithm finding</h3><p id="result" role="status"></p></div>
+<div id="reference-panel" hidden><h3>Reference finding</h3><div id="reference"></div></div>
+<div id="comparison-panel" hidden><h3>Agreement with reference</h3><p id="comparison" role="status"></p></div>
 </div>
-<div class="mri-review" id="mri-review"><h3>Real knee MRI review</h3>
-<p>Inspect each image, then reveal the published finding. Some images contain original arrows or annotations. The captions come from the image sources.</p>
-<div class="mri-grid">
+<p class="note">Uploads accept PNG, JPEG or WebP up to 10 MB and are processed in this tab. This educational demo is unsuitable for medical decisions.</p>
+</div>
+<div class="panel evaluation"><h3>Model evaluation</h3>
+<p>The bright-spot classifier trained on 160 generated images and achieved <strong>100% accuracy (200/200)</strong> on a separately seeded, balanced synthetic holdout. It scored 100/100 in each class. A constant-class baseline scored 50%. The training and test images came from the same generator.</p>
+<p>Six published MRI examples provide qualitative review, including two views from one study. The contrast algorithm measures brightness differences; the source captions describe anatomy and clinical findings. Clinical accuracy and localization agreement have yet to be measured.</p>
+</div>
+<div id="mri-references" hidden>
 <figure>
 <h4>MRI case 1</h4>
-<img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/MRT_ACL_PCL_01.jpg" alt="Knee MRI review case 1" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<img data-src="https://upload.wikimedia.org/wikipedia/commons/b/bd/MRT_ACL_PCL_01.jpg" alt="Knee MRI review case 1" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <details><summary>Reveal published finding</summary><p>The source reports normal signal in the anterior and posterior cruciate ligaments.</p><p class="note">Image by Marios G. Lykissas, George I. Mataliotakis, Nikolaos Paschos, Christos Panovrakos, Alexandros E. Beris and Christos D. Papageorgiou. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRT_ACL_PCL_01.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p></details>
 </figure>
 <figure>
 <h4>MRI case 2</h4>
-<img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/MRI_meniscus_tear.jpg" alt="Knee MRI review case 2" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<img data-src="https://upload.wikimedia.org/wikipedia/commons/9/9e/MRI_meniscus_tear.jpg" alt="Knee MRI review case 2" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <details><summary>Reveal published finding</summary><p>The source identifies a meniscal tear.</p><p class="note">Image by Ciernik M. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRI_meniscus_tear.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></details>
 </figure>
 <figure>
 <h4>MRI case 3</h4>
-<img src="https://upload.wikimedia.org/wikipedia/commons/7/74/MRT_VKB-Riss_T1.jpg" alt="Knee MRI review case 3" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<img data-src="https://upload.wikimedia.org/wikipedia/commons/7/74/MRT_VKB-Riss_T1.jpg" alt="Knee MRI review case 3" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <details><summary>Reveal published finding</summary><p>The source identifies an anterior cruciate ligament tear on a T1-weighted image.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRT_VKB-Riss_T1.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
 </figure>
 <figure>
 <h4>MRI case 4</h4>
-<img src="https://upload.wikimedia.org/wikipedia/commons/3/32/MRT_Bakerzyste.jpg" alt="Knee MRI review case 4" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<img data-src="https://upload.wikimedia.org/wikipedia/commons/3/32/MRT_Bakerzyste.jpg" alt="Knee MRI review case 4" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <details><summary>Reveal published finding</summary><p>The source identifies a Baker’s cyst in a knee with an anterior cruciate ligament rupture. Cases 3 and 4 are views from the same study.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:MRT_Bakerzyste.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
 </figure>
 <figure>
 <h4>MRI case 5</h4>
-<img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Meniscofemorale_Baender_MRT_Haemarthros_Pseudotear.png" alt="Knee MRI review case 5" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<img data-src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Meniscofemorale_Baender_MRT_Haemarthros_Pseudotear.png" alt="Knee MRI review case 5" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <details><summary>Reveal published finding</summary><p>The source describes a posterior meniscofemoral ligament that mimics a meniscal tear, along with blood in the joint following trauma.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:Meniscofemorale_Baender_MRT_Haemarthros_Pseudotear.png">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
 </figure>
 <figure class="mri-wide">
 <h4>MRI case 6</h4>
-<img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Unhappy_triad_und_Kontusion_dorsolateral_-_MRT_PDW_SPIR_sag_cor_sag_sag_001.jpg" alt="Knee MRI review case 6" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<img data-src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Unhappy_triad_und_Kontusion_dorsolateral_-_MRT_PDW_SPIR_sag_cor_sag_sag_001.jpg" alt="Knee MRI review case 6" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <details><summary>Reveal published finding</summary><p>From left to right, the source identifies an anterior cruciate ligament tear, a medial collateral ligament tear, a complex medial meniscal tear and a bone bruise in the outer tibial plateau.</p><p class="note">Image by Hellerhoff. Shown as published. <a href="https://commons.wikimedia.org/wiki/File:Unhappy_triad_und_Kontusion_dorsolateral_-_MRT_PDW_SPIR_sag_cor_sag_sag_001.jpg">Original source</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p></details>
 </figure>
-</div></div>
+</div>
 </section>
 <section aria-labelledby="sim-title">
 <h2 id="sim-title">Neural network in action</h2>

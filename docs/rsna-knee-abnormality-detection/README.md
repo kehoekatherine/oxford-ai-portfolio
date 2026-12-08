@@ -1,6 +1,12 @@
 # Kaggle Competition: RSNA Knee Abnormality Detection
 
-[Live demonstration](https://kehoekatherine.github.io/oxford-ai-portfolio/rsna-knee-abnormality-detection/) · [Source](lab.js) · [Kaggle overview](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview) · [Kaggle data guide](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data)
+## Reviewer links
+
+- [Source repository](https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/rsna-knee-abnormality-detection)
+- [Reproducible evaluation script](evaluate.cjs) and [local setup](#reproduce-locally). A research notebook is pending.
+- [Live application](https://kehoekatherine.github.io/oxford-ai-portfolio/rsna-knee-abnormality-detection/)
+- [Model card and technical documentation](#architecture-and-model-card)
+- [Kaggle overview](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview) and [Kaggle data guide](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data)
 
 ## Business problem and opportunity
 
@@ -8,7 +14,7 @@ The project helps AI students and portfolio reviewers understand how a detector 
 
 ## Hypothesis and evaluation
 
-A small neural network can learn to identify an injected bright spot using two local contrast features. The constant-class baseline scores 50% on a balanced holdout. Using generator seed 512 for 160 training examples, model seed 932, 350 full-batch updates at learning rate 0.13 and a decision threshold of 0.5, the model correctly classified 100 of 100 examples in each class from a separate generator stream seeded at 811. Both splits share the same image generator, so the result measures performance under controlled synthetic conditions. A sensible next baseline is a threshold on peak contrast alone.
+A small neural network can learn to identify an injected bright spot using two local contrast features. The constant-class baseline scores 50% on a balanced holdout. Using generator seed 512 for 160 training examples, model seed 932, 350 full-batch updates at learning rate 0.13 and a decision threshold of 0.5, the model correctly classified 100 of 100 examples in each class from a separate generator stream seeded at 811. Both splits share the same image generator, so the result measures performance under controlled synthetic conditions. Robustness across other generators, scanners or clinical populations remains unmeasured. The clinical examples have descriptive captions and no pixel-level reference masks for a localization score. A sensible next baseline is a threshold on peak contrast alone.
 
 ## Architecture and model card
 
@@ -19,11 +25,11 @@ A small neural network can learn to identify an injected bright spot using two l
 
 ## Reproduce locally
 
-Open index.html in a modern browser from a checkout. Choose a case from Blind sample or use Next sample, then select Run detector and Reveal sample label. Upload a photo and rerun the detector to inspect local contrast. In the simulation, use Step for one mini-batch or Play for continuous training. Run `node --check lab.js` to check JavaScript syntax.
+Open `index.html` in a modern browser. Choose Real knee MRI or Synthetic blind test, select a case, choose Analyze image, then Reveal reference finding. Use Next sample to continue. Run `node evaluate.cjs` with Node.js 18 or later to reproduce the held-out experiment, and `node --check lab.js` to check syntax. No packages need to be installed.
 
 ## Published MRI review cases
 
-The live demonstration includes six Creative Commons–licensed images from Wikimedia Commons. Findings are paraphrased from each source and revealed on demand. Original images may include annotations. Cases 3 and 4 come from the same study. The images are teaching examples and are excluded from training and evaluation.
+The live demonstration includes six Creative Commons–licensed images from Wikimedia Commons. The case review shows the published image and a computed local-brightness overlay side by side. Published findings are paraphrased and revealed with the source and licence. Clinical agreement is unscored because the artifact detector and source captions measure different outcomes. Original images may include annotations. Cases 3 and 4 come from the same study. The images are teaching examples and are excluded from training and evaluation.
 
 - [MRI case 1](https://commons.wikimedia.org/wiki/File:MRT_ACL_PCL_01.jpg) by Marios G. Lykissas, George I. Mataliotakis, Nikolaos Paschos, Christos Panovrakos, Alexandros E. Beris and Christos D. Papageorgiou, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
 - [MRI case 2](https://commons.wikimedia.org/wiki/File:MRI_meniscus_tear.jpg) by Ciernik M, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -44,3 +50,9 @@ Measure blind-case reveal completion and whether learners can explain the differ
 
 - Radiological Society of North America. [RSNA Knee Abnormality Detection AI Challenge (2026)](https://www.rsna.org/artificial-intelligence/ai-image-challenge/knee-mri-ai-challenge).
 - Daniel Smilkov and Shan Carter. [TensorFlow Playground](https://playground.tensorflow.org/). The [upstream source](https://github.com/tensorflow/playground) is available under the [Apache License 2.0](https://github.com/tensorflow/playground/blob/master/LICENSE). This demo uses its own implementation of the training simulation.
+
+## Pending rubric evidence
+
+- **Market opportunity and KPIs.** Classroom and portfolio use are the current audience. Alternatives include standalone MRI teaching cases and neural-network visualizers. User demand, a learner pilot and KPI baselines have yet to be measured.
+- **Future release criteria.** A clinical evaluation would require authorized study-level data, a complete clinical label set, held-out studies, per-finding metrics and review by clinical experts.
+- **Assessment publication and AI disclosure.** Confirm course-specific requirements before submission. Codex assisted with implementation, evaluation scripting and drafting.

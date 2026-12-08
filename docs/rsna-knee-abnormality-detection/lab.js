@@ -71,10 +71,10 @@ function phantom(size, label, random, anatomy = {}) {
   });
 }
 
-function inspect(pixels, size) {
+function inspect(pixels, size, { left = 0, top = 0, right = size, bottom = size } = {}) {
   const peaks = [];
-  for (let y = 4; y < size - 4; y++) {
-    for (let x = 4; x < size - 4; x++) {
+  for (let y = top + 4; y < bottom - 4; y++) {
+    for (let x = left + 4; x < right - 4; x++) {
       const i = y * size + x;
       const middle = (pixels[i] + pixels[i - 1] + pixels[i + 1] + pixels[i - size] + pixels[i + size]) / 5;
       const surrounding = (pixels[i - 4] + pixels[i + 4] + pixels[i - 4 * size] + pixels[i + 4 * size]) / 4;
@@ -119,100 +119,158 @@ function initialise() {
   });
   const detector = new Network([2, 6, 1], 932);
   for (let epoch = 0; epoch < 350; epoch++) detector.train(training, .13);
-  let sampleLabel, pixels, sampleActive, renderVersion = 0;
+  const cases = $("cases");
+  const originals = [...$("mri-references").querySelectorAll("figure")];
+  let mode, index, pixels, bounds, score, renderVersion = 0;
   const show = message => { $("result").textContent = message; };
 
-  function drawPreview() {
-    input.drawImage(source, 0, 0, 288, 288);
+  function clearAnalysis() {
+    pixels = null;
+    bounds = undefined;
     overlay.clearRect(0, 0, 288, 288);
-    $("detect").disabled = false;
+    input.clearRect(0, 0, 288, 288);
+    $("detect").disabled = true;
     $("reveal").disabled = true;
+    $("reference-panel").hidden = true;
+    $("comparison-panel").hidden = true;
   }
 
-  const cases = $("cases");
-  blindCases.forEach((_, index) => {
-    const option = document.createElement("option");
-    option.value = String(index);
-    option.textContent = `Case ${String(index + 1).padStart(2, "0")}`;
-    cases.append(option);
-  });
+  function readImage(image) {
+    const scale = size / Math.max(image.width, image.height);
+    const width = image.width * scale;
+    const height = image.height * scale;
+    const x = (size - width) / 2;
+    const y = (size - height) / 2;
+    bounds = { left: Math.ceil(x), top: Math.ceil(y), right: Math.floor(x + width), bottom: Math.floor(y + height) };
+    sourceContext.fillStyle = "#000";
+    sourceContext.fillRect(0, 0, size, size);
+    sourceContext.drawImage(image, x, y, width, height);
+    const rgba = sourceContext.getImageData(0, 0, size, size).data;
+    pixels = Float32Array.from({ length: size ** 2 }, (_, i) =>
+      .2126 * rgba[i * 4] + .7152 * rgba[i * 4 + 1] + .0722 * rgba[i * 4 + 2]);
+  }
 
-  function newSample(index) {
-    renderVersion++;
-    $("image").value = "";
-    sampleActive = true;
-    const example = blindCases[index];
+  async function newSample(nextIndex) {
+    const version = ++renderVersion;
+    mode = $("mode").value;
+    index = nextIndex;
     cases.value = String(index);
-    sampleLabel = example.label;
-    pixels = phantom(size, sampleLabel, randomGenerator(example.seed), example);
-    const frame = sourceContext.createImageData(size, size);
-    pixels.forEach((value, index) => frame.data.set([value, value, value, 255], index * 4));
-    sourceContext.putImageData(frame, 0, 0);
-    drawPreview();
-    show(`Case ${index + 1} of ${blindCases.length} ready. Run the detector to make a prediction.`);
+    $("image").value = "";
+    clearAnalysis();
+    $("input").hidden = mode === "mri";
+    $("original-mri").hidden = mode !== "mri";
+    const count = mode === "mri" ? originals.length : blindCases.length;
+    if (mode === "mri") {
+      const original = $("original-mri");
+      const url = originals[index].querySelector("img").dataset.src;
+      original.alt = `Published knee MRI, case ${index + 1} of ${count}`;
+      original.src = url;
+      show(`Loading MRI case ${index + 1} of ${count}…`);
+      try {
+        const response = await fetch(url, { referrerPolicy: "no-referrer" });
+        if (!response.ok) throw new Error("MRI request failed");
+        const bitmap = await createImageBitmap(await response.blob());
+        try {
+          if (version !== renderVersion) return;
+          readImage(bitmap);
+        } finally {
+          bitmap.close();
+        }
+      } catch {
+        if (version !== renderVersion) return;
+        show("The source image could not be read for contrast analysis. You can still reveal its published finding.");
+        $("reveal").disabled = false;
+        return;
+      }
+    } else {
+      const example = blindCases[index];
+      pixels = phantom(size, example.label, randomGenerator(example.seed), example);
+      const frame = sourceContext.createImageData(size, size);
+      pixels.forEach((value, i) => frame.data.set([value, value, value, 255], i * 4));
+      sourceContext.putImageData(frame, 0, 0);
+      input.drawImage(source, 0, 0, 288, 288);
+    }
+    $("detect").disabled = false;
+    show(`Case ${index + 1} of ${count} ready. Select Analyze image to begin.`);
   }
 
+  function resetCases() {
+    cases.replaceChildren();
+    const count = $("mode").value === "mri" ? originals.length : blindCases.length;
+    for (let i = 0; i < count; i++) {
+      const option = document.createElement("option");
+      option.value = String(i);
+      option.textContent = `Case ${String(i + 1).padStart(2, "0")}`;
+      cases.append(option);
+    }
+    newSample(0);
+  }
+
+  $("mode").onchange = resetCases;
   cases.onchange = () => newSample(Number(cases.value));
-  $("sample").onclick = () => newSample((Number(cases.value) + 1) % blindCases.length);
+  $("sample").onclick = () => newSample((Number(cases.value) + 1) % cases.options.length);
+
   $("image").onchange = async event => {
     const file = event.target.files[0];
     if (!file) return;
-    const version = ++renderVersion;
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 10 * 1024 * 1024) {
-      show("Choose a PNG, JPEG or WebP up to 10 MB. The previous image is still displayed.");
+      show("Choose a PNG, JPEG or WebP up to 10 MB.");
       return;
     }
-    $("detect").disabled = true;
-    $("reveal").disabled = true;
+    const version = ++renderVersion;
+    mode = "upload";
+    clearAnalysis();
+    $("input").hidden = false;
+    $("original-mri").hidden = true;
     show("Loading image…");
     try {
       const bitmap = await createImageBitmap(file);
-      if (version !== renderVersion) {
+      try {
+        if (version !== renderVersion) return;
+        readImage(bitmap);
+      } finally {
         bitmap.close();
-        return;
       }
-      const scale = size / Math.max(bitmap.width, bitmap.height);
-      const width = bitmap.width * scale;
-      const height = bitmap.height * scale;
-      sourceContext.fillStyle = "#000";
-      sourceContext.fillRect(0, 0, size, size);
-      sourceContext.drawImage(bitmap, (size - width) / 2, (size - height) / 2, width, height);
-      bitmap.close();
-      const rgba = sourceContext.getImageData(0, 0, size, size).data;
-      pixels = Float32Array.from({ length: size ** 2 }, (_, index) =>
-        .2126 * rgba[index * 4] + .7152 * rgba[index * 4 + 1] + .0722 * rgba[index * 4 + 2]);
-      sampleActive = false;
-      drawPreview();
-      show("Photo ready. The detector will flag local brightness changes.");
-    } catch {
-      if (version !== renderVersion) return;
+      input.drawImage(source, 0, 0, 288, 288);
       $("detect").disabled = false;
-      show("The image could not be opened. The previous image is still displayed.");
+      show("Photo ready. Select Analyze image to inspect pixel contrast.");
+    } catch {
+      if (version === renderVersion) show("The uploaded image could not be opened.");
     }
   };
 
   $("detect").onclick = () => {
-    const features = inspect(pixels, size);
+    const features = inspect(pixels, size, bounds);
     overlay.drawImage(source, 0, 0, 288, 288);
     overlay.fillStyle = "rgba(255, 183, 74, .65)";
     for (const { x, y } of features.peaks) overlay.fillRect(x * 4, y * 4, 4, 4);
-    const count = features.peaks.length;
-    if (sampleActive) {
-      const score = detector.predict(features.input);
-      show(`Prediction: ${score >= .5 ? "injected bright spot" : "no injected bright spot"}. Synthetic model score: ${(score * 100).toFixed(1)}%.`);
-      $("reveal").disabled = false;
+    if (mode === "synthetic") {
+      score = detector.predict(features.input);
+      show(`Prediction: ${score >= .5 ? "injected bright spot" : "no injected bright spot"}. Bright-spot model score: ${(score * 100).toFixed(1)}%.`);
     } else {
-      show(count ? `Highlighted ${count} high-contrast sample locations on the photo.` : "No locations exceeded the contrast threshold.");
+      const count = features.peaks.length;
+      const peak = features.peaks[0]?.contrast;
+      show(count ? `Flagged ${count} sample locations. The strongest local brightness difference was ${peak.toFixed(1)} on a 0–255 scale.` : "No locations exceeded the local brightness threshold.");
     }
+    $("reveal").disabled = mode === "upload";
   };
 
   $("reveal").onclick = () => {
-    const correct = Number(detector.predict(inspect(pixels, size).input) >= .5) === sampleLabel;
-    show(`${sampleLabel ? "A bright spot was added." : "No bright spot was added."} The model predicted ${correct ? "correctly" : "incorrectly"}.`);
+    if (mode === "mri") {
+      const reference = originals[index].querySelectorAll("details p");
+      $("reference").replaceChildren(...Array.from(reference, item => item.cloneNode(true)));
+      $("comparison").textContent = "Clinical agreement is unscored. The algorithm measures pixel contrast, while the published caption describes anatomy and clinical findings. The reference has no pixel-level labels for an overlap score.";
+    } else {
+      const label = blindCases[index].label;
+      $("reference").textContent = label ? "A bright spot was added." : "No bright spot was added.";
+      $("comparison").textContent = Number(score >= .5) === label ? "The prediction matches the synthetic label." : "The prediction differs from the synthetic label.";
+    }
+    $("reference-panel").hidden = false;
+    $("comparison-panel").hidden = false;
     $("reveal").disabled = true;
   };
 
-  newSample(0);
+  resetCases();
   startSimulation($);
 }
 
@@ -395,3 +453,5 @@ function startSimulation($) {
 }
 
 if (typeof document !== "undefined") initialise();
+
+if (typeof module !== "undefined") module.exports = { Network, inspect, phantom, randomGenerator };
