@@ -14,8 +14,9 @@
 <header class="hero"><p>KAGGLE COMPETITION</p><h1>RSNA Knee<br>Abnormality Detection</h1><p>Study-level MRI findings and evaluation for the pretrained Kaggle v76 model.</p></header>
 <section aria-labelledby="study-title" id="pretrained-review">
 <h2 id="study-title">How well does v76 detect knee abnormalities?</h2>
+<div class="panel evaluation"><h3>Run the 58-exam expert evaluation</h3><p>The private Kaggle workflow runs frozen L34 weights on the original RSNA expert-labelled exams. It uses 12 exams to fit a decision threshold, 12 for validation and 34 for testing. Each test case shows MRI slices and all 12 model scores beside the corresponding expert label, with misses, false alarms and score differences. Split-level accuracy, balanced accuracy and AUROC appear after inference.</p><p>The portfolio has no completed results from this new run. Use an authorised Kaggle copy with the competition data and original model weights attached.</p><a class="primary" href="https://github.com/kehoekatherine/oxford-ai-portfolio/blob/main/docs/rsna-knee-abnormality-detection/expert-evaluation/rsna-gold58-l34.ipynb">Open the Gold-58 evaluation notebook</a></div>
 <div class="panel study-review">
-<h3>Published examples show what the model flags</h3>
+<h3>Published v76 example scores</h3>
 <p>The three public examples have model scores but no expert labels. They show which findings v76 prioritised. Whether those findings match an expert assessment remains unknown.</p>
 <div class="toolbar" id="study-toolbar" hidden>
 <label>Study <select id="study-choice"></select></label><button id="study-next">Next study</button>

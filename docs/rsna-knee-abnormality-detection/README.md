@@ -31,6 +31,10 @@ The authors report using a separate external set for model selection and did not
 
 Sources: [v76 release and leaderboard results](https://github.com/huanghoujing/kaggle_rsna2026_knee), [58-study check and training membership](https://github.com/huanghoujing/kaggle_rsna2026_knee/blob/reproduce/docs/training.md#the-gold-58-check), [published model output](https://www.kaggle.com/code/houjinghuang/rsna-knee-v76-inference/output).
 
+## Gold-58 expert evaluation with L34
+
+The [Gold-58 notebook](expert-evaluation/rsna-gold58-l34.ipynb) wraps the released L34 inference cell with a reproducible 12/12/34 threshold-fitting, validation and test split. It uses the original RSNA binary annotations, compares all 12 findings, and exposes a test study and DICOM slice browser. It reports errors and compares the fitted threshold with a fixed 0.50 threshold. L34's weights are frozen, and its authors report having excluded these 58 exams from weight fitting. Some upstream label development used the gold studies, which limits independence. The notebook has not been run on the authorised Kaggle data in this project. The public viewer remains a separate v76 example.
+
 ## Reproduce and compare
 
 Run the upstream inference notebook or follow its local setup and weight instructions. Review the three published examples in the browser or import a v76 CSV and an expert CSV with matching StudyInstanceUID values and the twelve RSNA columns. Reference values may be 0, 1, or blank when unknown. The viewer reports study-level differences and Brier score, plus cohort per-finding AUROC and coverage. It averages findings with both positive and negative reference examples. The viewer cannot verify whether imported data were excluded from training.
