@@ -12,14 +12,14 @@ A small neural network can learn to identify an injected bright spot using two l
 
 ## Architecture and model card
 
-- **Synthetic reveal.** A procedural grayscale knee phantom, optionally with an injected spot, feeds a local contrast filter. Peak contrast and the number of flagged locations feed a 2 → 6 → 1 network with tanh hidden units and a sigmoid head.
+- **Synthetic reveal.** The 12 selectable grayscale knee phantoms vary in width, position, tilt and noise, and six contain an injected spot. The image feeds a local contrast filter. Peak contrast and the number of flagged locations feed a 2 → 6 → 1 network with tanh hidden units and a sigmoid head.
 - **Photo upload.** The browser decodes PNG, JPEG or WebP and resizes it into a 72 × 72 image. The detector highlights pixels whose local brightness contrast exceeds the fixed threshold. The synthetic classifier is reserved for generated samples.
 - **Learning simulation.** A separate 2 → 4 → 5 → 7 → 2 → 1 network trains on a circle classification task. The interface shows the decision surface and binary cross-entropy on separate training and holdout points.
 - **Deployment.** Static HTML, CSS and JavaScript run without dependencies or a backend. GitHub Pages serves the portfolio's docs directory. Revert the publishing commit and redeploy to roll back.
 
 ## Reproduce locally
 
-Open index.html in a modern browser from a checkout. Use New blind sample, Run detector and Reveal sample label in that order. Upload a photo and rerun the detector to inspect local contrast. In the simulation, use Step for one mini-batch or Play for continuous training. Run `node --check lab.js` to check JavaScript syntax.
+Open index.html in a modern browser from a checkout. Choose a case from Blind sample or use Next sample, then select Run detector and Reveal sample label. Upload a photo and rerun the detector to inspect local contrast. In the simulation, use Step for one mini-batch or Play for continuous training. Run `node --check lab.js` to check JavaScript syntax.
 
 ## Responsible AI
 

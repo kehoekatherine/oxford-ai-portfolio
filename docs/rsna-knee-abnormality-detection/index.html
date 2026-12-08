@@ -13,9 +13,9 @@
 <header class="hero"><p>KAGGLE COMPETITION</p><h1>RSNA Knee<br>Abnormality Detection</h1><p>An interactive study in image anomalies and neural network learning.</p></header>
 <section aria-labelledby="reveal-title">
 <h2 id="reveal-title">Test reveal</h2>
-<p>Try a blind synthetic case, run the detector, then reveal whether a bright spot was added. Or upload a knee photo to inspect unusually bright pixel regions. Photo results describe image contrast only. For example, a reflection or lighting change can trigger the overlay.</p>
+<p>Choose from 12 synthetic knee images, run the detector, then reveal whether a bright spot was added. Or upload a knee photo to inspect unusually bright pixel regions. Photo results describe image contrast only. For example, a reflection or lighting change can trigger the overlay.</p>
 <div class="panel">
-<div class="toolbar"><button id="sample">New blind sample</button><label class="upload">Upload knee image <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<div class="toolbar"><label>Blind sample <select id="cases"></select></label><button id="sample">Next sample</button><label class="upload">Upload knee image <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
 <div class="viewer">
 <div><h3>Input image</h3><canvas id="input" width="288" height="288" role="img" aria-label="Image being inspected"></canvas></div>
 <div><h3>Pixel contrast overlay</h3><canvas id="overlay" width="288" height="288" role="img" aria-label="Image with amber markers on unusually bright regions"></canvas></div>

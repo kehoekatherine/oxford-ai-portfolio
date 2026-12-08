@@ -53,12 +53,13 @@ class Network {
   }
 }
 
-function phantom(size, label, random) {
+function phantom(size, label, random, anatomy = {}) {
+  const { shift = 0, tilt = 0, width = 1 } = anatomy;
   const spotX = .35 + random() * .3;
   const spotY = .38 + random() * .25;
   return Float32Array.from({ length: size ** 2 }, (_, index) => {
-    const x = (index % size) / size;
     const y = Math.floor(index / size) / size;
+    const x = ((index % size) / size - .5 - shift - tilt * (y - .5)) / width + .5;
     const ellipse = (cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2;
     const femur = ellipse(.49, .33, .24, .21);
     const tibia = ellipse(.51, .67, .23, .16);
@@ -88,6 +89,21 @@ function inspect(pixels, size) {
   };
 }
 
+const blindCases = [
+  { seed: 1421, label: 0, shift: -.024, width: .91, tilt: .07 },
+  { seed: 2719, label: 1, shift: .012, width: 1.03, tilt: -.06 },
+  { seed: 3823, label: 1, shift: -.014, width: .88, tilt: .04 },
+  { seed: 4919, label: 0, shift: .02, width: 1.08, tilt: -.03 },
+  { seed: 5701, label: 1, shift: -.016, width: 1.04, tilt: .1 },
+  { seed: 6781, label: 0, shift: .026, width: .94, tilt: .02 },
+  { seed: 7561, label: 0, shift: -.01, width: 1.1, tilt: -.08 },
+  { seed: 8231, label: 1, shift: .006, width: .98, tilt: .06 },
+  { seed: 9181, label: 0, shift: -.019, width: 1.02, tilt: -.09 },
+  { seed: 10177, label: 1, shift: .021, width: .95, tilt: -.04 },
+  { seed: 11213, label: 1, shift: -.031, width: 1.07, tilt: .05 },
+  { seed: 12547, label: 0, shift: .029, width: .89, tilt: .04 }
+];
+
 function initialise() {
   const $ = id => document.getElementById(id);
   const size = 72;
@@ -113,20 +129,31 @@ function initialise() {
     $("reveal").disabled = true;
   }
 
-  function newSample() {
+  const cases = $("cases");
+  blindCases.forEach((_, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = `Case ${String(index + 1).padStart(2, "0")}`;
+    cases.append(option);
+  });
+
+  function newSample(index) {
     renderVersion++;
     $("image").value = "";
     sampleActive = true;
-    sampleLabel = Number(Math.random() >= .5);
-    pixels = phantom(size, sampleLabel, Math.random);
+    const example = blindCases[index];
+    cases.value = String(index);
+    sampleLabel = example.label;
+    pixels = phantom(size, sampleLabel, randomGenerator(example.seed), example);
     const frame = sourceContext.createImageData(size, size);
     pixels.forEach((value, index) => frame.data.set([value, value, value, 255], index * 4));
     sourceContext.putImageData(frame, 0, 0);
     drawPreview();
-    show("Synthetic case ready. Run the detector to make a prediction.");
+    show(`Case ${index + 1} of ${blindCases.length} ready. Run the detector to make a prediction.`);
   }
 
-  $("sample").onclick = newSample;
+  cases.onchange = () => newSample(Number(cases.value));
+  $("sample").onclick = () => newSample((Number(cases.value) + 1) % blindCases.length);
   $("image").onchange = async event => {
     const file = event.target.files[0];
     if (!file) return;
@@ -185,7 +212,7 @@ function initialise() {
     $("reveal").disabled = true;
   };
 
-  newSample();
+  newSample(0);
   startSimulation($);
 }
 
