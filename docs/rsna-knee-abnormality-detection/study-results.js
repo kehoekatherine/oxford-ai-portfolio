@@ -15,6 +15,14 @@ const findings = [
   ["Fracture", "Fracture"]
 ];
 
+// Rounded scores from version 2 of the v76 Kaggle notebook's published
+// submission.csv. Use local display IDs in place of the source study UIDs.
+const publishedScores = [
+  [.025, .045, .919, .039, .445, .066, .147, .295, .094, .947, .077, .038],
+  [.057, .039, .816, .070, .302, .318, .855, .466, .217, .051, .248, .112],
+  [.033, .027, .153, .057, .541, .324, .757, .235, .096, .059, .097, .034]
+];
+
 function readStudyCsv(text, reference = false) {
   // Competition exports contain identifiers, fixed column names and numeric scores.
   const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim());
@@ -52,13 +60,14 @@ function initialiseStudyReview() {
   const results = $("study-body");
   let predictions = new Map();
   let references = new Map();
+  let published = false;
 
   function render() {
     results.replaceChildren();
     const scores = predictions.get(picker.value);
     $("study-table").hidden = !scores;
     if (!scores) return;
-    const reference = references.get(picker.value);
+    const reference = published ? undefined : references.get(picker.value);
     let compared = 0;
     let squaredError = 0;
     findings.forEach(([, name], index) => {
@@ -81,6 +90,23 @@ function initialiseStudyReview() {
       : "Reference labels are unavailable for this study.";
   }
 
+  function showStudies(data, fromPublishedSource = false) {
+    predictions = data;
+    published = fromPublishedSource;
+    picker.replaceChildren();
+    for (const [index, id] of [...data.keys()].entries()) {
+      picker.append(new Option(`Study ${index + 1}`, id));
+    }
+    $("study-toolbar").hidden = false;
+  }
+
+  $("study-published").onclick = () => {
+    showStudies(new Map(publishedScores.map((scores, i) => [String(i + 1), scores])), true);
+    $("study-predictions").value = "";
+    $("prediction-status").textContent = "Loaded 3 examples from the published v76 notebook.";
+    render();
+  };
+
   function connect(inputId, statusId, reference) {
     $(inputId).onchange = async event => {
       const input = event.currentTarget;
@@ -93,12 +119,7 @@ function initialiseStudyReview() {
         if (reference) {
           references = data;
         } else {
-          predictions = data;
-          picker.replaceChildren();
-          for (const [index, id] of [...data.keys()].entries()) {
-            picker.append(new Option(`Study ${index + 1}`, id));
-          }
-          $("study-toolbar").hidden = false;
+          showStudies(data);
         }
         $(statusId).textContent = `Loaded ${data.size} ${reference ? "reference" : "prediction"} ${data.size === 1 ? "study" : "studies"}.`;
         render();
@@ -118,4 +139,4 @@ function initialiseStudyReview() {
 }
 
 if (typeof document !== "undefined") initialiseStudyReview();
-if (typeof module !== "undefined") module.exports = { readStudyCsv };
+if (typeof module !== "undefined") module.exports = { readStudyCsv, publishedScores };

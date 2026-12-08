@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="lab.css?v=7">
 <script defer src="lab.js?v=6"></script>
-<script defer src="study-results.js"></script>
+<script defer src="study-results.js?v=2"></script>
 </head>
 <body><main>
 <nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/rsna-knee-abnormality-detection">Source and case study</a></nav>
@@ -17,6 +17,15 @@
 <p>Review all 12 finding scores per MRI study from the released RSNA v76 model. The authors reported <strong>0.950 private leaderboard macro AUROC</strong> on the competition test set.</p>
 <div class="panel">
 <p>Run the <a href="https://www.kaggle.com/code/houjinghuang/rsna-knee-v76-inference">v76 Kaggle inference notebook</a> on authorised full-study DICOM data, or use the <a href="https://github.com/huanghoujing/kaggle_rsna2026_knee/blob/reproduce/docs/submission.md">local inference instructions and released weights</a>. Open the generated prediction CSV here to review each study. The file stays in this tab.</p>
+<div class="toolbar"><button id="study-published">Load 3 published v76 examples</button><a href="https://www.kaggle.com/code/houjinghuang/rsna-knee-v76-inference/output">Original Kaggle output</a></div>
+<p class="note">These are v76 scores from the three example DICOM studies. Scores are rounded to three decimals. Case identifiers and scans stay at the source. Expert labels are unavailable for these examples.</p>
+<details><summary>Where to get full knee MRI studies</summary>
+<ul>
+<li><a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data?select=test_series">RSNA Kaggle example studies</a> are the source used by v76. Access is subject to the <a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/rules">competition data terms</a>.</li>
+<li><a href="https://fastmri.med.nyu.edu/">NYU fastMRI</a> offers multi-sequence clinical knee DICOM through its data sharing agreement. It is a candidate for external evaluation after preparing compatible inputs and obtaining reference labels.</li>
+<li>The <a href="https://www.osirix-viewer.com/resources/dicom-image-library/">OsiriX DICOM library</a> lists the KNEE and KNIX archives for research and teaching. Download requires a Premium Membership. Compatibility with v76 is unverified.</li>
+</ul>
+</details>
 <div class="study-files">
 <div><label>v76 prediction CSV <input id="study-predictions" type="file" accept=".csv,text/csv"></label><p id="prediction-status" role="status"></p></div>
 <div><label>Optional expert reference CSV <input id="study-reference" type="file" accept=".csv,text/csv"></label><p id="reference-status" role="status"></p></div>

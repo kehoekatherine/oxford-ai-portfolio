@@ -35,6 +35,12 @@ The authors of [RSNA v76](https://github.com/huanghoujing/kaggle_rsna2026_knee) 
 
 Open `index.html` in a modern browser. Choose Real knee MRI or Synthetic blind test, select a case, choose Analyze image, then Reveal reference finding. Use Next sample to continue. Run `node evaluate.cjs` with Node.js 18 or later to reproduce the held-out experiment, and `node --check lab.js` to check syntax. No packages need to be installed.
 
+### Full-study examples
+
+The portfolio can load three sets of study-level model scores from [version 2 of the published v76 Kaggle notebook output](https://www.kaggle.com/code/houjinghuang/rsna-knee-v76-inference/output). The demo rounds scores to three decimals and uses local display IDs. The [Kaggle data page](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data?select=test_series) provides the corresponding example DICOM series under [competition terms](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/rules). The portfolio hosts model scores only, and the example studies do not have public expert labels for agreement scoring. These are outputs from the original author's run, without independent validation here.
+
+[NYU fastMRI](https://fastmri.med.nyu.edu/) provides multi-sequence clinical DICOM studies under a data sharing agreement. The [OsiriX DICOM library](https://www.osirix-viewer.com/resources/dicom-image-library/) lists KNEE and KNIX teaching archives under its membership and research-use terms. Neither source has been run through v76 for this portfolio.
+
 ## Published MRI review cases
 
 The live demonstration includes six Creative Commons–licensed images from Wikimedia Commons. The case review shows the published image and a computed local-brightness overlay side by side. Published findings are paraphrased and revealed with the source and licence. Clinical agreement is unscored because the artifact detector and source captions measure different outcomes. Original images may include annotations. Cases 3 and 4 come from the same study. The images are teaching examples and are excluded from training and evaluation.
