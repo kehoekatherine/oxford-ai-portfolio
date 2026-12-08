@@ -33,7 +33,34 @@ Sources: [v76 release and leaderboard results](https://github.com/huanghoujing/k
 
 ## Gold-58 expert evaluation with L34
 
-The [Gold-58 notebook](expert-evaluation/rsna-gold58-l34.ipynb) wraps the released L34 inference cell with a reproducible 12/12/34 threshold-fitting, validation and test split. It uses the original RSNA binary annotations, compares all 12 findings, and exposes a test study and DICOM slice browser. It reports errors and compares the fitted threshold with a fixed 0.50 threshold. L34's weights are frozen, and its authors report having excluded these 58 exams from weight fitting. Some upstream label development used the gold studies, which limits independence. The notebook has not been run on the authorised Kaggle data in this project. The public viewer remains a separate v76 example.
+The [Gold-58 notebook](expert-evaluation/rsna-gold58-l34.ipynb) wraps the released L34 inference cell with a reproducible 12/12/34 threshold-fitting, validation and test split. It uses the original RSNA binary annotations, compares all 12 findings, and exposes a test study and DICOM slice browser. It reports errors and compares the fitted threshold with a fixed 0.50 threshold. L34's weights are frozen, and its authors report having excluded these 58 exams from weight fitting. Some upstream label development used the gold studies, which limits independence. The private Kaggle run completed on 8 December 2026 and returned one score row for each of the 58 exams, with no missing or fallback score rows. The fitted threshold was 0.45. The public viewer remains a separate v76 example.
+
+### Completed L34 results
+
+At the frozen 0.45 threshold, L34 correctly classified 368 of 408 finding decisions on 34 test exams. It missed 28 expert-positive findings and raised 12 false alarms. Balanced accuracy was 87.8%, a 0.7 percentage-point gain over the fixed 0.50 threshold. Training accuracy for the pretrained weights was unavailable. The fitting row measures the threshold fitted on those same 12 exams.
+
+| Split | Exams | Accuracy | Balanced accuracy | Macro AUROC | Misses | False alarms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Threshold fitting | 12 | 88.2% | 86.6% | 0.929 | 11 | 6 |
+| Validation | 12 | 85.4% | 82.7% | 0.907 | 11 | 10 |
+| Test | 34 | 90.2% | 87.8% | 0.957 | 28 | 12 |
+
+| Test finding | Expert positives | Misses | False alarms | AUROC |
+| --- | ---: | ---: | ---: | ---: |
+| ACL | 9 | 1 | 0 | 1.000 |
+| MCL | 5 | 2 | 0 | 0.972 |
+| Medial meniscal tear | 14 | 0 | 1 | 0.993 |
+| Lateral meniscal tear | 14 | 8 | 0 | 0.868 |
+| Medial OA | 12 | 4 | 0 | 1.000 |
+| Lateral OA | 6 | 3 | 1 | 0.875 |
+| Patellofemoral OA | 16 | 4 | 0 | 0.951 |
+| Joint effusion | 19 | 0 | 7 | 0.989 |
+| Synovitis | 20 | 4 | 1 | 0.921 |
+| Baker’s cyst | 7 | 0 | 1 | 0.974 |
+| Bone contusion | 10 | 0 | 1 | 0.996 |
+| Fracture | 8 | 2 | 0 | 0.942 |
+
+The original MRI slices, study identifiers and per-study reference/prediction pairs stay in the private evaluation environment.
 
 ## Reproduce and compare
 
