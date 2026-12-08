@@ -15,14 +15,6 @@ const findings = [
   ["Fracture", "Fracture"]
 ];
 
-// Rounded scores from version 2 of the v76 Kaggle notebook's published
-// submission.csv. Use local display IDs in place of the source study UIDs.
-const publishedScores = [
-  [.025, .045, .919, .039, .445, .066, .147, .295, .094, .947, .077, .038],
-  [.057, .039, .816, .070, .302, .318, .855, .466, .217, .051, .248, .112],
-  [.033, .027, .153, .057, .541, .324, .757, .235, .096, .059, .097, .034]
-];
-
 function readStudyCsv(text, reference = false) {
   // Competition exports contain identifiers, fixed column names and numeric scores.
   const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim());
@@ -106,11 +98,10 @@ function initialiseStudyReview() {
   const results = $("study-body");
   let predictions = new Map();
   let references = new Map();
-  let published = false;
 
   function renderCohort() {
     const panel = $("cohort-panel");
-    panel.hidden = published || !predictions.size || !references.size;
+    panel.hidden = !predictions.size || !references.size;
     if (panel.hidden) return;
 
     const { count, rows, measured, macro } = cohortResults(predictions, references);
@@ -144,7 +135,7 @@ function initialiseStudyReview() {
     const scores = predictions.get(picker.value);
     $("study-table").hidden = !scores;
     if (!scores) return;
-    const reference = published ? undefined : references.get(picker.value);
+    const reference = references.get(picker.value);
     const { ranked, matched, unmatched, brier } = compareFindings(scores, reference);
     const scoreLabel = row => `${row.name} (${row.score.toFixed(3)})`;
     $("study-verdict").textContent = matched.length
@@ -152,7 +143,7 @@ function initialiseStudyReview() {
       : "Expert agreement cannot be determined";
     $("study-summary").textContent = matched.length
       ? `Mean squared difference (Brier score): ${brier.toFixed(3)} across matched labels. Lower is closer. Expert labels are scored as 1 for present and 0 for absent.`
-      : published ? "No expert reference was published for this example." : "No expert findings matched this study. Load labels with the same StudyInstanceUID to compare.";
+      : "No expert findings matched this study. Load labels with the same StudyInstanceUID to compare.";
     const largest = matched[0];
     $("study-highlights").textContent = largest
       ? `Largest difference: ${scoreLabel(largest)}. Expert: ${largest.label ? "present" : "absent"}. Difference: ${largest.difference.toFixed(3)}.`
@@ -170,9 +161,8 @@ function initialiseStudyReview() {
     }
   }
 
-  function showStudies(data, fromPublishedSource = false) {
+  function showStudies(data) {
     predictions = data;
-    published = fromPublishedSource;
     picker.replaceChildren();
     for (const [index, id] of [...data.keys()].entries()) {
       picker.append(new Option(`Study ${index + 1}`, id));
@@ -180,12 +170,6 @@ function initialiseStudyReview() {
     $("study-toolbar").hidden = false;
   }
 
-  $("study-published").onclick = () => {
-    showStudies(new Map(publishedScores.map((scores, i) => [String(i + 1), scores])), true);
-    $("study-predictions").value = "";
-    $("prediction-status").textContent = "Loaded 3 examples from the published v76 notebook.";
-    render();
-  };
 
   function connect(inputId, statusId, reference) {
     $(inputId).onchange = async event => {
@@ -212,12 +196,55 @@ function initialiseStudyReview() {
   connect("study-predictions", "prediction-status", false);
   connect("study-reference", "reference-status", true);
   picker.onchange = render;
-  $("study-published").click();
   $("study-next").onclick = () => {
     picker.selectedIndex = (picker.selectedIndex + 1) % picker.options.length;
     render();
   };
 }
 
-if (typeof document !== "undefined") initialiseStudyReview();
-if (typeof module !== "undefined") module.exports = { readStudyCsv, publishedScores, compareFindings, cohortResults };
+function initialiseFindingReview() {
+  const picker = document.getElementById("finding-choice");
+  const summary = document.getElementById("finding-summary");
+  const bars = document.getElementById("finding-bars");
+  const rows = [...document.querySelectorAll("#gold-finding-table tbody tr")];
+  const testCount = Number(document.querySelector("#gold58-results > table tbody tr:last-child td").textContent);
+  for (const [index, row] of rows.entries()) {
+    picker.append(new Option(row.cells[0].textContent, String(index)));
+  }
+
+  function renderFinding() {
+    const [name, presentText, missesText, alarmsText, auc] =
+      [...rows[picker.selectedIndex].cells].map(cell => cell.textContent);
+    const present = Number(presentText);
+    const misses = Number(missesText);
+    const alarms = Number(alarmsText);
+    const absent = testCount - present;
+    summary.textContent = `${name}. L34 detected ${present - misses} of ${present} expert-positive exams and correctly ruled out the finding in ${absent - alarms} of ${absent} expert-negative exams. AUROC ${auc}.`;
+    bars.replaceChildren();
+    for (const [label, correct, incorrect, error] of [
+      ["Expert present", present - misses, misses, "missed"],
+      ["Expert absent", absent - alarms, alarms, "false alarms"]
+    ]) {
+      const wrapper = document.createElement("div");
+      const caption = document.createElement("p");
+      caption.textContent = `${label} · ${correct} correct · ${incorrect} ${error}`;
+      const progress = document.createElement("meter");
+      progress.min = 0;
+      progress.max = correct + incorrect;
+      progress.value = correct;
+      progress.setAttribute("aria-label", caption.textContent);
+      wrapper.append(caption, progress);
+      bars.append(wrapper);
+    }
+  }
+
+  picker.selectedIndex = rows.findIndex(row => row.cells[0].textContent === "Lateral meniscal tear");
+  picker.onchange = renderFinding;
+  renderFinding();
+}
+
+if (typeof document !== "undefined") {
+  initialiseStudyReview();
+  initialiseFindingReview();
+}
+if (typeof module !== "undefined") module.exports = { readStudyCsv, compareFindings, cohortResults };

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaggle Competition: RSNA Knee Abnormality Detection</title>
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="lab.css?v=11">
+<link rel="stylesheet" href="lab.css?v=12">
 <script defer src="lab.js?v=11"></script>
-<script defer src="study-results.js?v=4"></script>
+<script defer src="study-results.js?v=5"></script>
 </head>
 <body><main>
 <nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/rsna-knee-abnormality-detection">Source and case study</a></nav>
@@ -16,7 +16,8 @@
 <h2 id="study-title">How well did L34 agree with RSNA experts?</h2>
 <div class="panel evaluation" id="gold58-results"><h3>L34 results against RSNA expert labels</h3><p><strong>90.2% test finding accuracy (368/408)</strong> · <strong>0.957 test macro AUROC</strong> · 34 test exams.</p><p>At the frozen 0.45 threshold, L34 correctly classified 368 of 408 finding decisions on 34 test exams. It missed 28 expert-positive findings and raised 12 false alarms. Balanced accuracy was 87.8%, a 0.7 percentage-point gain over the fixed 0.50 threshold. Training accuracy for the pretrained weights was unavailable. The fitting row measures the threshold fitted on those same 12 exams.</p><table class="study-scores"><thead><tr><th scope="col">Split</th><th scope="col">Exams</th><th scope="col">Accuracy</th><th scope="col">Balanced accuracy</th><th scope="col">Macro AUROC</th><th scope="col">Misses</th><th scope="col">False alarms</th></tr></thead><tbody><tr><th scope="row">Threshold fitting</th><td>12</td><td>88.2%</td><td>86.6%</td><td>0.929</td><td>11</td><td>6</td></tr>
 <tr><th scope="row">Validation</th><td>12</td><td>85.4%</td><td>82.7%</td><td>0.907</td><td>11</td><td>10</td></tr>
-<tr><th scope="row">Test</th><td>34</td><td>90.2%</td><td>87.8%</td><td>0.957</td><td>28</td><td>12</td></tr></tbody></table><p class="note">Validation AUROC averages 11 findings with both positive and negative examples. The fitting and test splits cover all 12.</p><details><summary>See all 12 findings on the test exams</summary><table class="study-scores"><thead><tr><th scope="col">Finding</th><th scope="col">Expert positives</th><th scope="col">Misses</th><th scope="col">False alarms</th><th scope="col">AUROC</th></tr></thead><tbody><tr><th scope="row">ACL</th><td>9</td><td>1</td><td>0</td><td>1.000</td></tr>
+<tr><th scope="row">Test</th><td>34</td><td>90.2%</td><td>87.8%</td><td>0.957</td><td>28</td><td>12</td></tr></tbody></table><p class="note">Validation AUROC averages 11 findings with both positive and negative examples. The fitting and test splits cover all 12.</p><div class="finding-review"><h3>Explore the 34 test exams by finding</h3><label>Finding <select id="finding-choice"></select></label><p id="finding-summary" role="status"></p><div class="finding-bars" id="finding-bars"></div></div>
+<details><summary>See all 12 findings on the test exams</summary><table class="study-scores" id="gold-finding-table"><thead><tr><th scope="col">Finding</th><th scope="col">Expert positives</th><th scope="col">Misses</th><th scope="col">False alarms</th><th scope="col">AUROC</th></tr></thead><tbody><tr><th scope="row">ACL</th><td>9</td><td>1</td><td>0</td><td>1.000</td></tr>
 <tr><th scope="row">MCL</th><td>5</td><td>2</td><td>0</td><td>0.972</td></tr>
 <tr><th scope="row">Medial meniscal tear</th><td>14</td><td>0</td><td>1</td><td>0.993</td></tr>
 <tr><th scope="row">Lateral meniscal tear</th><td>14</td><td>8</td><td>0</td><td>0.868</td></tr>
@@ -27,10 +28,9 @@
 <tr><th scope="row">Synovitis</th><td>20</td><td>4</td><td>1</td><td>0.921</td></tr>
 <tr><th scope="row">Baker’s cyst</th><td>7</td><td>0</td><td>1</td><td>0.974</td></tr>
 <tr><th scope="row">Bone contusion</th><td>10</td><td>0</td><td>1</td><td>0.996</td></tr>
-<tr><th scope="row">Fracture</th><td>8</td><td>2</td><td>0</td><td>0.942</td></tr></tbody></table><p>Lateral meniscal tears accounted for the most misses (8 of 14). Effusion accounted for the most false alarms (7). The model missed 2 of 8 fractures and flagged 1 false bone contusion.</p></details><p>MRI slices, expert labels and case-level scores are available to authorised viewers in the <a href="https://www.kaggle.com/code/katherinekehoe/rsna-gold-58-expert-evaluation/notebook?scriptVersionId=379916867">private Kaggle run</a>.</p><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/blob/main/docs/rsna-knee-abnormality-detection/expert-evaluation/rsna-gold58-l34.ipynb">Open the reproducible evaluation notebook</a></div>
-<div class="panel study-review" id="v76-examples">
-<h3>Published v76 example scores</h3>
-<p>The three public examples have model scores but no expert labels. They show which findings v76 prioritised. Whether those findings match an expert assessment remains unknown.</p>
+<tr><th scope="row">Fracture</th><td>8</td><td>2</td><td>0</td><td>0.942</td></tr></tbody></table><p>Lateral meniscal tears accounted for the most misses (8 of 14). Effusion accounted for the most false alarms (7). The model missed 2 of 8 fractures and flagged 1 false bone contusion.</p></details><p>Open the case-by-case view to see each MRI slice and compare the model score with its expert label. Access requires Kaggle sign-in and RSNA competition authorisation. <a href="https://www.kaggle.com/code/katherinekehoe/rsna-gold-58-expert-evaluation/notebook?scriptVersionId=379916867">Open MRI slices and expert comparisons in Kaggle</a>.</p><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/blob/main/docs/rsna-knee-abnormality-detection/expert-evaluation/rsna-gold58-l34.ipynb">Open the reproducible evaluation notebook</a></div>
+<div class="panel study-review" id="matched-case-review">
+<h3>Review your own matched cases</h3><p>Load predictions and expert labels for the same MRI exams to compare all 12 findings locally.</p>
 <div class="toolbar" id="study-toolbar" hidden>
 <label>Study <select id="study-choice"></select></label><button id="study-next">Next study</button>
 </div>
@@ -38,11 +38,10 @@
 <div class="study-conclusion" role="status"><h3 id="study-verdict"></h3><p id="study-summary"></p><p id="study-highlights"></p></div>
 <table class="study-scores"><thead><tr><th scope="col">Finding</th><th scope="col">Model score<br><small>0 to 1</small></th><th scope="col">Expert reference</th><th scope="col">Difference<br><small>0 is closest</small></th></tr></thead><tbody id="study-body"></tbody></table>
 </div>
-<div class="toolbar study-actions"><button id="study-published">Load 3 published v76 examples</button><a href="https://www.kaggle.com/code/houjinghuang/rsna-knee-v76-inference/output">Original Kaggle output</a></div>
 <details class="study-import"><summary>Compare your model scores with expert labels</summary>
-<p>Load a v76 prediction CSV and an expert reference CSV for the same studies. Files stay in this tab.</p>
+<p>Load a prediction CSV and an expert reference CSV for the same studies. Files stay in this tab.</p>
 <div class="study-files">
-<div><label>v76 prediction CSV <input id="study-predictions" type="file" accept=".csv,text/csv"></label><p id="prediction-status" role="status"></p></div>
+<div><label>Model prediction CSV <input id="study-predictions" type="file" accept=".csv,text/csv"></label><p id="prediction-status" role="status"></p></div>
 <div><label>Optional expert reference CSV <input id="study-reference" type="file" accept=".csv,text/csv"></label><p id="reference-status" role="status"></p></div>
 </div>
 <p class="note">Use the <a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview/evaluation">RSNA submission columns</a> in both files. Reference findings use 0 for absent, 1 for present, or a blank for unknown. Studies are matched by StudyInstanceUID.</p>
@@ -69,7 +68,7 @@
 </section>
 <section aria-labelledby="reveal-title">
 <h2 id="reveal-title">Published MRI teaching cases</h2>
-<p>Explore the published findings and anatomy for each image. These are teaching images with source captions. <a href="#v76-examples">View v76 study predictions</a>.</p>
+<p>Explore the published findings and anatomy for each image. These are teaching images with source captions. <a href="#gold58-results">Review L34 test findings</a>.</p>
 <div class="panel" id="mri-review">
 <div class="toolbar"><label>Case <select id="cases"></select></label><button id="sample">Next sample</button></div>
 <div class="viewer review-viewer">
