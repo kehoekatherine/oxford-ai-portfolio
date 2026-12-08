@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaggle Competition: RSNA Knee Abnormality Detection</title>
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="lab.css?v=10">
-<script defer src="lab.js?v=10"></script>
-<script defer src="study-results.js?v=3"></script>
+<link rel="stylesheet" href="lab.css?v=11">
+<script defer src="lab.js?v=11"></script>
+<script defer src="study-results.js?v=4"></script>
 </head>
 <body><main>
 <nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/rsna-knee-abnormality-detection">Source and case study</a></nav>
-<header class="hero"><p>KAGGLE COMPETITION</p><h1>RSNA Knee<br>Abnormality Detection</h1><p>An interactive study in image anomalies and neural network learning.</p></header>
+<header class="hero"><p>KAGGLE COMPETITION</p><h1>RSNA Knee<br>Abnormality Detection</h1><p>Study-level MRI findings and evaluation for the pretrained Kaggle v76 model.</p></header>
 <section aria-labelledby="study-title" id="pretrained-review">
 <h2 id="study-title">How well does v76 detect knee abnormalities?</h2>
 <div class="panel study-review">
@@ -33,9 +33,15 @@
 </div>
 <p class="note">Use the <a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview/evaluation">RSNA submission columns</a> in both files. Reference findings use 0 for absent, 1 for present, or a blank for unknown. Studies are matched by StudyInstanceUID.</p>
 </details>
+<div id="cohort-panel" hidden>
+<h3>Expert-labelled cohort results</h3><p id="cohort-summary" role="status"></p>
+<table class="study-scores"><thead><tr><th scope="col">Finding</th><th scope="col">Present</th><th scope="col">Absent</th><th scope="col">AUROC</th></tr></thead><tbody id="cohort-body"></tbody></table>
+<p class="note">AUROC requires both present and absent expert labels. Independent validation requires exams unseen during training or model selection.</p>
 </div>
-<div class="panel evaluation"><h3>What the competition benchmark tells us</h3>
+</div>
+<div class="panel evaluation"><h3>Expert references and benchmark evidence</h3>
 <p>The v76 authors reported <strong>0.950 private leaderboard macro AUROC</strong>. This measures how well the model ranked studies with a finding above studies without it, averaged across the 12 findings. It is neither an accuracy percentage nor an agreement score for an individual exam.</p>
+<p>The authors also reported <strong>0.9754 macro AUROC on 58 expert-labelled RSNA studies</strong>. These exams were part of v76 training, so the result checks the inference pipeline. Independent per-study agreement is still pending. <a href="https://github.com/huanghoujing/kaggle_rsna2026_knee/blob/reproduce/docs/training.md#the-gold-58-check">Read the authors’ expert-label evaluation</a>.</p>
 <p><a href="https://www.kaggle.com/code/houjinghuang/rsna-knee-v76-inference">Run the original v76 notebook</a> on authorised full-study DICOM data, or see the <a href="https://github.com/huanghoujing/kaggle_rsna2026_knee/blob/reproduce/docs/submission.md">released weights and local inference instructions</a>.</p>
 <details><summary>Where to get full knee MRI studies</summary>
 <ul>
@@ -47,31 +53,14 @@
 </div>
 </section>
 <section aria-labelledby="reveal-title">
-<h2 id="reveal-title">Teaching cases</h2>
-<p>Read the published finding beside each scan and use Next sample to compare cases. Some images include the source’s annotations. For model predictions on complete exams, <a href="#pretrained-review">review the published v76 studies</a>.</p>
+<h2 id="reveal-title">Published MRI teaching cases</h2>
+<p>Explore the published findings and anatomy for each image. These are teaching images with source captions. <a href="#pretrained-review">View v76 study predictions</a>.</p>
 <div class="panel" id="mri-review">
-<div class="toolbar"><label>Sample set <select id="mode"><option value="mri" selected>Real knee MRI</option><option value="synthetic">Synthetic blind test</option></select></label><label>Case <select id="cases"></select></label><button id="sample">Next sample</button><label class="upload">Upload knee image <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
+<div class="toolbar"><label>Case <select id="cases"></select></label><button id="sample">Next sample</button></div>
 <div class="viewer review-viewer">
-<div><h3>Input image</h3><img id="original-mri" alt="Published knee MRI" referrerpolicy="no-referrer" hidden><canvas id="input" width="288" height="288" role="img" aria-label="Image being inspected"></canvas></div>
-<div id="contrast-panel" hidden><h3>Pixel contrast overlay</h3><canvas id="overlay" width="288" height="288" role="img" aria-label="Image with amber markers on unusually bright regions"></canvas></div>
-<div id="reference-panel" hidden><h3 id="reference-title">Published finding</h3><div id="reference"></div></div>
+<div><h3>Input image</h3><img id="original-mri" alt="Published knee MRI" referrerpolicy="no-referrer"></div>
+<div id="reference-panel"><h3>Published finding</h3><div id="reference" aria-live="polite"></div></div>
 </div>
-<div class="toolbar"><button id="detect" hidden>Analyze image</button><button id="reveal" disabled>Reveal reference finding</button></div>
-<div class="review-findings">
-<div id="analysis-panel" hidden><h3>Image analysis</h3><p id="result" role="status"></p></div>
-
-<div id="comparison-panel" hidden><h3>Agreement with reference</h3><p id="comparison" role="status"></p></div>
-</div>
-<p class="note">Uploads accept PNG, JPEG or WebP up to 10 MB and are processed in this tab. This educational demo is unsuitable for medical decisions.</p>
-</div>
-<div class="panel evaluation"><h3>Model evaluation</h3>
-<p>The bright-spot classifier trained on 160 generated images. An exact displayed-image audit found zero training duplicates in either 200-image test set.</p>
-<ul>
-<li><strong>55% (110/200)</strong> on a shifted synthetic test with weaker spots, more noise and altered shape. It detected 10/100 injected spots and correctly classified 100/100 no-spot images.</li>
-<li><strong>200/200</strong> on a separate holdout from the same generator and settings as training. A constant-class baseline scored 50% on either test.</li>
-</ul>
-<p>The six published MRI examples are for anatomy and finding review. Clinical inference and performance have yet to be evaluated for this demo.</p>
-<p>For full-study inference, the external RSNA v76 model outputs scores for 12 findings from multiple DICOM series. Its authors reported 0.950 private leaderboard macro AUROC. <a href="https://github.com/huanghoujing/kaggle_rsna2026_knee/blob/reproduce/docs/submission.md">Open the v76 inference notebook and model instructions</a>.</p>
 </div>
 <div id="mri-references" hidden>
 <figure>
@@ -106,41 +95,10 @@
 </figure>
 </div>
 </section>
-<section aria-labelledby="sim-title">
-<h2 id="sim-title">Neural network in action</h2>
-<p>Train a tanh network and watch the neurons and their connections change. Compare the circle and XOR datasets, or toggle the holdout to check how well the decision boundary generalises.</p>
-<div class="panel simulator">
-<div class="toolbar sim-toolbar"><button id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button><label>Learning rate <select id="rate"><option>0.01</option><option selected>0.03</option><option>0.1</option><option>0.3</option></select></label><span id="steps">Batch steps 0</span></div>
-<div class="sim-layout">
-<div class="sim-data">
-<h3>Data</h3>
-<label>Dataset <select id="dataset"><option value="circle">Circle</option><option value="xor">XOR</option></select></label>
-<label>Training share <output id="share-value" for="share">20%</output><input id="share" type="range" min="10" max="80" step="5" value="20"></label>
-<label>Label noise <output id="noise-value" for="noise">0%</output><input id="noise" type="range" min="0" max="30" step="5" value="0"></label>
-<label>Batch size <output id="batch-value" for="batch">18</output><input id="batch" type="range" min="6" max="36" step="6" value="18"></label>
-<button id="regenerate">Regenerate</button>
-</div>
-<div class="sim-network">
-<h3>Features and hidden layers</h3>
-<p class="layer-shape">x, y → 4 → 5 → 7 → 2 → output</p>
-<div class="network-scroll"><canvas id="network" width="680" height="414" role="img" aria-label="Live activation maps for the input features and four hidden layers, with weighted connections"></canvas></div>
-<p class="note">Tiles show how each neuron responds across the input space. Blue connections carry positive weights. Amber connections carry negative weights. Thicker lines indicate larger weights.</p>
-</div>
-<div class="sim-output">
-<h3>Output</h3>
-<p id="metrics"></p>
-<canvas id="loss" width="288" height="66" role="img" aria-label="Training and holdout loss curves"></canvas>
-<canvas id="plot" width="288" height="288" role="img" aria-label="Decision surface for the classification exercise"></canvas>
-<div class="legend"><span>Class 0</span><span>Class 1</span></div>
-<label><input id="test" type="checkbox"> Show holdout</label>
-<label><input id="discrete" type="checkbox"> Discretize output</label>
-</div>
-</div>
-</div>
-</section>
 <section aria-labelledby="sources"><h2 id="sources">Sources</h2>
-<p>The <a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview">RSNA Kaggle challenge</a> uses complete knee MRI studies to predict 12 findings. The <a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data">data guide</a> describes the DICOM series and radiology reports.</p>
-<blockquote>“We’ve open sourced it on <a href="https://github.com/tensorflow/playground"><strong>GitHub</strong></a> with the hope that it can make neural networks a little more accessible and easier to learn. You’re free to use it in any way that follows our <a href="https://github.com/tensorflow/playground/blob/master/LICENSE"><strong>Apache License</strong></a>. And if you have any suggestions for additions or changes, please <a href="https://github.com/tensorflow/playground/issues"><strong>let us know</strong></a>.”</blockquote>
-<p>— Daniel Smilkov and Shan Carter, <a href="https://playground.tensorflow.org/#activation=tanh&amp;batchSize=18&amp;dataset=circle&amp;learningRate=0.03&amp;networkShape=4,5,7,2&amp;percTrainData=20">TensorFlow Playground</a>. This project implements its own training code.</p>
+<ul>
+<li><a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview">RSNA Kaggle challenge</a> and <a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/data">data guide</a>.</li>
+<li><a href="https://github.com/huanghoujing/kaggle_rsna2026_knee">v76 model, architecture, and reproduction materials</a>.</li>
+</ul>
 </section>
 </main></body></html>

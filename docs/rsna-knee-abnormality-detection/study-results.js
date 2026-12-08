@@ -69,6 +69,37 @@ function compareFindings(scores, reference) {
   return { ranked, matched, unmatched, brier };
 }
 
+function cohortResults(predictions, references) {
+  const studies = [...predictions].filter(([id]) => references.get(id)?.some(label => label !== null));
+  const rows = findings.map(([, name], index) => {
+    const entries = studies.flatMap(([id, scores]) => {
+      const label = references.get(id)[index];
+      return label === null ? [] : [{ score: scores[index], label }];
+    }).sort((a, b) => a.score - b.score);
+
+    let present = 0;
+    let absent = 0;
+    let concordance = 0;
+    for (let start = 0; start < entries.length;) {
+      let end = start;
+      let tiedPresent = 0;
+      while (end < entries.length && entries[end].score === entries[start].score) {
+        tiedPresent += entries[end].label;
+        end++;
+      }
+      const tiedAbsent = end - start - tiedPresent;
+      concordance += tiedPresent * (absent + tiedAbsent / 2);
+      present += tiedPresent;
+      absent += tiedAbsent;
+      start = end;
+    }
+    return { name, present, absent, auc: present && absent ? concordance / (present * absent) : null };
+  });
+  const measured = rows.filter(row => row.auc !== null);
+  const macro = measured.length ? measured.reduce((sum, row) => sum + row.auc, 0) / measured.length : null;
+  return { count: studies.length, rows, measured: measured.length, macro };
+}
+
 function initialiseStudyReview() {
   const $ = id => document.getElementById(id);
   const picker = $("study-choice");
@@ -77,7 +108,38 @@ function initialiseStudyReview() {
   let references = new Map();
   let published = false;
 
+  function renderCohort() {
+    const panel = $("cohort-panel");
+    panel.hidden = published || !predictions.size || !references.size;
+    if (panel.hidden) return;
+
+    const { count, rows, measured, macro } = cohortResults(predictions, references);
+    const body = $("cohort-body");
+    body.replaceChildren();
+    body.closest("table").hidden = !count;
+    const summary = $("cohort-summary");
+    if (!count) {
+      summary.textContent = "No study identifiers matched with usable expert labels.";
+      return;
+    }
+    const coverage = `${count} of ${predictions.size} studies matched expert labels.`;
+    summary.textContent = macro === null
+      ? `${coverage} None of the findings has both positive and negative reference cases.`
+      : `${coverage} Macro AUROC: ${macro.toFixed(3)} across ${measured} of 12 findings with both classes.`;
+    for (const { name, present, absent, auc } of rows) {
+      const row = body.insertRow();
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = name;
+      row.append(heading);
+      row.insertCell().textContent = present;
+      row.insertCell().textContent = absent;
+      row.insertCell().textContent = auc === null ? "—" : auc.toFixed(3);
+    }
+  }
+
   function render() {
+    renderCohort();
     results.replaceChildren();
     const scores = predictions.get(picker.value);
     $("study-table").hidden = !scores;
@@ -158,4 +220,4 @@ function initialiseStudyReview() {
 }
 
 if (typeof document !== "undefined") initialiseStudyReview();
-if (typeof module !== "undefined") module.exports = { readStudyCsv, publishedScores, compareFindings };
+if (typeof module !== "undefined") module.exports = { readStudyCsv, publishedScores, compareFindings, cohortResults };
