@@ -5,15 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaggle Competition: RSNA Knee Abnormality Detection</title>
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="lab.css?v=5">
+<link rel="stylesheet" href="lab.css?v=7">
 <script defer src="lab.js?v=6"></script>
+<script defer src="study-results.js"></script>
 </head>
 <body><main>
 <nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/rsna-knee-abnormality-detection">Source and case study</a></nav>
 <header class="hero"><p>KAGGLE COMPETITION</p><h1>RSNA Knee<br>Abnormality Detection</h1><p>An interactive study in image anomalies and neural network learning.</p></header>
+<section aria-labelledby="study-title" id="pretrained-review">
+<h2 id="study-title">Pretrained MRI model</h2>
+<p>Review all 12 finding scores per MRI study from the released RSNA v76 model. The authors reported <strong>0.950 private leaderboard macro AUROC</strong> on the competition test set.</p>
+<div class="panel">
+<p>Run the <a href="https://www.kaggle.com/code/houjinghuang/rsna-knee-v76-inference">v76 Kaggle inference notebook</a> on authorised full-study DICOM data, or use the <a href="https://github.com/huanghoujing/kaggle_rsna2026_knee/blob/reproduce/docs/submission.md">local inference instructions and released weights</a>. Open the generated prediction CSV here to review each study. The file stays in this tab.</p>
+<div class="study-files">
+<div><label>v76 prediction CSV <input id="study-predictions" type="file" accept=".csv,text/csv"></label><p id="prediction-status" role="status"></p></div>
+<div><label>Optional expert reference CSV <input id="study-reference" type="file" accept=".csv,text/csv"></label><p id="reference-status" role="status"></p></div>
+</div>
+<p class="note">Use the <a href="https://www.kaggle.com/competitions/rsna-knee-abnormality-detection/overview/evaluation">RSNA submission columns</a> in both files. Reference findings use 0 for absent, 1 for present, or a blank for unknown. Studies are matched by StudyInstanceUID.</p>
+<div id="study-toolbar" class="toolbar" hidden><label>Study <select id="study-choice"></select></label><button id="study-next">Next study</button></div>
+<div id="study-table" hidden>
+<p id="study-summary" role="status"></p>
+<table class="study-scores"><thead><tr><th scope="col">Finding</th><th scope="col">Model score</th><th scope="col">Expert reference</th></tr></thead><tbody id="study-body"></tbody></table>
+</div>
+</div>
+</section>
 <section aria-labelledby="reveal-title">
-<h2 id="reveal-title">Test reveal</h2>
-<p>Review one case at a time. Analyze the image, reveal the reference finding, then move to the next sample. Real MRI examples may include the source’s annotations.</p>
+<h2 id="reveal-title">Teaching cases</h2>
+<p>Review published anatomy and findings or try the synthetic blind test. These sample images are individual exports. The v76 model above uses full MRI studies. Some teaching images include the source’s annotations.</p>
 <div class="panel" id="mri-review">
 <div class="toolbar"><label>Sample set <select id="mode"><option value="mri" selected>Real knee MRI</option><option value="synthetic">Synthetic blind test</option></select></label><label>Case <select id="cases"></select></label><button id="sample">Next sample</button><label class="upload">Upload knee image <input id="image" type="file" accept="image/png,image/jpeg,image/webp"></label></div>
 <div class="viewer review-viewer">

@@ -1,0 +1,121 @@
+"use strict";
+
+const findings = [
+  ["ACL", "Anterior cruciate ligament tear"],
+  ["MCL", "Medial collateral ligament tear"],
+  ["Medial Meniscus", "Medial meniscal tear"],
+  ["Lateral Meniscus", "Lateral meniscal tear"],
+  ["Medial OA", "Medial compartment osteoarthritis"],
+  ["Lateral OA", "Lateral compartment osteoarthritis"],
+  ["PF OA", "Patellofemoral osteoarthritis"],
+  ["Effusion", "Joint effusion"],
+  ["Synovitis", "Synovitis"],
+  ["Baker's", "Baker’s cyst"],
+  ["Contusion", "Bone contusion"],
+  ["Fracture", "Fracture"]
+];
+
+function readStudyCsv(text, reference = false) {
+  // Competition exports contain identifiers, fixed column names and numeric scores.
+  const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim());
+  const fields = line => line.split(",").map(value => value.trim().replace(/^"([^"]*)"$/, "$1"));
+  const headers = fields(lines.shift() || "");
+  const required = ["StudyInstanceUID", ...findings.map(([key]) => key)];
+  const indices = required.map(key => headers.indexOf(key));
+  if (indices.includes(-1) || new Set(headers).size !== headers.length) {
+    throw new Error("Use the RSNA CSV format with StudyInstanceUID and all 12 finding columns.");
+  }
+  const studies = new Map();
+  for (const [row, line] of lines.entries()) {
+    const values = fields(line);
+    const id = values[indices[0]];
+    if (values.length !== headers.length || !id || studies.has(id)) {
+      throw new Error(`Check row ${row + 2} for missing fields or a duplicate study identifier.`);
+    }
+    const scores = indices.slice(1).map(index => {
+      const value = values[index];
+      if (reference && value === "") return null;
+      if (reference ? !/^[01]$/.test(value) : !value || !Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > 1) {
+        throw new Error(`Invalid ${reference ? "reference label" : "model score"} on row ${row + 2}.`);
+      }
+      return Number(value);
+    });
+    studies.set(id, scores);
+  }
+  if (!studies.size) throw new Error("The CSV does not contain any study rows.");
+  return studies;
+}
+
+function initialiseStudyReview() {
+  const $ = id => document.getElementById(id);
+  const picker = $("study-choice");
+  const results = $("study-body");
+  let predictions = new Map();
+  let references = new Map();
+
+  function render() {
+    results.replaceChildren();
+    const scores = predictions.get(picker.value);
+    $("study-table").hidden = !scores;
+    if (!scores) return;
+    const reference = references.get(picker.value);
+    let compared = 0;
+    let squaredError = 0;
+    findings.forEach(([, name], index) => {
+      const score = scores[index];
+      const label = reference?.[index] ?? null;
+      const row = results.insertRow();
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = name;
+      row.append(heading);
+      row.insertCell().textContent = score.toFixed(3);
+      row.insertCell().textContent = label === null ? "—" : label ? "Present" : "Absent";
+      if (label !== null) {
+        compared++;
+        squaredError += (score - label) ** 2;
+      }
+    });
+    $("study-summary").textContent = compared
+      ? `Compared ${compared} of 12 findings. Mean squared probability error (Brier score): ${(squaredError / compared).toFixed(3)}. Lower is better.`
+      : "Reference labels are unavailable for this study.";
+  }
+
+  function connect(inputId, statusId, reference) {
+    $(inputId).onchange = async event => {
+      const input = event.currentTarget;
+      const file = input.files[0];
+      if (!file) return;
+      try {
+        if (file.size > 5 * 1024 * 1024) throw new Error("Choose a CSV up to 5 MB.");
+        const data = readStudyCsv(await file.text(), reference);
+        if (input.files[0] !== file) return;
+        if (reference) {
+          references = data;
+        } else {
+          predictions = data;
+          picker.replaceChildren();
+          for (const [index, id] of [...data.keys()].entries()) {
+            picker.append(new Option(`Study ${index + 1}`, id));
+          }
+          $("study-toolbar").hidden = false;
+        }
+        $(statusId).textContent = `Loaded ${data.size} ${reference ? "reference" : "prediction"} ${data.size === 1 ? "study" : "studies"}.`;
+        render();
+      } catch (error) {
+        if (input.files[0] === file) $(statusId).textContent = error.message;
+      }
+    };
+  }
+
+  connect("study-predictions", "prediction-status", false);
+  connect("study-reference", "reference-status", true);
+  picker.onchange = render;
+  $("study-next").onclick = () => {
+    picker.selectedIndex = (picker.selectedIndex + 1) % picker.options.length;
+    render();
+  };
+}
+
+if (typeof document !== "undefined") initialiseStudyReview();
+if (typeof module !== "undefined") module.exports = { readStudyCsv };

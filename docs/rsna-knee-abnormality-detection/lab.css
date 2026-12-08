@@ -39,3 +39,10 @@ blockquote { border-inline-start: 3px solid #214f4c; margin-inline: 0; padding-i
 .review-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin-top: 1rem; }
 .review-findings p { margin: 0 0 .5rem; }
 .evaluation { margin-top: 1rem; }
+
+.study-files { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: .75rem; }
+.study-files input { display: block; margin-top: .25rem; }
+.study-files p { margin: .35rem 0 0; }
+.study-scores { border-collapse: collapse; width: 100%; text-align: left; font-variant-numeric: tabular-nums; }
+.study-scores th, .study-scores td { padding: .45rem; border-bottom: 1px solid #b7cdc2; }
+.study-scores tbody th { font-weight: normal; }
