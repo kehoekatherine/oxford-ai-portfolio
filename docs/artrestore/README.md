@@ -1,4 +1,4 @@
-# ArtRestore — Image and artwork restoration lab
+# ReImage AI — Image and artwork restoration lab
 
 ## Reviewer links
 
