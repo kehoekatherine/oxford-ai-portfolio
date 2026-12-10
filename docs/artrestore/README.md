@@ -14,7 +14,7 @@
 The free Static Space runs in the browser via ONNX Runtime Web and WebAssembly. First use downloads model weights. Image pixels stay on the device. [Versioned Space source](../../reimage-space/index.html).
 
 - [Real-ESRGAN general x4v3 ONNX](https://huggingface.co/thisismert/real-esrgan-onnx), based on [the official Real-ESRGAN weights](https://github.com/xinntao/Real-ESRGAN), BSD-3-Clause.
-- [LaMa 512 int8 ONNX](https://huggingface.co/g-ronimo/lama), based on [Suvorov et al., WACV 2022](https://arxiv.org/abs/2109.07161), Apache-2.0. The download is about 62 MB. The model takes an aspect-ratio-preserving 512 × 512 crop around the marked damage and its context. Narrow marks receive a full fill within the selection. Wide masks blend a bounded, smoothed color and tone correction from LaMa into the existing pixels to retain visible detail. They also offer a color correction preview using the same mask. Large missing features cannot be recovered faithfully from context alone.
+- [LaMa 512 int8 ONNX](https://huggingface.co/g-ronimo/lama), based on [Suvorov et al., WACV 2022](https://arxiv.org/abs/2109.07161), Apache-2.0. The download is about 62 MB. The model takes an aspect-ratio-preserving 512 × 512 crop around the marked damage and its context. LaMa fills the marked area and feathers the join inside the mask. At image edges the input extends nearby border pixels for context. Broad selections can remove recognizable details and offer a separate color correction preview using the same mask. Large missing features cannot be recovered faithfully from context alone.
 
 ## Verification
 
