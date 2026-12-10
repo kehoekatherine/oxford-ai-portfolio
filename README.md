@@ -20,3 +20,5 @@ SentimentIQ runs the original Colab notebook’s trained multilingual XLM-RoBERT
 ## Website
 
 [Visit the Oxford AI portfolio](https://kehoekatherine.github.io/oxford-ai-portfolio/). The static site source is in `docs/` and GitHub Actions deploys it to GitHub Pages.
+
+ReImage AI also includes a [pretrained TensorFlow Hub ESRGAN Python companion](docs/artrestore/neural_app.py) (source implemented; runtime and deployment pending). The Pages demo remains a classical browser baseline.
