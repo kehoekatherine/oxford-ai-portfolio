@@ -4,9 +4,10 @@
 
 ## How to use the editor
 
-- To enhance detail in a visible face or a dark region, keep **Enhance existing detail** selected, click **Mark area**, brush over the subject, and click **Enhance selected detail**. This applies bounded local contrast to the existing pixels, with proportional RGB changes to preserve color and no general exposure adjustment. **Optional lighting adjustment** is available separately.
-- For missing or damaged pixels, switch to **Reconstruct damage**, mark the damage, and run **Reconstruct selected damage (LaMa)**. Treat the generated pixels as estimates. Pixels captured as flat black contain no recoverable detail.
-- Use **Upscale with Real-ESRGAN 4×** for a neural upscale preview and PNG export. The current browser model resizes an input longer than 256 pixels before 4× inference. Basic sliders, interpolation, original comparison, undo, and export are in the same editor.
+1. **Evaluate and enhance.** Choose 1, 3 or 5 passes. Each pass evaluates alternatives from the current image and keeps a candidate only when its heuristic score improves. The round stops early when no candidate improves the score. You can run another round or open the manual sliders.
+2. **Refine a selected area.** Choose **Enhance existing detail**, **Adjust local lighting** or **Reconstruct missing or damaged pixels**. Mark the area on the preview and apply the selected tool. Detail enhancement uses bounded local contrast without a general exposure adjustment. Lighting changes the selected shadows. LaMa estimates missing content. Pixels captured as flat black contain no recoverable detail.
+3. **Compare and export.** Review the preview against the original. Optional **Real-ESRGAN 4×** inference resizes inputs longer than 256 pixels before upscaling. Download the result as a PNG.
+
 
 ## Deployment and attribution
 
@@ -17,4 +18,4 @@ The free Static Space runs in the browser via ONNX Runtime Web and WebAssembly. 
 
 ## Verification
 
-On the hosted editor, load the built-in 144 × 112 sample. Mark the dark shape in detail mode and apply local enhancement. The enhancement control is enabled and reconstruction is disabled. Upscaling returns a 576 × 448 preview. Switch to damage reconstruction, mark a small area and run LaMa. The test confirms both model paths and the selection controls. Visual quality on real portraits and historic artwork has not been benchmarked.
+On the hosted editor, load the built-in 144 × 112 sample. Mark the dark shape in detail mode and apply local enhancement. Only the chosen action is enabled after marking. Verify that the evaluation can stop without applying changes and that local lighting generates a preview with export enabled. Upscaling returns a 576 × 448 preview. Switch to damage reconstruction, mark a small area and run LaMa. The test confirms both model paths and the selection controls. Visual quality on real portraits and historic artwork has not been benchmarked.
