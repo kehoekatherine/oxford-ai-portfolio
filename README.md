@@ -8,7 +8,10 @@ Katherine Kehoe’s portfolio of applied AI and product development projects. Ea
 | --- | --- | --- |
 | [E-commerce sentiment analysis](https://github.com/kehoekatherine/ecommerce-sentiment-analysis) | [Original Google Colab notebook](https://colab.research.google.com/drive/1Q9W_kmUsiglc0ZrNsxUhGaNdMtlVKkhS) | [SentimentIQ](https://kehoekatherine.github.io/ecommerce-sentiment-analysis/) |
 | [Kaggle Competition: RSNA Knee Abnormality Detection](docs/rsna-knee-abnormality-detection/README.md) | [Pretrained RSNA L34 model](https://github.com/HazyViper/rsna-knee-2026-solution) | [Study predictions and expert evaluation](https://kehoekatherine.github.io/oxford-ai-portfolio/rsna-knee-abnormality-detection/) |
+| [ArtRestore — Image and Artwork Restoration](docs/artrestore/README.md) | [TF-GAN ESRGAN research (planned neural integration)](https://github.com/tensorflow/gan/tree/master/tensorflow_gan/examples/esrgan) | [Launch ArtRestore browser MVP](https://kehoekatherine.github.io/oxford-ai-portfolio/artrestore/) |
 | [Neural Network Simulator](docs/neural-network-simulator/README.md) | [Browser training implementation](docs/neural-network-simulator/simulator.js) | [Launch simulator](https://kehoekatherine.github.io/oxford-ai-portfolio/neural-network-simulator/) |
+
+ArtRestore currently runs in the browser with local image enhancement, scratch/gap filling and interpolated 2×/4× export. GAN-powered super-resolution, neural deblurring and generative reconstruction are **not yet implemented**. [Read the implementation details and attribution](docs/artrestore/README.md).
 
 The e-commerce project is included as a Git submodule. It also has its own [project repository](https://github.com/kehoekatherine/ecommerce-sentiment-analysis) with training code, evaluations, and the application workflow. Clone this portfolio with `--recurse-submodules` to include its project files.
 
