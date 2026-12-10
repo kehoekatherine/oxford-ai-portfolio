@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ReImage AI — upload, clarify and reconstruct images in your browser."><title>ReImage AI | Oxford AI Portfolio</title><style>:root{color-scheme:dark;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#10151b;color:#f2f3f3}*{box-sizing:border-box}body{margin:0}main{max-width:1240px;margin:auto;padding:30px 22px 70px}a{color:#b5dce1}header{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid #37424b;padding-bottom:20px;font-size:13px;letter-spacing:.05em}header a{text-decoration:none}.intro{padding:42px 0 32px;max-width:940px}h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.06;letter-spacing:-.04em;margin:10px 0 20px}h2{font-size:1.05rem;margin:18px 0 12px}.eyebrow{font-size:12px;letter-spacing:.16em;color:#9ac0c7}.intro>p{max-width:850px}.notice{padding:15px 18px;border:1px solid #50616d;border-radius:12px;color:#d8e5e6}.workspace{display:grid;grid-template-columns:315px minmax(0,1fr);gap:24px;align-items:start}.controls,.view{background:#1a232b;border:1px solid #37434b;border-radius:16px;padding:20px}.controls label{display:block;font-size:14px;margin:16px 0 4px}.controls input[type=range]{display:block;width:100%;accent-color:#9ed5ce;margin:8px 0 14px}.controls output{float:right;color:#a8d9d3}.upload{display:block!important;background:#293d44;padding:16px;border:1px dashed #83b4bd;border-radius:12px;cursor:pointer;text-align:center;font-weight:700}.upload small{display:block;font-weight:400;margin-top:4px}#upload{width:100%;margin:4px 0 10px;font-size:12px}button,select{background:#bce2d7;color:#111c20;border:0;border-radius:8px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer}select{width:100%}button:disabled{opacity:.5;cursor:default}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.secondary{background:#34454e;color:#edf3f3}.download{width:100%;margin-top:16px}.help,.meta,#status{font-size:13px;color:#b4c4cd}.viewhead{display:flex;justify-content:space-between;align-items:center;gap:16px}.viewhead label{font-size:13px}.canvas-wrap{display:grid;place-items:center;min-height:350px;background-color:#101820;background-image:linear-gradient(45deg,#1b2931 25%,transparent 25%),linear-gradient(-45deg,#1b2931 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2931 75%),linear-gradient(-45deg,transparent 75%,#1b2931 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;overflow:hidden;border-radius:10px}canvas{display:none;max-width:100%;height:auto;touch-action:none;cursor:crosshair}#empty{text-align:center;color:#9cabb5;padding:20px}.meta{margin-top:12px}.foot{margin-top:42px;border-top:1px solid #37424b;padding-top:20px;max-width:900px}.foot p{font-size:14px}@media(max-width:850px){.workspace{grid-template-columns:1fr}.canvas-wrap{min-height:260px}}
+.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.comparison-grid figure{margin:0;min-width:0}.comparison-grid figcaption{font-weight:700;margin-bottom:8px}.comparison-grid canvas{display:block;width:100%;height:auto;background:#101820;border-radius:8px;cursor:default;touch-action:auto}.comparison-grid .meta{margin:8px 0}#comparison{border-top:1px solid #37434b;margin-top:22px}#comparison[hidden]{display:none}@media(max-width:540px){.comparison-grid{gap:8px}.comparison-grid figcaption{font-size:13px}}
+.paint-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#preview.marking{outline:3px solid #f85864;outline-offset:-3px;cursor:crosshair}#paintStatus{min-height:2em}
+.canvas-wrap{min-height:180px;max-height:380px}.canvas-wrap #preview{max-height:380px;width:auto;max-width:100%;object-fit:contain}.comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);align-items:start}.comparison-grid figure:last-child{border:2px solid #bce2d7;border-radius:12px;padding:10px;background:#22363b}.comparison-grid figure:last-child figcaption{color:#bce2d7}.comparison-grid figure:first-child{padding-top:12px}@media(max-width:540px){.comparison-grid{grid-template-columns:1fr}.comparison-grid figure:first-child{max-width:65%}}
+.comparison-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}@media(max-width:540px){.comparison-grid{grid-template-columns:1fr}}
+.canvas-wrap{max-height:none;min-height:350px}.canvas-wrap #preview{max-height:none;width:100%;height:auto;object-fit:contain}</style></head>
+<body><main><header><a href="https://kehoekatherine.github.io/oxford-ai-portfolio/" target="_blank" rel="noopener">← Oxford AI Portfolio</a><span>REIMAGE AI · IMAGE LAB</span></header><section class="intro"><p class="eyebrow">COMPUTER VISION · IMAGE RESTORATION</p><h1>Give images a clearer second life.</h1><p>Upload a photo, scan or artwork. Adjust brightness, contrast, clarity, noise and blur; paint a missing region for a best-effort reconstruction; or enlarge and download the result. Processing happens locally in your browser.</p><p class="notice">For a visible face in deep shadow, choose <strong>Enhance existing detail</strong>. Use <strong>Reconstruct damage</strong> for missing or damaged pixels. Model weights download on first use. Images stay on your device.</p></section>
+<section class="workspace"><div class="controls"><label class="upload" for="upload">Upload an image <small>PNG · JPEG · WebP</small></label><input id="upload" type="file" accept="image/png,image/jpeg,image/webp"><button id="sample" class="secondary">Load test image</button><div id="workspace-controls" hidden><h2>Restore</h2><label>Brightness <output id="brightnessOut">0</output><input id="brightness" type="range" min="-80" max="80" value="0"></label><label>Contrast <output id="contrastOut">0</output><input id="contrast" type="range" min="-80" max="80" value="0"></label><label>Colour saturation <output id="saturationOut">0</output><input id="saturation" type="range" min="-100" max="100" value="0"></label><label>Clarity / sharpen <output id="sharpenOut">0</output><input id="sharpen" type="range" min="0" max="100" value="0"></label><label>Noise reduction <output id="denoiseOut">0</output><input id="denoise" type="range" min="0" max="100" value="0"></label><label>Blur smoothing <output id="blurOut">0</output><input id="blur" type="range" min="0" max="100" value="0"></label><div class="actions"><button id="auto">Evaluate &amp; enhance again</button><button id="reset" class="secondary">Reset</button></div><h2>Selected area</h2><label for="purpose">Selection purpose</label><select id="purpose"><option value="detail">Enhance existing detail</option><option value="repair">Reconstruct damage</option></select><p class="help" id="purposeHelp">Brush over the face or area. Detail enhancement keeps the existing pixels and uses local contrast to make texture clearer.</p><button id="detail" type="button">Enhance selected detail</button><details><summary>Optional lighting adjustment</summary><label>Local shadow lift <output id="localOut">20</output><input id="local" type="range" min="0" max="80" value="20"></label><button id="localApply" class="secondary">Enhance selected lighting</button></details><label>Brush radius <output id="brushOut">18</output><input id="brush" type="range" min="3" max="90" value="18"></label><div class="actions"><button id="mask" class="secondary" aria-pressed="false">Mark area</button><button id="fill" disabled>Reconstruct selected damage (LaMa)</button><button id="clearMask" class="secondary">Clear selection</button></div><h2>Resolution</h2><button id="neuralUp">Upscale with Real-ESRGAN 4×</button><label for="scale">Export size</label><select id="scale"><option value="1">Original dimensions</option><option value="2">2× enlarged (interpolated)</option><option value="4">4× enlarged (interpolated)</option></select><button id="generate" class="download">Generate preview</button><button id="download" class="download secondary" disabled>Download restored PNG</button><p id="status" role="status" aria-live="polite"></p></div></div><div class="view"><div class="viewhead"><h2>Editing preview</h2><label><input id="compare" type="checkbox"> Show original</label></div><div class="canvas-wrap"><p id="empty">Your image will appear here after upload.</p><canvas id="preview" aria-label="Edited image. Paint the selected area here when marking is enabled."></canvas></div><div class="paint-tools"><button id="markHere" class="secondary">Toggle marking</button><button id="fillHere" disabled>Reconstruct selected damage (LaMa)</button><button id="clearHere" class="secondary">Clear selection</button><button id="undoRepair" class="secondary" disabled>Undo last adjustment</button></div><p id="paintStatus" class="help" role="status">Upload an image, then mark an area directly on the preview.</p><div class="meta" id="meta">No image uploaded</div><section id="comparison" hidden><h2>Before &amp; after — latest result</h2><p id="quality" class="help" aria-live="polite"></p><p id="comparisonStatus" role="status" class="help"></p><div class="comparison-grid"><figure><figcaption>Original upload</figcaption><canvas id="beforeCanvas"></canvas><p id="beforeSize" class="meta"></p></figure><figure><figcaption>Latest enhanced result</figcaption><canvas id="afterCanvas"></canvas><p id="afterSize" class="meta"></p></figure></div></section></div></section>
+<section class="foot"><h2>Research and attribution</h2><p><a href="https://huggingface.co/thisismert/real-esrgan-onnx">Real-ESRGAN</a> upscales images, and <a href="https://huggingface.co/g-ronimo/lama">LaMa</a> estimates missing content. Local detail enhancement uses existing pixels. Pixels recorded as flat black have no recoverable detail.</p><p><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/artrestore">Technical case study, limitations and roadmap</a> · <a href="https://kehoekatherine.github.io/oxford-ai-portfolio/" target="_blank" rel="noopener">Return to portfolio</a></p></section></main><script>/* ReImage AI browser editor. */
+"use strict";
+const $=id=>document.getElementById(id);
+const ids=["brightness","contrast","saturation","sharpen","denoise","blur"];
+const image=$("preview"),ctx=image.getContext("2d",{willReadFrequently:true});
+const base=document.createElement("canvas"),baseCtx=base.getContext("2d",{willReadFrequently:true});
+let iteration=0, repairHistory=[], uploaded=null, generated=null, generatedScale=1, original=null, edited=null, painting=false, marking=false, marks=null, job=0, lastPointer=null;
+const clamp=v=>Math.max(0,Math.min(255,v));
+function labelValues(){for(const id of [...ids,"brush"])$(id+"Out").textContent=$(id).value;}
+function pixelsFrom(imageData){return new Uint8ClampedArray(imageData.data);}
+function blurRGB(data,w,h,r){if(r<=0)return data; const result=new Uint8ClampedArray(data.length);const radius=Math.min(9,Math.max(1,Math.round(r)));let tmp=new Float32Array(data.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let sum=[0,0,0],n=0;for(let dx=-radius;dx<=radius;dx++){const xx=Math.max(0,Math.min(w-1,x+dx)),i=(y*w+xx)*4;for(let c=0;c<3;c++)sum[c]+=data[i+c];n++;}let i=(y*w+x)*4;for(let c=0;c<3;c++)tmp[i+c]=sum[c]/n;tmp[i+3]=data[i+3];}for(let y=0;y<h;y++)for(let x=0;x<w;x++){let sum=[0,0,0],n=0;for(let dy=-radius;dy<=radius;dy++){const yy=Math.max(0,Math.min(h-1,y+dy)),i=(yy*w+x)*4;for(let c=0;c<3;c++)sum[c]+=tmp[i+c];n++;}let i=(y*w+x)*4;for(let c=0;c<3;c++)result[i+c]=sum[c]/n;result[i+3]=data[i+3];}return result;}
+function transform(){if(!original)return;invalidate();const w=base.width,h=base.height;const data=pixelsFrom(original),brightness=+$("brightness").value*2,contrast=1+(+$("contrast").value/100),saturation=1+(+$("saturation").value/100);for(let i=0;i<data.length;i+=4){let r=(data[i]-128)*contrast+128+brightness,g=(data[i+1]-128)*contrast+128+brightness,b=(data[i+2]-128)*contrast+128+brightness;const lum=.2126*r+.7152*g+.0722*b;data[i]=clamp(lum+(r-lum)*saturation);data[i+1]=clamp(lum+(g-lum)*saturation);data[i+2]=clamp(lum+(b-lum)*saturation);}let output=data;const denoise=+$("denoise").value/100,soft=+$("blur").value/100;if(denoise||soft){const softened=blurRGB(output,w,h,Math.max(1,Math.round((denoise*2+soft*4))));const alpha=Math.min(.96,denoise*.65+soft*.85);for(let i=0;i<output.length;i+=4)for(let c=0;c<3;c++)output[i+c]=output[i+c]*(1-alpha)+softened[i+c]*alpha;}const sharp=+$("sharpen").value/100;if(sharp){const blurred=blurRGB(output,w,h,1);for(let i=0;i<output.length;i+=4)for(let c=0;c<3;c++)output[i+c]=clamp(output[i+c]+(output[i+c]-blurred[i+c])*sharp*2.2);}edited=new ImageData(output,w,h);draw();}
+function draw(){if(!original)return;const source=$("compare").checked?uploaded:edited;if(image.width!==base.width||image.height!==base.height){image.width=base.width;image.height=base.height;}ctx.putImageData(source,0,0);if(!$("compare").checked&&marks){ctx.save();ctx.fillStyle="rgba(236,112,119,.42)";const overlay=ctx.createImageData(base.width,base.height);for(let i=0;i<marks.length;i++)if(marks[i]){const j=i*4;overlay.data[j]=248;overlay.data[j+1]=88;overlay.data[j+2]=100;overlay.data[j+3]=128;}const layer=document.createElement("canvas");layer.width=base.width;layer.height=base.height;layer.getContext("2d").putImageData(overlay,0,0);ctx.drawImage(layer,0,0);ctx.restore();}image.style.display="block";$("empty").hidden=true;}
+function setStatus(s){$("status").textContent=s;$("paintStatus").textContent=s;}
+$("upload").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){setStatus("Choose a PNG, JPEG or WebP image.");return;}const current=++job;let bitmap;try{bitmap=await createImageBitmap(f);}catch{setStatus("Could not decode this image.");return;}if(current!==job){bitmap.close();return;}const maxDim=1600,scale=Math.min(1,maxDim/Math.max(bitmap.width,bitmap.height));base.width=Math.max(1,Math.round(bitmap.width*scale));base.height=Math.max(1,Math.round(bitmap.height*scale));baseCtx.clearRect(0,0,base.width,base.height);baseCtx.drawImage(bitmap,0,0,base.width,base.height);bitmap.close();original=baseCtx.getImageData(0,0,base.width,base.height);uploaded=original;iteration=0;repairHistory=[];syncUndo();generated=null;$("comparison").hidden=true;$("download").disabled=true;marks=new Uint8Array(base.width*base.height);for(const id of ids)$(id).value=0;labelValues();$("workspace-controls").hidden=false;$("meta").textContent=base.width+" × "+base.height+" px"+(scale<1?" (large file resized for browser performance)":"");$("compare").checked=false;marking=false;$("mask").setAttribute("aria-pressed","false");$("mask").textContent="Mark area";transform();syncSelection();setStatus("Image loaded. Select an area to enhance its detail or adjust the image controls.");});
+let previewTimer;for(const id of ids)$(id).addEventListener("input",()=>{labelValues();transform();clearTimeout(previewTimer);previewTimer=setTimeout(()=>{if(edited&&!$("comparison").hidden)$("generate").click();},300);});
+$("brush").addEventListener("input",labelValues);
+$("compare").addEventListener("change",draw);
+function checkpoint(){repairHistory.push(original);if(repairHistory.length>8)repairHistory.shift();syncUndo();}
+function commitCurrent(){if(!edited)return;checkpoint();original=edited;for(const id of ids)$(id).value=0;labelValues();}
+// Original heuristic quality proxy, not a trained discriminator or validated IQA metric.
+function quality(img){const w=img.width,h=img.height,d=img.data,step=Math.max(1,Math.floor(Math.max(w,h)/350));let n=0,clip=0,edge=0,noise=0,sum=0;const l=i=>(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;for(let y=step;y<h-step;y+=step)for(let x=step;x<w-step;x+=step){const i=(y*w+x)*4,v=l(i),a=l(i-4*step),b=l(i+4*step),u=l(i-4*w*step),z=l(i+4*w*step);n++;sum+=v;clip+=v<.015||v>.985?1:0;edge+=Math.min(.15,Math.abs(a-b)+Math.abs(u-z));noise+=Math.max(0,Math.abs(v-(a+b+u+z)/4)-.04);}if(!n)return 0;return 100*(.55+.25*Math.min(1,edge/n/.12)-.20*clip/n-.15*Math.min(1,noise/n/.08)-.12*Math.abs(sum/n-.45));}
+function drift(a,b){let s=0,n=0;for(let i=0;i<a.data.length;i+=32){for(let k=0;k<3;k++)s+=Math.abs(a.data[i+k]-b.data[i+k])/255;n+=3;}return n?s/n:0;}
+function reportQuality(){if(!uploaded||!edited)return;$("quality").textContent="Heuristic quality proxy: original "+quality(uploaded).toFixed(2)+" / current "+quality(edited).toFixed(2)+" (not a validated accuracy score).";}
+$("auto").addEventListener("click",()=>{if(!original||!edited)return;clearTimeout(previewTimer);const baseline=edited,d=baseline.data,w=baseline.width,h=baseline.height;let best=baseline,bestScore=quality(baseline)-20*drift(baseline,uploaded);const initial=bestScore;for(const amount of [.025,.05,.09]){const data=new Uint8ClampedArray(d);for(let i=0;i<data.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],l=(.2126*r+.7152*g+.0722*b)/255;const gain=Math.min(1+amount*Math.pow(1-l,2),255/Math.max(1,r,g,b));for(let k=0;k<3;k++)data[i+k]=d[i+k]*gain;}const candidate=new ImageData(data,w,h),score=quality(candidate)-20*drift(candidate,uploaded);if(score>bestScore+.005){best=candidate;bestScore=score;}}if(best===baseline){$("generate").click();setStatus("No candidate improved the quality proxy after fidelity penalty. Previous result retained.");return;}commitCurrent();original=best;iteration++;transform();$("generate").click();setStatus("Pass "+iteration+" accepted: proxy objective "+initial.toFixed(3)+" → "+bestScore.toFixed(3)+". Inspect visual fidelity.");});
+$("reset").addEventListener("click",()=>{iteration=0;repairHistory=[];syncUndo();original=uploaded;for(const id of ids)$(id).value=0;if(marks)marks.fill(0);labelValues();transform();setStatus("Reset to the uploaded image.");});
+$("mask").addEventListener("click",()=>{marking=!marking;if(marking){$("compare").checked=false;draw();image.scrollIntoView({block:"center",behavior:"smooth"});}image.classList.toggle("marking",marking);$("mask").textContent=marking?"Stop marking":"Mark area";$("mask").setAttribute("aria-pressed",String(marking));setStatus(marking?"Brush over the selected area.":"Mask painting off.");});
+$("clearMask").addEventListener("click",()=>{if(marks)marks.fill(0);draw();$("fill").disabled=true;$("fillHere").disabled=true;setStatus("Selection cleared.");});
+function position(e){const rect=image.getBoundingClientRect();return{x:Math.floor((e.clientX-rect.left)*base.width/rect.width),y:Math.floor((e.clientY-rect.top)*base.height/rect.height)};}
+function spot(x,y){const radius=+$("brush").value;for(let yy=Math.max(0,y-radius);yy<Math.min(base.height,y+radius+1);yy++)for(let xx=Math.max(0,x-radius);xx<Math.min(base.width,x+radius+1);xx++)if((xx-x)**2+(yy-y)**2<=radius*radius)marks[yy*base.width+xx]=1;}
+function stroke(e){const p=position(e);if(lastPointer){const dx=p.x-lastPointer.x,dy=p.y-lastPointer.y,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/Math.max(1,+$("brush").value/3)));for(let i=0;i<=n;i++)spot(Math.round(lastPointer.x+dx*i/n),Math.round(lastPointer.y+dy*i/n));}else spot(p.x,p.y);lastPointer=p;draw();syncSelection();$("paintStatus").textContent=$("purpose").value==="detail"?"Area selected. Choose Enhance selected detail.":"Damage selected. Choose Reconstruct selected damage.";}
+image.addEventListener("pointerdown",e=>{if(busy||!marking||!original||$("compare").checked)return;painting=true;lastPointer=null;e.preventDefault();try{image.setPointerCapture(e.pointerId);}catch{}stroke(e);});
+image.addEventListener("pointermove",e=>{if(painting)stroke(e);});
+function stop(){painting=false;lastPointer=null;}image.addEventListener("pointerup",stop);image.addEventListener("pointercancel",stop);
+function syncUndo(){$("undoRepair").disabled=!repairHistory.length;}
+$("undoRepair").addEventListener("click",()=>{if(!repairHistory.length)return;original=repairHistory.pop();syncUndo();marks.fill(0);$("fill").disabled=true;$("fillHere").disabled=true;transform();$("generate").click();setStatus("Last committed adjustment undone. Current slider settings are preserved.");});
+function invalidate(){generated=null;$("download").disabled=true;if(!$("comparison").hidden)$("comparisonStatus").textContent="Settings changed. Generate a new preview to update the result.";}
+$("scale").addEventListener("change",invalidate);
+$("generate").addEventListener("click",()=>{if(!edited||!uploaded)return;try{generatedScale=+$("scale").value;const out=$("afterCanvas"),before=$("beforeCanvas");before.width=uploaded.width;before.height=uploaded.height;before.getContext("2d").putImageData(uploaded,0,0);out.width=edited.width*generatedScale;out.height=edited.height*generatedScale;const o=out.getContext("2d"),tmp=document.createElement("canvas");tmp.width=edited.width;tmp.height=edited.height;tmp.getContext("2d").putImageData(edited,0,0);o.imageSmoothingEnabled=true;o.imageSmoothingQuality="high";o.drawImage(tmp,0,0,out.width,out.height);generated=out;$("beforeSize").textContent=before.width+" × "+before.height+" px (working original)";$("afterSize").textContent=out.width+" × "+out.height+" px";$("comparison").hidden=false;reportQuality();$("comparisonStatus").textContent="Preview ready. Compare both images before downloading. Auto-enhance again to refine this result.";$("download").disabled=false;setStatus("Generated preview ready.");}catch(e){invalidate();setStatus("Could not generate preview. Try a smaller export size.");}});
+$("download").addEventListener("click",()=>{if(!generated)return;const scale=generatedScale;generated.toBlob(blob=>{if(!blob){setStatus("Export failed.");return;}const a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download="reimage-"+scale+"x.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);setStatus("PNG exported.");},"image/png");});
+labelValues();
+$("fillHere").addEventListener("click",()=>$("fill").click());$("markHere").addEventListener("click",()=>$("mask").click());$("clearHere").addEventListener("click",()=>$("clearMask").click());$("upload").addEventListener("change",()=>{$("fill").disabled=true;$("fillHere").disabled=true;image.classList.remove("marking");});$("reset").addEventListener("click",()=>{$("fill").disabled=true;$("fillHere").disabled=true;});
+$("local").addEventListener("input",()=>{$("localOut").textContent=$("local").value;});
+$("localApply").addEventListener("click",()=>{if(!original||!marks)return;const w=original.width,h=original.height;let count=0;for(const v of marks)count+=v;if(!count){setStatus("Mark the underexposed face or region first.");return;}const data=new Uint8ClampedArray(original.data),strength=+$("local").value/100;const mask=new Float32Array(marks.length);for(let i=0;i<marks.length;i++)mask[i]=marks[i];const radius=Math.max(4,Math.min(40,Math.round(Math.min(w,h)/35)));for(let pass=0;pass<2;pass++){const next=new Float32Array(mask.length);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let sum=0,n=0;for(let d=-radius;d<=radius;d++){const xx=pass===0?Math.max(0,Math.min(w-1,x+d)):x,yy=pass===1?Math.max(0,Math.min(h-1,y+d)):y;sum+=mask[yy*w+xx];n++;}next[y*w+x]=sum/n;}mask.set(next);}for(let i=0;i<mask.length;i++){if(!marks[i]||mask[i]<.001)continue;const k=i*4,r=data[k],g=data[k+1],b=data[k+2],lum=(.2126*r+.7152*g+.0722*b)/255;const gain=1+Math.min(.22,strength*.32)*mask[i]*Math.pow(1-lum,2);const safe=Math.min(gain,255/Math.max(1,r,g,b));data[k]=r*safe;data[k+1]=g*safe;data[k+2]=b*safe;}repairHistory.push(original);if(repairHistory.length>8)repairHistory.shift();syncUndo();original=new ImageData(data,w,h);marks.fill(0);$("fill").disabled=true;$("fillHere").disabled=true;marking=false;image.classList.remove("marking");$("mask").textContent="Mark area";$("mask").setAttribute("aria-pressed","false");transform();$("generate").click();setStatus("Local shadow lift applied. Use Undo last repair to reverse it.");});
+let busy = false, runtime;
+const sessions = new Map();
+const modelURLs = {
+  detail: "https://huggingface.co/thisismert/real-esrgan-onnx/resolve/main/onnx/realesr-general-x4v3.onnx",
+  repair: "https://huggingface.co/g-ronimo/lama/resolve/main/lama_512_int8.onnx"
+};
+function syncSelection() {
+  const selected = marks?.includes(1);
+  const repair = $("purpose").value === "repair";
+  $("detail").disabled = !selected || repair;
+  $("localApply").disabled = !selected || repair;
+  $("fill").disabled = $("fillHere").disabled = !selected || !repair;
+}
+$("purpose").addEventListener("change", () => {
+  $("clearMask").click();
+  $("purposeHelp").textContent = $("purpose").value === "detail"
+    ? "Brush over the face or area. Detail enhancement uses local contrast to bring out existing texture."
+    : "Brush over missing or damaged pixels. LaMa generates replacement pixels inside the selection.";
+  syncSelection();
+});
+for (const id of ["upload", "clearMask", "reset", "undoRepair", "localApply"])
+  $(id).addEventListener("click", syncSelection);
+function applySelection(next, message) {
+  commitCurrent();
+  original = next;
+  $("clearMask").click();
+  if (marking) $("mask").click();
+  transform();
+  $("generate").click();
+  setStatus(message);
+}
+$("detail").addEventListener("click", () => {
+  if (!edited || !marks?.includes(1) || $("purpose").value !== "detail") return;
+  const {width, height, data} = edited;
+  const soft = blurRGB(data, width, height, 3);
+  const next = new Uint8ClampedArray(data);
+  let changed = false;
+  for (let i = 0; i < marks.length; i++) {
+    if (!marks[i]) continue;
+    const k = 4 * i;
+    const light = .2126 * data[k] + .7152 * data[k+1] + .0722 * data[k+2];
+    if (light < 1) continue;
+    const local = .2126 * soft[k] + .7152 * soft[k+1] + .0722 * soft[k+2];
+    const x = i % width;
+    const edge = x === 0 || x === width - 1 || !marks[i-1] || !marks[i+1] || !marks[i-width] || !marks[i+width];
+    const max = Math.max(data[k], data[k+1], data[k+2]);
+    const gain = Math.min(255 / max, 1 + Math.max(-.12, Math.min(.12, (light-local)/Math.max(light,16)*.35)) * (edge ? .5 : 1));
+    for (let c = 0; c < 3; c++) {
+      next[k+c] = data[k+c] * gain;
+      changed ||= next[k+c] !== data[k+c];
+    }
+  }
+  if (!changed) {
+    setStatus("No local detail was detectable in this selection. Check Show original to inspect the source.");
+    return;
+  }
+  applySelection(new ImageData(next,width,height), "Selected detail enhanced using local contrast. Use Undo last adjustment to compare.");
+});
+function surface(w,h) {
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  return canvas.getContext("2d",{willReadFrequently:true});
+}
+async function infer(mode, pixels, mask, w, h) {
+  if (!sessions.has(mode)) {
+    setStatus("Downloading pretrained model…");
+    runtime ??= await import("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/ort.wasm.min.mjs");
+    runtime.env.wasm.numThreads = 1;
+    runtime.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.23.2/dist/";
+    sessions.set(mode, await runtime.InferenceSession.create(modelURLs[mode], {executionProviders:["wasm"]}));
+  }
+  const count = w*h, channels = mask ? 4 : 3;
+  const data = new Float32Array(count*channels);
+  for (let i = 0; i < count; i++) {
+    if (mask?.[4*i+3]) data[3*count+i] = 1;
+    else for (let c = 0; c < 3; c++) data[c*count+i] = pixels[4*i+c]/255;
+  }
+  setStatus("Running " + (mask ? "LaMa" : "Real-ESRGAN") + "…");
+  const tensor = new runtime.Tensor("float32",data,[1,channels,h,w]);
+  try {
+    const {output} = await sessions.get(mode).run({input:tensor});
+    try {
+      const [,,height,width] = output.dims;
+      const frame = new ImageData(width,height);
+      const area = width*height;
+      for (let i = 0; i < area; i++) {
+        for (let c=0;c<3;c++) frame.data[4*i+c] = output.data[c*area+i]*255;
+        frame.data[4*i+3] = 255;
+      }
+      return frame;
+    } finally { output.dispose(); }
+  } finally { tensor.dispose(); }
+}
+async function neural(mode) {
+  if (busy || !edited) return;
+  const repair = mode === "repair";
+  if (repair && ($("purpose").value !== "repair" || !marks.includes(1))) return;
+  clearTimeout(previewTimer);
+  busy = true;
+  const controls = [...document.querySelectorAll("button,input,select")].filter(control => !control.disabled);
+  controls.forEach(control => control.disabled = true);
+  const current = edited, selection = marks.slice();
+  let result;
+  try {
+    const {width,height} = current;
+    const source = surface(width,height);
+    source.putImageData(current,0,0);
+    const ratio = Math.min(1,256/Math.max(width,height));
+    const w = repair ? 512 : Math.max(1,Math.round(width*ratio));
+    const h = repair ? 512 : Math.max(1,Math.round(height*ratio));
+    const input = surface(w,h);
+    input.drawImage(source.canvas,0,0,w,h);
+    let mask;
+    if (repair) {
+      const stencil = surface(width,height), resized = surface(w,h);
+      const flags = stencil.createImageData(width,height);
+      for (let i=0;i<selection.length;i++) flags.data[4*i+3] = selection[i]*255;
+      stencil.putImageData(flags,0,0);
+      resized.drawImage(stencil.canvas,0,0,w,h);
+      mask = resized.getImageData(0,0,w,h).data;
+    }
+    const prediction = await infer(mode,input.getImageData(0,0,w,h).data,mask,w,h);
+    if (repair) {
+      const decoded = surface(w,h), aligned = surface(width,height);
+      decoded.putImageData(prediction,0,0);
+      aligned.drawImage(decoded.canvas,0,0,width,height);
+      result = aligned.getImageData(0,0,width,height);
+      for (let i=0;i<selection.length;i++) {
+        const k=4*i;
+        if (!selection[i]) result.data.set(current.data.subarray(k,k+4),k);
+      }
+    } else {
+      result = prediction;
+    }
+    if (!repair) {
+      $("generate").disabled = false;
+      $("generate").click();
+      const out = $("afterCanvas");
+      out.width=result.width;
+      out.height=result.height;
+      out.getContext("2d").putImageData(result,0,0);
+      generated=out;
+      generatedScale=4;
+      $("afterSize").textContent=result.width+" × "+result.height+" px (Real-ESRGAN)";
+      $("comparisonStatus").textContent=ratio<1?"The input was resized to 256 px on its longest side before model inference.":"Real-ESRGAN preview ready.";
+      setStatus("Real-ESRGAN complete · "+result.width+" × "+result.height+" px.");
+    }
+  } catch(error) {
+    setStatus("Model could not complete. " + error.message);
+  } finally {
+    controls.forEach(control => control.disabled = false);
+    busy = false;
+    syncSelection();
+  }
+  if (result && repair) applySelection(result,"LaMa reconstruction complete. Use Show original or Undo last adjustment to compare.");
+  if (result && !repair) $("download").disabled=false;
+}
+$("fill").addEventListener("click", () => neural("repair"));
+$("neuralUp").addEventListener("click", () => neural("detail"));
+$("sample").addEventListener("click", () => {
+  const sample = surface(144,112);
+  sample.fillStyle = "#d6b578";
+  sample.fillRect(0,0,144,112);
+  sample.fillStyle = "#3c251c";
+  sample.beginPath();
+  sample.ellipse(72,55,35,43,0,0,2*Math.PI);
+  sample.fill();
+  sample.fillStyle = "#533629";
+  sample.fillRect(61,45,22,9);
+  sample.fillStyle = "#191311";
+  sample.fillRect(62,61,20,13);
+  sample.canvas.toBlob(blob => {
+    if (!blob || busy) return;
+    const files = new DataTransfer();
+    files.items.add(new File([blob],"test-image.png",{type:"image/png"}));
+    $("upload").files=files.files;
+    $("upload").dispatchEvent(new Event("change"));
+  },"image/png");
+});
+syncSelection();
+</script></body></html>
