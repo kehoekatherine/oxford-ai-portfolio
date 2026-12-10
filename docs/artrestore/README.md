@@ -41,3 +41,7 @@ Obtain copyright permission and consent for historic scans. Process locally wher
 ## Status
 
 **Browser-based MVP implemented.** No deployed-site confirmation or automated-browser acceptance test has been completed. **Neural AI features remain roadmap items, not implemented functionality.**
+
+## Pretrained neural companion (source implemented; execution pending)
+
+`neural_app.py` loads the pretrained TensorFlow Hub ESRGAN generator `captain-pool/esrgan-tf2/1`, following the official TensorFlow Hub image-enhancing tutorial. It is a separate Gradio application, not the TF-GAN training example itself. Run in Python 3.10: `pip install -r requirements.txt` then `python neural_app.py`. Model download and runtime tests are pending. No neural model is executed by the GitHub Pages browser MVP. ESRGAN performs 4× super-resolution, not semantic inpainting. Browser quality scoring is an unvalidated heuristic with an original-image deviation penalty, not GAN discriminator loss. No benchmark results are claimed.
