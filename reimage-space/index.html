@@ -101,7 +101,7 @@ $("localApply").addEventListener("click",()=>{
   const {width,height,data}=edited;
   const next=new Uint8ClampedArray(data);
   const stops=Number($("local").value);
-  const radius=Math.max(3,Math.min(8,Math.round(Math.min(width,height)/100)));
+  const radius=Math.max(10,Math.min(28,Math.round(Math.min(width,height)/28)));
   const stride=width+1;
   const integral=new Uint32Array(stride*(height+1));
   for (let y=0;y<height;y++) {
@@ -118,7 +118,9 @@ $("localApply").addEventListener("click",()=>{
     const left=Math.max(0,x-radius), right=Math.min(width,x+radius+1);
     const top=Math.max(0,y-radius), bottom=Math.min(height,y+radius+1);
     const covered=integral[bottom*stride+right]-integral[top*stride+right]-integral[bottom*stride+left]+integral[top*stride+left];
-    const feather=covered/((right-left)*(bottom-top));
+    const coverage=covered/((right-left)*(bottom-top));
+    const t=Math.max(0,Math.min(1,(coverage-.38)/.62));
+    const feather=t*t*(3-2*t);
     const light=.2126*data[k]+.7152*data[k+1]+.0722*data[k+2];
     const gain=Math.min(shadowGain(light,stops*feather),255/Math.max(1,data[k],data[k+1],data[k+2]));
     for (let c=0;c<3;c++) {
@@ -547,15 +549,18 @@ $("fadeApply").addEventListener("click",()=>{
   const next=new Uint8ClampedArray(data);
   const strength=Number($("fadeAmount").value)/100;
   const reference=colorSamples.stained && colorSamples.clean ? colorDelta(colorSamples.stained,colorSamples.clean) : null;
+  const reach=Math.max(5,Math.min(12,Math.round(Math.min(width,height)/32)));
   let changed=false;
   for (let i=0;i<marks.length;i++) {
     if (!marks[i] || !data[4*i+3]) continue;
     const k=4*i, x=i%width;
     let covered=0;
-    for (let dy=-3;dy<=3;dy++) for (let dx=-3;dx<=3;dx++) {
+    for (let dy=-reach;dy<=reach;dy++) for (let dx=-reach;dx<=reach;dx++) {
       if (x+dx>=0 && x+dx<width) covered+=marks[i+dy*width+dx] || 0;
     }
-    const amount=strength*covered/49;
+    const coverage=covered/(2*reach+1)**2;
+    const t=Math.max(0,Math.min(1,(coverage-.38)/.62));
+    const amount=strength*t*t*(3-2*t);
     const light=.2126*data[k]+.7152*data[k+1]+.0722*data[k+2];
     const midpoint=4*(light/255)*(1-light/255);
     const warm=Math.max(0,Math.min(1,(data[k+1]-data[k+2])/32));
