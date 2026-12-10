@@ -164,7 +164,7 @@ $("purpose").addEventListener("change", () => {
     detail: "Bring out existing texture in a face or dark area using local contrast.",
     light: "Lift the shadows where you mark. Start at 1 stop, or increase the strength for very dark areas.",
     fade: "Brush over faded or yellowed areas that still have detail. This adjusts color and contrast using the existing pixels.",
-    repair: "Trace a scratch for a full fill. Wider selections use a gentle blend with LaMa to preserve existing detail."
+    repair: "Paint only the damage you want LaMa to replace. Leave visible faces and other useful detail outside the mark. Broad marks may invent or erase content."
   }[$("purpose").value];
   syncSelection();
 });
@@ -266,10 +266,7 @@ async function upscale(source, width, height) {
   return output.canvas;
 }
 
-function broadRepairDelta(original,predicted,edge) {
-  return Math.max(-12,Math.min(12,(predicted-original)*.22))*(edge ? .5 : 1);
-}
-async function reconstruct(source, current, selection, preserveDetails) {
+async function reconstruct(source, current, selection) {
   const {width,height}=current;
   let left=width, top=height, right=0, bottom=0;
   for (let i=0;i<selection.length;i++) {
@@ -286,8 +283,12 @@ async function reconstruct(source, current, selection, preserveDetails) {
   // Extend edge pixels into padding so the crop retains geometry at the image boundary.
   const x=Math.max(0,x0), y=Math.max(0,y0), endX=Math.min(width,x0+side), endY=Math.min(height,y0+side);
   const dx=(x-x0)*factor, dy=(y-y0)*factor, dw=(endX-x)*factor, dh=(endY-y)*factor;
-  input.drawImage(source.canvas,x,y,endX-x,endY-y,0,0,size,size);
   input.drawImage(source.canvas,x,y,endX-x,endY-y,dx,dy,dw,dh);
+  const rightPad=size-dx-dw, bottomPad=size-dy-dh;
+  if (dx>0) input.drawImage(source.canvas,x,y,1,endY-y,0,dy,dx,dh);
+  if (rightPad>0) input.drawImage(source.canvas,endX-1,y,1,endY-y,dx+dw,dy,rightPad,dh);
+  if (dy>0) input.drawImage(input.canvas,0,Math.ceil(dy),size,1,0,0,size,dy);
+  if (bottomPad>0) input.drawImage(input.canvas,0,Math.max(0,Math.floor(dy+dh)-1),size,1,0,dy+dh,size,bottomPad);
   const mask=stencil.createImageData(size,size);
   for (let row=0;row<size;row++) {
     const sy=Math.floor(y0+(row+.5)/factor);
@@ -308,23 +309,22 @@ async function reconstruct(source, current, selection, preserveDetails) {
   aligned.drawImage(decoded.canvas,x0,y0,side,side);
   const patch=aligned.getImageData(left,top,right-left,bottom-top);
   const data=new Uint8ClampedArray(current.data);
-  let sourceTone, predictedTone;
-  if (preserveDetails) {
-    const before=source.getImageData(left,top,patch.width,patch.height);
-    sourceTone=blurRGB(before.data,patch.width,patch.height,9);
-    predictedTone=blurRGB(patch.data,patch.width,patch.height,9);
-  }
   let changed=false;
+  const feather=Math.max(1,Math.min(3,Math.round(side/180)));
   for (let row=top;row<bottom;row++) for (let col=left;col<right;col++) {
     const i=row*width+col;
     if (!selection[i]) continue;
     const k=4*i, p=4*((row-top)*patch.width+col-left);
+    let adjacent=0;
+    for (let offset=1;offset<=feather;offset++) {
+      adjacent += Number(col<offset || selection[i-offset]===1);
+      adjacent += Number(col+offset>=width || selection[i+offset]===1);
+      adjacent += Number(row<offset || selection[i-offset*width]===1);
+      adjacent += Number(row+offset>=height || selection[i+offset*width]===1);
+    }
+    const mix=.6+.4*adjacent/(4*feather);
     for (let c=0;c<4;c++) {
-      const edge=col===0 || col===width-1 || !selection[i-1] || !selection[i+1] || !selection[i-width] || !selection[i+width];
-      const value=preserveDetails
-        ? data[k+c]+(c<3 ? broadRepairDelta(sourceTone[p+c],predictedTone[p+c],edge) : 0)
-        : patch.data[p+c];
-      data[k+c]=value;
+      data[k+c]=current.data[k+c]*(1-mix)+patch.data[p+c]*mix;
       changed ||= data[k+c]!==current.data[k+c];
     }
   }
@@ -381,8 +381,8 @@ async function neural(mode) {
   if (busy || !edited) return;
   const repair=mode==="repair";
   if (repair && ($("purpose").value!=="repair" || !marks.includes(1))) return;
-  const preserveDetails=repair && !isSmallDamage(marks,edited.width,edited.height);
-  $("preserveHere").hidden=!preserveDetails;
+  const broad=repair && !isSmallDamage(marks,edited.width,edited.height);
+  $("preserveHere").hidden=!broad;
   clearTimeout(previewTimer);
   if (pendingRepair) { closeRepair(); $("generate").click(); }
   busy=true;
@@ -394,7 +394,7 @@ async function neural(mode) {
     const {width,height}=current;
     const source=surface(width,height);
     source.putImageData(current,0,0);
-    result=repair ? await reconstruct(source,current,selection,preserveDetails) : await upscale(source,width,height);
+    result=repair ? await reconstruct(source,current,selection) : await upscale(source,width,height);
     if (!repair) {
       showUpscale(result,source);
       setStatus("Real-ESRGAN complete · "+result.width+" × "+result.height+" px.");
@@ -407,7 +407,7 @@ async function neural(mode) {
     busy=false;
     syncSelection();
   }
-  if (result && repair) reviewEdit(result,current,preserveDetails ? "detail-preserving reconstruction" : "reconstruction");
+  if (result && repair) reviewEdit(result,current,broad ? "large-area reconstruction" : "reconstruction");
   if (result && !repair) {
     $("download").disabled=false;
     $("comparison").scrollIntoView({block:"nearest",behavior:"smooth"});
@@ -437,7 +437,7 @@ function reviewEdit(result,current,label) {
   $("repairDiscard").textContent="Discard "+label;
   $("comparison").classList.add("reviewing");
   $("quality").textContent="";
-  $("comparisonStatus").textContent=label==="detail-preserving reconstruction" ? "LaMa proposed a soft correction for this broad selection. Existing features stay visible. Trace individual scratches for a full fill." : "Compare faces and edges at the same size. Keep the preview to update your image, or discard it to return to your previous edit.";
+  $("comparisonStatus").textContent=label==="large-area reconstruction" ? "LaMa replaced the marked pixels. Check whether recognizable features survived. To preserve faded details, preview color correction on the same selection." : "Compare faces and edges at the same size. Keep the preview to update your image, or discard it to return to your previous edit.";
   $("comparison").hidden=false;
   $("repairReview").hidden=false;
   $("repairReview").style.display="flex";
