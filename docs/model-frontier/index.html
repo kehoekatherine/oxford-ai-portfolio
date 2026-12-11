@@ -8,14 +8,50 @@
 <link rel="stylesheet" href="../portfolio.css">
 <link rel="stylesheet" href="frontier.css">
 <script type="module" src="frontier.js"></script>
+<script type="module" src="release-charts.js"></script>
 </head>
 <body><main>
-<a class="skip" href="#frontier">Skip to benchmark comparison</a>
+<a class="skip" href="#release-charts">Skip to release-date charts</a>
 <nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/model-frontier">Source and case study</a></nav>
 <header class="hero"><p>OXFORD AI PORTFOLIO · DECEMBER 2026 SNAPSHOT</p><h1>AI Model Frontier</h1><p>How close are open-weight models to hosted proprietary models? Compare published results, explore the release timeline and pin the settings for your own evaluation.</p></header>
-<nav class="jump" aria-label="On this page"><a href="#frontier">Frontier</a><a href="#compare">Compare models</a><a href="#timeline">Release timeline</a><a href="#protocol">Pin a run</a><a href="#references">Benchmark guide</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#release-charts">Release-date charts</a><a href="#frontier">Frontier snapshot</a><a href="#compare">Compare models</a><a href="#timeline">Release timeline</a><a href="#protocol">Pin a run</a><a href="#references">Benchmark guide</a></nav>
 <noscript><p>Enable JavaScript to use the charts, timeline and comparison. The benchmark guide and sources remain available below.</p></noscript>
 <p id="load-error" role="alert" hidden></p>
+<section id="release-charts" aria-labelledby="release-charts-title">
+<h2 id="release-charts-title">Intelligence by model release date</h2>
+<p>Explore model scores as dated points, then compare the best score each group had reached by any date.</p>
+<article class="panel release-chart" aria-labelledby="scatter-title">
+<h3 id="scatter-title">Foundation model scores over time</h3>
+<div class="controls">
+<label>Intelligence Index edition <select data-field="version"><option value="4.0">v4.0 · historical</option><option value="5.0.2">v5.0.2 · current</option></select></label>
+<label>Developer <select data-field="developer"></select></label>
+<label>Inspect a model <select data-field="model"></select></label>
+</div>
+<div class="chart-legend" data-output="legend"></div>
+<figure class="index-figure">
+<div class="index-plot"><canvas aria-hidden="true"></canvas><div class="index-points"></div></div>
+<figcaption data-output="caption"></figcaption>
+</figure>
+<p class="point-readout" data-output="readout" role="status"></p>
+<details><summary>View plotted models and sources</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Model score data"><table data-output="table"></table></div></details>
+</article>
+<article class="panel release-chart" aria-labelledby="race-title">
+<h3 id="race-title">How the frontier gap changed</h3>
+<div class="controls">
+<label>Intelligence Index edition <select data-field="version"><option value="4.0">v4.0 · historical</option><option value="5.0.2" selected>v5.0.2 · current</option></select></label>
+<label>Compare groups <select data-field="groups"><option value="access">Open weights vs hosted proprietary</option><option value="creator">OpenAI vs other hosted developers</option></select></label>
+<label>Inspect the gap as of <input type="range" data-field="date" aria-label="Inspect frontier date"></label>
+</div>
+<div class="chart-legend" data-output="legend"></div>
+<figure class="index-figure">
+<div class="index-plot"><canvas aria-hidden="true"></canvas><div class="index-points"></div></div>
+<figcaption data-output="caption"></figcaption>
+</figure>
+<p class="point-readout" data-output="readout" role="status"></p>
+<details><summary>View frontier changes and sources</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Frontier change data"><table data-output="table"></table></div></details>
+</article>
+<p class="sources"><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index#score-vs-release-date">Publisher’s release-date chart</a><a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">Index versions and methodology</a><a href="https://artificialanalysiscdn.com/public-reports/state-of-ai-2025-year-end-highlights-artificial-analysis.pdf#page=22">Historical report, page 23</a></p>
+</section>
 <section id="frontier" aria-labelledby="frontier-title">
 <h2 id="frontier-title">How close are the two sides?</h2>
 <p>Open-weight models have publicly downloadable parameters under a licence. Hosted proprietary models are available through a service with undisclosed weights. Both types can be offered commercially.</p>
