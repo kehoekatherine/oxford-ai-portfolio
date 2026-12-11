@@ -11,6 +11,7 @@ Katherine Kehoe’s portfolio of applied AI and product development projects. Ea
 | [ReImage AI — Image and Artwork Restoration](docs/artrestore/README.md) | [Real-ESRGAN](https://huggingface.co/thisismert/real-esrgan-onnx) and [LaMa](https://huggingface.co/g-ronimo/lama) | [Launch ReImage AI](https://huggingface.co/spaces/kkehoe/ReImage-AI) |
 | [Neural Network Simulator](docs/neural-network-simulator/README.md) | [Browser training implementation](docs/neural-network-simulator/simulator.js) | [Launch simulator](https://kehoekatherine.github.io/oxford-ai-portfolio/neural-network-simulator/) |
 | [AI Model Atlas](docs/ai-model-atlas/README.md) | [Model catalog and reading list](docs/ai-model-atlas/catalog.js) | [Open AI Model Atlas](https://kehoekatherine.github.io/oxford-ai-portfolio/ai-model-atlas/) |
+| [AI Model Frontier](docs/model-frontier/README.md) | [Epoch AI timeline](https://epoch.ai/data/ai-models), [LiveBench](https://livebench.ai/) and [Artificial Analysis](https://artificialanalysis.ai/models) | [Open AI Model Frontier](https://kehoekatherine.github.io/oxford-ai-portfolio/model-frontier/) |
 
 ReImage AI runs pretrained upscaling and masked reconstruction in the browser from a free Hugging Face Static Space. [Read the implementation, tests and model attribution](docs/artrestore/README.md).
 

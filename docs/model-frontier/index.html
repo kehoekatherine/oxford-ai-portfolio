@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore historical AI model releases, compare published benchmarks and pin a reproducible evaluation.">
+<title>AI Model Frontier | Oxford AI Portfolio</title>
+<link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="frontier.css">
+<script type="module" src="frontier.js"></script>
+</head>
+<body><main>
+<a class="skip" href="#frontier">Skip to benchmark comparison</a>
+<nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/model-frontier">Source and case study</a></nav>
+<header class="hero"><p>OXFORD AI PORTFOLIO · DECEMBER 2026 SNAPSHOT</p><h1>AI Model Frontier</h1><p>How close are open-weight models to hosted proprietary models? Compare published results, explore the release timeline and pin the settings for your own evaluation.</p></header>
+<nav class="jump" aria-label="On this page"><a href="#frontier">Frontier</a><a href="#compare">Compare models</a><a href="#timeline">Release timeline</a><a href="#protocol">Pin a run</a><a href="#references">Benchmark guide</a></nav>
+<noscript><p>Enable JavaScript to use the charts, timeline and comparison. The benchmark guide and sources remain available below.</p></noscript>
+<p id="load-error" role="alert" hidden></p>
+<section id="frontier" aria-labelledby="frontier-title">
+<h2 id="frontier-title">How close are the two sides?</h2>
+<p>Open-weight models have publicly downloadable parameters under a licence. Hosted proprietary models are available through a service with undisclosed weights. Both types can be offered commercially.</p>
+<div class="panel" id="frontier-panel" hidden>
+<div class="controls">
+<label>Benchmark <select id="benchmark"><option value="aa">Artificial Analysis Intelligence Index</option><option value="lb">LiveBench 2.0</option></select></label>
+<label id="edition-label" hidden>LiveBench edition <select id="edition"></select></label>
+<label id="suite-label" hidden>Task suite <select id="suite"></select></label>
+</div>
+<div class="controls" id="replay-controls" hidden>
+<button type="button" id="play">Replay editions</button>
+<label>Roster <select id="cohort"><option value="all">All eligible models per edition</option><option value="fixed">Models present in every edition</option></select></label>
+</div>
+<p id="benchmark-note"></p>
+<div id="bars" aria-label="Best published score by access type"></div>
+<p id="gap" class="gap" role="status"></p>
+<div id="frontier-links" class="sources"></div>
+<details class="scenario"><summary>What if the open-weight score improved?</summary>
+<label>Illustrative improvement, points <input id="increase" type="range" min="0" max="30" value="0"></label>
+<output id="scenario-result" for="increase"></output>
+<div class="track" aria-hidden="true"><span id="scenario-bar" class="open"></span></div>
+<p>This simulation changes only the selected open-weight score. It illustrates the arithmetic of the gap.</p>
+</details>
+</div>
+</section>
+<section id="compare" aria-labelledby="compare-title">
+<h2 id="compare-title">Compare two models</h2>
+<p>Pick two entries from the benchmark and edition above. The recorded setup and any missing fields appear with the scores.</p>
+<div id="comparison" class="panel" hidden>
+<div class="controls"><label>Model A <select id="model-a"></select></label><label>Model B <select id="model-b"></select></label></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable benchmark comparison"><table id="matrix"></table></div>
+<p id="comparison-note"></p><button id="copy-setup" type="button">Use this pair in a reproducibility record</button>
+</div>
+</section>
+<section id="timeline" aria-labelledby="timeline-title">
+<h2 id="timeline-title">Historical model releases</h2>
+<p>Browse Epoch AI’s dated notable models with public weights, an API or hosted access, plus selected later releases. Dates follow the source’s publication or release record. Source coverage varies by era, and licence terms can change.</p>
+<div class="panel" id="timeline-panel" hidden>
+<div class="controls">
+<label>Search releases <input id="search" type="search" placeholder="Model or developer"></label>
+<label>Access <select id="access"><option value="">Both</option><option value="open">Open weights</option><option value="hosted">Hosted proprietary</option></select></label>
+<label>Published from <select id="start"></select></label>
+<label>Domain <select id="domain"><option value="">All domains</option></select></label>
+</div>
+<div class="legend"><span><i class="hosted"></i> Hosted proprietary</span><span><i class="open"></i> Open weights</span></div>
+<details><summary>Show release counts by year</summary><div id="years"></div></details>
+<p id="release-count" role="status"></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable historical release timeline"><table class="releases"><thead><tr><th scope="col">Date</th><th scope="col">Model</th><th scope="col">Developer</th><th scope="col">Access</th><th scope="col">Domain</th></tr></thead><tbody id="release-rows"></tbody></table></div>
+<div class="controls pagination"><button id="previous" type="button">Previous page</button><button id="next" type="button">Next page</button></div>
+<div class="sources"><a href="https://epoch.ai/data/ai-models">Epoch AI database and licence</a><a href="releases.json" download>Download this timeline as JSON</a></div>
+</div>
+</section>
+<section id="protocol" aria-labelledby="protocol-title">
+<h2 id="protocol-title">Pin a benchmark run</h2>
+<p>Record the same workload for both candidates. Mark a field as undisclosed when the provider or evaluator does not publish it. Export the record to share with an evaluation team.</p>
+<form id="protocol-form" class="panel">
+<div class="controls" id="protocol-fields"></div>
+<button type="submit">Download run record</button>
+<p id="protocol-status" role="status"></p>
+</form>
+</section>
+<section id="references" class="reference" aria-labelledby="reference-title">
+<h2 id="reference-title">Benchmark and comparability guide</h2>
+<details open><summary>Which industry metric answers your question?</summary>
+<dl>
+<dt>Reasoning and knowledge</dt><dd>Compare exact match or pass@1 on the same dataset version, split, prompt and number of attempts. <a href="https://crfm.stanford.edu/helm/capabilities/latest/">Stanford HELM Capabilities</a> covers tasks including MMLU-Pro, GPQA and IFEval.</dd>
+<dt>Tasks that take multiple steps</dt><dd>Measure task success, partial credit, timeouts and retry policy in one fixed environment. Check the task count, tool permissions and evaluator. <a href="https://livebench.ai/">LiveBench 2.0</a> reports task scores by suite.</dd>
+<dt>Preference</dt><dd>Pairwise votes measure preference in the population and prompt mix sampled. Compare within one Arena board with its confidence intervals and vote counts. <a href="https://arena.ai/leaderboard">Arena leaderboards</a></dd>
+<dt>Serving performance</dt><dd>Time to first token (TTFT), time per output token (TPOT), throughput and tail latency depend on hardware, host, request rate and length distributions. Match the MLPerf version, system scenario, power and quality constraints. <a href="https://mlcommons.org/benchmarks/endpoints/">MLPerf Endpoints</a> · <a href="https://mlcommons.org/benchmarks/inference-datacenter/">MLPerf Inference</a></dd>
+<dt>Cost and deployment</dt><dd>Track input, cached input, reasoning and output tokens separately. Include tool costs, human review and self-hosting utilisation. Divide total spend by verified successful tasks. Match provider, date, region and billing tier before comparing.</dd>
+</dl></details>
+<details><summary>How to interpret the frontier chart</summary>
+<p>Each bar is the highest reported score in its access group for the selected benchmark and edition. In LiveBench replay the roster and workload can change between editions. A fixed roster controls model membership, while the benchmark edition still defines its own tasks. The chart uses modern evaluation records only. The release timeline spans an earlier and wider set of models.</p>
+<p>LiveBench Overall here requires a score in every suite. It uses the publisher’s edition-specific weights across suite means. A source row can include a zero for an unsupported or failed suite. Missing values remain missing. LiveBench’s public Overall may omit absent suites. Pair results on the same suite to see where a model leads. Rerun with your own task mix before choosing a deployment.</p>
+<p>Access labels reflect documented availability at the snapshot date. LiveBench labels MiniMax M4 open weight, while <a href="https://www.minimax.io/blog/m4">MiniMax’s release note</a> describes public weights as planned. This portfolio counts it as hosted proprietary. Recheck licences and releases before deployment.</p>
+</details>
+<details><summary>What counts as a comparable run?</summary>
+<p>Pin dataset revision, split and task manifest first. Match prompt template, tool access, evaluator, output cap, time budget, retries and metric. Record exact model IDs or checkpoint hashes, quantisation, reasoning effort and sampling. When evaluating model configurations at their defaults or their highest supported effort, report those choices and the resulting resource use. Run dates can differ from publication and snapshot dates.</p>
+<p>For production decisions, repeat trials, document confidence intervals and cost per successful task, and test on a representative holdout. Avoid combining unrelated scores or treating different leaderboard versions as a continuous scale.</p>
+</details>
+<p>Data credits · <a href="https://epoch.ai/data/ai-models">Epoch AI</a> · <a href="https://livebench.ai/">LiveBench</a> · <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">Artificial Analysis methodology</a> · <a href="../ai-model-atlas/">AI Model Atlas</a></p>
+</section>
+</main></body>
+</html>
