@@ -26,11 +26,14 @@ The latest LiveBench Overall and per-suite observations concern the available ro
 
 Static HTML and CSS use the parent portfolio stylesheet. Browser JavaScript loads two local JSON snapshots and the curated Artificial Analysis values. There is no service or dependency installation. Serve the repo with `python3 -m http.server 8000 --directory docs` and open `http://localhost:8000/model-frontier/`. GitHub Actions publishes the existing `docs/` directory. For rollback, revert the entry’s commit and let that workflow republish.
 
+The release explorer also supports model size and training compute on logarithmic axes. Its scale data is a subset of the [Epoch AI notable models CSV](https://epoch.ai/data/notable_ai_models.csv), credited to Epoch AI under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It includes model records with a date and at least one reported scale field. Hollow points denote Epoch's speculative estimates. The optional fitted line uses the currently visible points, with the size or compute regression fitted in log space. The cutoff used for the shaded region is 1 January 2010. Model size in the comparison table follows separately linked specifications for the exact benchmarked configurations.
+
 Dataset schemas:
 
 - `releases.json` uses rows of date, model, developer, access, domain, source URL and source label.
 - `livebench.json` holds edition-specific suite keys and weights, a model registry, score records and latest-edition detail records. Null means the source did not include the measure.
 - `aa.js` contains selected public report facts with direct source links.
+- `epoch-model-scale.json` holds Epoch AI model metadata and the available scale measurements.
 - `intelligence-history.js` holds dated Intelligence Index chart examples and their sources.
 
 ## Responsible AI and roadmap

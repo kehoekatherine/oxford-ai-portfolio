@@ -21,19 +21,43 @@
 <h2 id="release-charts-title">Intelligence by model release date</h2>
 <p>Explore model scores as dated points, then compare the best score each group had reached by any date.</p>
 <article class="panel release-chart" aria-labelledby="scatter-title">
-<h3 id="scatter-title">Foundation model scores over time</h3>
-<div class="controls">
-<label>Intelligence Index edition <select data-field="version"><option value="4.0">v4.0 · historical</option><option value="5.0.2">v5.0.2 · current</option></select></label>
-<label>Developer <select data-field="developer"></select></label>
-<label>Inspect a model <select data-field="model"></select></label>
+<div class="explorer-heading">
+<h3 id="scatter-title">Model release explorer</h3>
+<div class="view-switch" role="group" aria-label="Explorer view">
+<button type="button" data-view="graph" aria-pressed="true">Graph</button>
+<button type="button" data-view="table" aria-pressed="false">Table</button>
 </div>
+</div>
+<div class="explorer-layout">
+<div class="explorer-main">
+<div data-output="graph-view">
 <div class="chart-legend" data-output="legend"></div>
 <figure class="index-figure">
 <div class="index-plot"><canvas aria-hidden="true"></canvas><div class="index-points"></div></div>
 <figcaption data-output="caption"></figcaption>
 </figure>
 <p class="point-readout" data-output="readout" role="status"></p>
-<details><summary>View plotted models and sources</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Model score data"><table data-output="table"></table></div></details>
+</div>
+<div data-output="table-view" hidden><div class="table-wrap" tabindex="0" role="region" aria-label="Model explorer data"><table data-output="table"></table></div></div>
+<div class="explorer-period">
+<div class="sources" aria-label="Date presets"><button type="button" data-period="all">Full range</button><button type="button" data-period="2010">Since 2010</button><button type="button" data-period="2020">Since 2020</button><button type="button" data-period="2026">2026</button></div>
+<div class="controls"><label>From <input type="date" data-field="from"></label><label>Through <input type="date" data-field="to"></label></div>
+</div>
+</div>
+<details class="explorer-settings" open>
+<summary>Graph settings</summary>
+<label>Vertical axis <select data-field="metric"><option value="index">Artificial Analysis Intelligence Index</option><option value="compute">Training compute (FLOP, log scale)</option><option value="parameters">Model parameters (log scale)</option></select></label>
+<label data-output="version-label">Intelligence Index edition <select data-field="version"><option value="4.0">v4.0 · historical</option><option value="5.0.2">v5.0.2 · current</option></select></label>
+<label>Colour by <select data-field="color"><option value="developer">Developer</option><option value="access">Weight access</option><option value="domain">Domain</option><option value="country">Country</option><option value="none">Single colour</option></select></label>
+<label>Find model or developer <input type="search" data-field="query"></label>
+<label>Developer <select data-field="developer"></select></label>
+<label>Inspect a model <select data-field="model"></select></label>
+<label class="explorer-check"><input type="checkbox" data-field="labels" checked> Show model labels</label>
+<label class="explorer-check"><input type="checkbox" data-field="trend"> Show fitted trend</label>
+<label class="explorer-check"><input type="checkbox" data-field="era" checked> Shade years since 2010</label>
+<button type="button" data-action="reset">Reset settings</button>
+</details>
+</div>
 </article>
 <article class="panel release-chart" aria-labelledby="race-title">
 <h3 id="race-title">How the frontier gap changed</h3>
@@ -50,7 +74,7 @@
 <p class="point-readout" data-output="readout" role="status"></p>
 <details><summary>View frontier changes and sources</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Frontier change data"><table data-output="table"></table></div></details>
 </article>
-<p class="sources"><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index#score-vs-release-date">Publisher’s release-date chart</a><a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">Index versions and methodology</a><a href="https://artificialanalysiscdn.com/public-reports/state-of-ai-2025-year-end-highlights-artificial-analysis.pdf#page=22">Historical report, page 23</a></p>
+<p class="sources"><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index#score-vs-release-date">Publisher’s release-date chart</a><a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking">Index versions and methodology</a><a href="https://artificialanalysiscdn.com/public-reports/state-of-ai-2025-year-end-highlights-artificial-analysis.pdf#page=22">Historical report, page 23</a><a href="https://epoch.ai/data/ai-models">Epoch AI model-scale data</a><a href="https://creativecommons.org/licenses/by/4.0/">Epoch data licence (CC BY 4.0)</a></p>
 </section>
 <section id="frontier" aria-labelledby="frontier-title">
 <h2 id="frontier-title">How close are the two sides?</h2>

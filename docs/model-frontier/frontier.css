@@ -92,3 +92,23 @@ dd { margin-left: 0; max-width: 78ch; }
   min-height: 3rem;
 }
 .release-chart table { min-width: 37rem; }
+.explorer-heading { display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:.5rem; margin-bottom:.8rem; }
+.view-switch { display:flex; gap:.35rem; }
+.view-switch button[aria-pressed="true"] { background:#244d40; color:#fff; border-color:#244d40; }
+.explorer-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(12rem, 15.5rem); gap:1.25rem; }
+.explorer-main { min-width:0; }
+.explorer-main .index-plot { height:clamp(310px,43vw,520px); }
+.explorer-settings { align-self:start; margin:0; border:1px solid var(--line); border-top:3px solid #4d7464; border-radius:.6rem; padding:.7rem .9rem 1rem; background:#f6f7f2; }
+.explorer-settings > label { margin-bottom:.7rem; font-size:.9rem; }
+.explorer-settings > summary { margin-bottom:.4rem; }
+.explorer-settings select { min-width:0; font-size:.9rem; }
+.explorer-check { display:flex; align-items:center; min-height:36px; column-gap:.4rem; }
+.explorer-check input { min-height:0; width:1.15rem; height:1.15rem; accent-color:#196552; }
+.explorer-period .sources { gap:.35rem; }
+.explorer-period .controls { margin-top:.6rem; }
+.scale-marker::before { width:7px; height:7px; opacity:.75; }
+.scale-marker.speculative::before { background:#fff; border-color:var(--point-color); border-width:2px; }
+.scale-marker { width:14px; height:14px; }
+[data-output="table-view"] .table-wrap { max-height:34rem; }
+[data-output="table-view"] thead { position:sticky; top:0; }
+@media (max-width: 760px) { .explorer-layout { grid-template-columns:minmax(0,1fr); gap:.65rem; } .explorer-settings { grid-row:1; } }
