@@ -1,4 +1,5 @@
 import { aa } from './aa.js';
+import { modelSize } from './model-size.js';
 
 const $ = id => document.getElementById(id);
 const unknown = 'Undisclosed in source';
@@ -159,6 +160,8 @@ function compare() {
   const fields = [
     ['Selected score',model=>Number.isFinite(model.score) ? fmt(model.score) : 'No score reported'],
     ['Access',model=>model.access],
+    ['Total model parameters',model=>modelSize(model.id)?.[0] ?? 'Not publicly disclosed'],
+    ['Active parameters at inference',model=>modelSize(model.id)?.[1] ?? 'Not publicly disclosed'],
     ['Evaluator’s model ID',model=>model.id],
     ['Revision',model=>model.version || unknown],
     ['Reasoning effort',model=>model.effort || unknown],
@@ -198,7 +201,12 @@ function compare() {
   pair.forEach(model=>{
     const cell = add(row,'td');
     a(cell,isAA() ? 'Evaluator’s model report' : 'Published results',isAA() ? model.source : activeEdition().source);
-    if (!isAA() && model.source) {
+    const sizeSource = modelSize(model.id)?.[2];
+    if (sizeSource) {
+      cell.append(' · ');
+      a(cell,'Parameter specification',sizeSource);
+    }
+    if (!isAA() && model.source && model.source !== sizeSource) {
       cell.append(' · ');
       a(cell,model.access === accessNames[1] ? 'Weights and licence' : 'Provider documentation',model.source);
     }
