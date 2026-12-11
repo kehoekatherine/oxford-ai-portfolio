@@ -105,3 +105,13 @@ tbody tr:nth-child(even) { background: #efefe8; }
   .projects .entry { grid-template-columns: minmax(0, 1fr); }
   .projects .action { padding-inline-start: 45px; }
 }
+
+.portfolio-sections {
+  justify-content: flex-start;
+  gap: 1.25rem;
+  padding: 0 0 1rem;
+  margin-bottom: 1rem;
+  border: 0;
+}
+.portfolio-sections a { padding: .65rem 0; }
+#research { margin-top: 24px; }
