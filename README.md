@@ -10,6 +10,7 @@ Katherine Kehoe’s portfolio of applied AI and product development projects. Ea
 | [Kaggle Competition: RSNA Knee Abnormality Detection](docs/rsna-knee-abnormality-detection/README.md) | [Pretrained RSNA L34 model](https://github.com/HazyViper/rsna-knee-2026-solution) | [Study predictions and expert evaluation](https://kehoekatherine.github.io/oxford-ai-portfolio/rsna-knee-abnormality-detection/) |
 | [ReImage AI — Image and Artwork Restoration](docs/artrestore/README.md) | [Real-ESRGAN](https://huggingface.co/thisismert/real-esrgan-onnx) and [LaMa](https://huggingface.co/g-ronimo/lama) | [Launch ReImage AI](https://huggingface.co/spaces/kkehoe/ReImage-AI) |
 | [Neural Network Simulator](docs/neural-network-simulator/README.md) | [Browser training implementation](docs/neural-network-simulator/simulator.js) | [Launch simulator](https://kehoekatherine.github.io/oxford-ai-portfolio/neural-network-simulator/) |
+| [AI Model Atlas](docs/ai-model-atlas/README.md) | [Model catalog and reading list](docs/ai-model-atlas/catalog.js) | [Open AI Model Atlas](https://kehoekatherine.github.io/oxford-ai-portfolio/ai-model-atlas/) |
 
 ReImage AI runs pretrained upscaling and masked reconstruction in the browser from a free Hugging Face Static Space. [Read the implementation, tests and model attribution](docs/artrestore/README.md).
 

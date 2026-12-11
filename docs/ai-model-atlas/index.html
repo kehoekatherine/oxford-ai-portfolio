@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore and compare AI models, work through the maths and experiment with interactive simulations.">
+<title>AI Model Atlas | Oxford AI Portfolio</title>
+<link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="atlas.css">
+<script defer src="catalog.js"></script>
+<script defer src="maths.js"></script>
+<script defer src="labs.js"></script>
+<script defer src="atlas.js"></script>
+</head>
+<body><main>
+<a class="skip" href="#workspace">Skip to atlas tools</a>
+<nav aria-label="Portfolio"><a href="../">Oxford AI Portfolio</a><a href="https://github.com/kehoekatherine/oxford-ai-portfolio/tree/main/docs/ai-model-atlas">Source and case study</a></nav>
+<header class="hero"><p>OXFORD AI PORTFOLIO</p><h1>AI Model Atlas</h1><p>Explore how AI models learn, compare their trade-offs and see what happens when you change the inputs.</p></header>
+<nav class="atlas-nav" aria-label="Atlas">
+<a href="#library">Library</a><a href="#compare">Compare</a><a href="#mathematics">Maths</a><a href="#simulate">Simulations</a><a href="#failure">Failure lab</a><a href="#selector">Business selector</a><a href="#evidence">Evidence guide</a>
+</nav>
+<noscript><p>Enable JavaScript to use the interactive atlas.</p></noscript>
+<div id="workspace" tabindex="-1">
+<section id="library" aria-labelledby="library-title">
+<h2 id="library-title">Model library</h2>
+<p>Paradigms describe how learning signals are obtained. Algorithms specify procedures. Architectures define computational structure. Model families group related releases, and systems combine components into workflows.</p>
+<div class="controls">
+<label>Search <input id="search" type="search" placeholder="Try CNN, clustering or calibration"></label>
+<label>Type <select id="type"><option value="">All types</option></select></label>
+<label>Family <select id="family"><option value="">All families</option></select></label>
+<label>Depth <select id="depth"><option value="0">Introductory</option><option value="1">Intermediate</option><option value="2">Advanced</option></select></label>
+</div>
+<p id="count" role="status"></p><div id="profiles"></div>
+</section>
+<section id="compare" aria-labelledby="compare-title">
+<h2 id="compare-title">Compare models</h2>
+<p>Use the matrix to compare mechanisms and trade-offs. The recommendations for what to measure are theoretical evaluation guidance.</p>
+<div class="controls" id="compare-selects"></div>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Scrollable model comparison"><table id="matrix"><caption>Qualitative comparison</caption></table></div>
+</section>
+<section id="mathematics" aria-labelledby="math-title">
+<h2 id="math-title">Maths laboratory</h2><div class="controls"><label>Model or concept <select id="math-model"></select></label></div><div class="panel" id="worked"></div>
+</section>
+<section id="simulate" aria-labelledby="sim-title">
+<h2 id="sim-title">Simulation lab</h2>
+<p>These demos use synthetic inputs. Values describe the example on screen. For published performance, use the evidence guide.</p>
+<div class="controls"><label>Experiment <select id="sim-choice"></select></label></div>
+<div id="experiment" class="panel"></div>
+</section>
+<section id="failure" aria-labelledby="failure-title">
+<h2 id="failure-title">Failure lab</h2>
+<div class="controls"><label>Failure mode <select id="failure-choice"></select></label></div><div id="failure-card" class="panel"></div>
+</section>
+<section id="selector" aria-labelledby="selector-title">
+<h2 id="selector-title">Business selector</h2>
+<p>Choose a task, the signal you have and a priority. Use the suggested candidates to design a baseline comparison.</p>
+<div class="controls">
+<label>Task <select id="task"><option value="classify">Classify records</option><option value="numeric">Predict a numeric value</option><option value="forecast">Forecast in time</option><option value="group">Find groups</option><option value="vision">Recognise images</option><option value="documents">Answer from documents</option><option value="control">Choose sequential actions</option></select></label>
+<label>Available signal <select id="signal"><option value="typical">Task-appropriate data</option><option value="scarce">Few labelled examples</option><option value="unlabelled">Unlabelled observations</option><option value="none">No usable data yet</option></select></label>
+<label>Priority <select id="priority"><option value="interpret">Interpretability</option><option value="latency">Low latency</option><option value="quality">Predictive quality</option></select></label>
+</div><div id="recommendations" class="panel" aria-live="polite"></div>
+</section>
+<section id="evidence" aria-labelledby="evidence-title"><h2 id="evidence-title">Evidence guide</h2><div id="framework"></div></section>
+</div>
+</main></body>
+</html>
