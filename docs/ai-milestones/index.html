@@ -5,67 +5,353 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI milestones and pioneers | Oxford AI Portfolio</title><link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEWUlEQVR4nO1XTWwVVRT+zr137pt58/oHBg0QlsSNlUajYKt9EDAGN27KRokJJsqGBJQUGxU3xn9E1MTEhYnBLmw3LtQQIWn5STQkBoOYGNkYYxSBltK+9+b1zr33uHjvlfYxQGmNuOAkk5k7d+75vjnnfDPnEmZZX9+QHB7e4hrjPRsPt/2hzjEWYSvtXfTWkU2Xr4VBzRP34dmgc/36F8D8sJR6rXVVZiKxEHBi9kqG5Jz5HkTHT4+M7PsBn6SzSdBs8Kce+XRTqNv7tYo2GluB8wZ0heOCjMGQQkOrPIxNjlTNxNufH9t2uIFJjYutvYM9oQpHIUiatJwSSIBIAIvKQO0dmT2DvQ7iAJ5d1VaLB48+eaKvb0hSX9+Q1FOFOJie+DqQUY+xJUMkdKYrAngRfJi90aqgU5ecSHPtj5uWUlkMD29xKhnblg87eowtZ4JTPQvO8pzx7Pms42o/QhtbNvmwo0clY9uGh7c42vHYN7mp6fEvlYwetS5hgOTcRQRnPUBAXNAolwzAgAwE2POV+QwTkjKixk7JiKxLvm3JLXlCnbOlMAIVnTcCTQknApz18J7x/JtF3L3mTvzy499478VRIPVQgUA1sWhpz0EIAnOtqhm1c7lkwAwoRbNJCOcNeVDxnC2FSqtpJivKRBRyEzhz7bz7nQ24d+1yMANd3Sux+90NODAwiqRscH/vKjzTvxZCEEjU4s4eIAGcPXMBB146NuOnQYJAIEZZq2lW9TuZOveOERd0HZzBzAAEOh9cjrg1h4mxBKvvWYa2JVFmCroeWokoH6BSMpCquXBqmCpzJWpsVSBw+VIV+/aMYOfrRRAI1jp89OpxjJ+voG1phK8Gf0Y1SaGUnAm99wwhCGfPXMDkRBW5SIF9tnyuSQB1R2Gs8N3h3yDFUex4rRdp6nHm5F9QWoAISCopvvj41JXiabBgIMhJRPlrg9+QAACwY7R2hPjp5J+wqUcQSIR5hdKkAVCr9LalUeb30nuGvw74vAiQIJiqQ9yqIQTgfU0VDZ0TCOm0y1ybLcObIEAE2LT2Ddj+SjdUIJGUDdgD1nrkAoVq5aZlOD8CWTJ0ziOKNbbv7cYHLx9DUlqYDOcdgWYZEtVCumbdCsQtGhMXKwuX4Y0IZMsQSM1tGd6W4f9Ahs/t7caH/6oMGT4riVf9DT2DJNC1bgXiwiJlyPAAoIzNkaQ05qbmc44M+0ew640iVCDhHWP/wCjGLy5chgwGE2Jjc3TDlkwIwuSlKh4orsLqzmX49fR5nBz9Ha0d4UyVV6bM9WV4nZaMAODp3oM74/wd+8vJmCGiq5pSIQlJKYWZdtA5iagQwLuZ9gZSCMxJYZ0EZ8iQmU0cLdXlysVdnx3d+v682/JGkWU5na9ltuUAMHho86TzPAD2TgexZvYpmF3tXZgBZu89O+vYez9zb34HGMyO2ac6iDXYO+d5YPDQ5sl6AG/x1qzx4C3dnDaTaIz/i+35P/iNZOWu8rETAAAAAElFTkSuQmCC">
 <link rel="stylesheet" href="../portfolio.css">
+<style>
+.controls,.year summary {display:flex;align-items:center;gap:14px}
+.controls {flex-wrap:wrap;margin-bottom:18px;gap:8px 16px}
+.controls strong {margin-right:auto;color:var(--muted);font-size:.9rem}
+.controls button {font:inherit;font-size:.9rem;background:none;border:1px solid var(--line);border-radius:24px;padding:9px 15px;color:var(--accent);cursor:pointer}
+.year {margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:#fffefb}
+.year summary {cursor:pointer;list-style:none;padding:14px 18px;border-radius:11px}
+.year summary::-webkit-details-marker {display:none}
+.year[open] summary,.year summary:hover,.controls button:hover {background:#e3ebe1}
+.year[open] summary {border-radius:11px 11px 0 0}
+.year summary::after {content:'+';color:var(--accent);font-size:1.4rem;line-height:1}
+.year[open] summary::after {content:'−'}
+.year b {font:normal 1.65rem Georgia,serif;color:var(--accent);font-variant-numeric:tabular-nums}
+.preview {flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.93rem}
+.total {color:var(--muted);font-size:.84rem;white-space:nowrap}
+.year table {table-layout:fixed;min-width:0;overflow-wrap:anywhere}
+.year thead {background:transparent}
+.year th {white-space:normal}
+.year th:nth-child(3) {width:33%}
+.year th:nth-child(4),.year th:nth-child(5) {width:15%}
+.year tr:last-child td {border-bottom:0}
+.year td:nth-child(2) {font-weight:650}
+.year :focus-visible,.controls button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:850px){
+ .controls strong {width:100%}
+ .year summary {display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;padding:12px 15px}
+ .preview {grid-column:1/-1;grid-row:2;white-space:normal;font-size:.86rem}
+ .year[open] .preview {display:none}
+ .year thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .year table,.year tbody {display:block}
+ .year tr {display:flex;flex-direction:column;gap:7px;padding:16px}
+ .year td {border:0;padding:0}
+ .year td:nth-child(2) {order:-1;font-size:1.05rem}
+ .year td:first-child,.year .award {color:var(--muted);font-size:.85rem}
+ .year .award:not(:has(a)) {display:none}
+}
+@media print {.controls {display:none}.year tr {break-inside:avoid}}
+</style>
 </head>
 <body><main>
 <header>
 <nav aria-label="Portfolio"><a href="../">← Applied AI and product development</a></nav>
-<div class="hero"><h1>AI milestones and pioneers</h1><p>Selected milestones from mathematical logic to modern AI, ordered by year. The prizes column shows the award year, which can differ from the announcement year.</p></div>
+<div class="hero"><h1>AI milestones and pioneers</h1><p>Selected milestones from mathematical logic to modern AI, grouped by year. Select a year to see its entries. The prizes column shows the award year, which can differ from the announcement year.</p></div>
 </header>
-<div class="table-wrap" role="region" aria-label="AI milestones in chronological order" tabindex="0">
-<table>
-<thead><tr><th scope="col">Year</th><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<div class="controls"><strong>51 milestones · 32 years</strong><button id="order" hidden>Oldest first</button><button id="expand" hidden>Expand all</button></div>
+<div id="timeline">
+<details class="year" id="year-2026" open>
+<summary><b>2026</b><span class="preview">Reasoning, autonomous research and world models</span><span class="total">3 entries</span></summary>
+<table aria-label="AI milestones in 2026">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
 <tbody>
-<tr><th scope="row">1859</th><td>Bernhard Riemann</td><td>The Riemann Hypothesis</td><td>Conjectured that every nontrivial zero of the Riemann zeta function has real part ½. The conjecture connects the zeros of the zeta function to how regularly prime numbers are distributed.</td><td><a href="https://www.claymath.org/collections/riemanns-1859-manuscript/">Original manuscript ↗</a></td><td><a href="https://www.claymath.org/millennium/riemann-hypothesis/">Millennium Prize Problem ↗</a></td></tr>
-<tr><th scope="row">1931</th><td>Kurt Gödel</td><td>Incompleteness theorems</td><td>Showed that a consistent, effectively axiomatized system strong enough for arithmetic contains statements it cannot prove.</td><td><a href="https://doi.org/10.1007/BF01700692" aria-label="Original paper for Incompleteness theorems">Original paper ↗</a></td><td class="award">Albert Einstein Award (1951)</td></tr>
-<tr><th scope="row">1936</th><td>Alan Turing</td><td>On Computable Numbers</td><td>Defined an abstract model of computation and showed that the general decision problem is unsolvable.</td><td><a href="https://doi.org/10.1112/plms/s2-42.1.230" aria-label="Original paper for On Computable Numbers">Original paper ↗</a></td><td class="award">OBE (1946)</td></tr>
-<tr><th scope="row">1943</th><td>Warren McCulloch and Walter Pitts</td><td>A Logical Calculus of the Ideas Immanent in Nervous Activity</td><td>Showed how networks of idealised threshold neurons can implement logical operations.</td><td><a href="https://doi.org/10.1007/BF02478259" aria-label="Original paper for A Logical Calculus of the Ideas Immanent in Nervous Activity">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">1950</th><td>Alan Turing</td><td>Computing Machinery and Intelligence</td><td>Proposed the imitation game as a behavioural test for machine intelligence.</td><td><a href="https://doi.org/10.1093/mind/LIX.236.433" aria-label="Original paper for Computing Machinery and Intelligence">Original paper ↗</a></td><td class="award">OBE (1946)</td></tr>
-<tr><th scope="row">1955</th><td>John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon</td><td>Dartmouth AI proposal</td><td>Named an AI research programme and set out the agenda for the 1956 Dartmouth workshop.</td><td><a href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" aria-label="Original proposal for Dartmouth AI proposal">Original proposal ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> for Minsky (1969) and McCarthy (1971)</td></tr>
-<tr><th scope="row">1956</th><td>Allen Newell, Herbert A. Simon and J. C. Shaw</td><td>Logic Theorist</td><td>Used heuristic search to prove theorems in symbolic logic.</td><td><a href="https://doi.org/10.1109/TIT.1956.1056797" aria-label="Original paper for Logic Theorist">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> for Newell and Simon (1975). <a href="https://www.nobelprize.org/prizes/economic-sciences/1978/summary/">Nobel Memorial Prize in Economic Sciences</a> for Simon (1978).</td></tr>
-<tr><th scope="row">1958</th><td>Frank Rosenblatt</td><td>The Perceptron</td><td>Described a trainable model for pattern recognition using adjustable weights.</td><td><a href="https://doi.org/10.1037/h0042519" aria-label="Original paper for The Perceptron">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">1959</th><td>Arthur Samuel</td><td>Machine Learning Using the Game of Checkers</td><td>Demonstrated that a program could improve at checkers from experience and self-play.</td><td><a href="https://doi.org/10.1147/rd.33.0210" aria-label="Original paper for Machine Learning Using the Game of Checkers">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">1966</th><td>Joseph Weizenbaum</td><td>ELIZA</td><td>Demonstrated how scripted pattern matching could sustain a text conversation.</td><td><a href="https://doi.org/10.1145/365153.365168" aria-label="Original paper for ELIZA">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">1979</th><td>Douglas Hofstadter</td><td>Gödel, Escher, Bach</td><td>Explored self-reference and strange loops as ideas for understanding minds and machines.</td><td><a href="https://www.pulitzer.org/winners/douglas-r-hofstadter" aria-label="Pulitzer citation for Gödel, Escher, Bach">Pulitzer citation ↗</a></td><td class="award"><a href="https://www.pulitzer.org/winners/douglas-r-hofstadter">Pulitzer Prize</a> for General Nonfiction (1980)</td></tr>
-<tr><th scope="row">1982</th><td>John Hopfield</td><td>Hopfield network</td><td>Showed how a recurrent network could recover a stored pattern from partial or noisy input.</td><td><a href="https://doi.org/10.1073/pnas.79.8.2554" aria-label="Original paper for Hopfield network">Original paper ↗</a></td><td class="award"><a href="https://www.nobelprize.org/prizes/physics/2024/summary/">Nobel Prize in Physics</a> (2024)</td></tr>
-<tr><th scope="row">1983</th><td>Andrew Barto, Richard Sutton and Charles Anderson</td><td>Adaptive elements and reinforcement learning</td><td>Showed how a learning controller could balance a pole using evaluative feedback.</td><td><a href="https://doi.org/10.1109/TSMC.1983.6313077" aria-label="Original paper for Adaptive elements and reinforcement learning">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> for Barto and Sutton (2024)</td></tr>
-<tr><th scope="row">1985</th><td>David Ackley, Geoffrey Hinton and Terrence Sejnowski</td><td>Boltzmann machines</td><td>Described a learning algorithm for stochastic networks with hidden units.</td><td><a href="https://doi.org/10.1016/S0364-0213(85)80012-4" aria-label="Original paper for Boltzmann machines">Original paper ↗</a></td><td class="award"><a href="https://www.nobelprize.org/prizes/physics/2024/summary/">Nobel Prize in Physics</a> (2024) and <a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> (2018) for Hinton</td></tr>
-<tr><th scope="row">1986</th><td>David Rumelhart, Geoffrey Hinton and Ronald Williams</td><td>Learning representations by back-propagating errors</td><td>Demonstrated how propagating errors through layers lets neural networks learn internal representations.</td><td><a href="https://doi.org/10.1038/323533a0" aria-label="Original paper for Learning representations by back-propagating errors">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> (2018) and <a href="https://www.nobelprize.org/prizes/physics/2024/summary/">Nobel Prize in Physics</a> (2024) for Hinton</td></tr>
-<tr><th scope="row">1988</th><td>Judea Pearl</td><td>Probabilistic Reasoning in Intelligent Systems</td><td>Systematised graphical models and methods for reasoning under uncertainty.</td><td><a href="https://doi.org/10.1016/C2009-0-27609-4" aria-label="Book for Probabilistic Reasoning in Intelligent Systems">Book ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> (2011)</td></tr>
-<tr><th scope="row">1997</th><td>Sepp Hochreiter and Jürgen Schmidhuber</td><td>Long Short-Term Memory</td><td>Introduced a recurrent architecture that can learn dependencies across long sequences.</td><td><a href="https://doi.org/10.1162/neco.1997.9.8.1735" aria-label="Original paper for Long Short-Term Memory">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">1998</th><td>Yann LeCun, Léon Bottou, Yoshua Bengio and Patrick Haffner</td><td>Gradient-Based Learning Applied to Document Recognition</td><td>Demonstrated convolutional networks in a practical system for reading handwritten documents and checks.</td><td><a href="https://doi.org/10.1109/5.726791" aria-label="Original paper for Gradient-Based Learning Applied to Document Recognition">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> for LeCun and Bengio (2018), shared with Hinton</td></tr>
-<tr><th scope="row">2003</th><td>Yoshua Bengio, Réjean Ducharme, Pascal Vincent and Christian Jauvin</td><td>A Neural Probabilistic Language Model</td><td>Learned distributed word representations jointly with a model that predicts the next word.</td><td><a href="https://www.jmlr.org/papers/v3/bengio03a.html" aria-label="Original paper for A Neural Probabilistic Language Model">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> for Bengio (2018), shared with Hinton and LeCun</td></tr>
-<tr><th scope="row">2009</th><td>Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li and Fei-Fei Li</td><td>ImageNet</td><td>Created a large labelled image dataset that enabled benchmarking of visual recognition at scale.</td><td><a href="https://doi.org/10.1109/CVPR.2009.5206848" aria-label="Original paper for ImageNet">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2012</th><td>Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton</td><td>AlexNet</td><td>Showed that a deep convolutional network trained on GPUs could substantially improve ImageNet classification.</td><td><a href="https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" aria-label="Original paper for AlexNet">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> (2018) and <a href="https://www.nobelprize.org/prizes/physics/2024/summary/">Nobel Prize in Physics</a> (2024) for Hinton</td></tr>
-<tr><th scope="row">2014</th><td>Ian Goodfellow and co-authors</td><td>Generative Adversarial Nets</td><td>Trained a generator and discriminator against each other to learn to produce samples resembling training data.</td><td><a href="https://arxiv.org/abs/1406.2661" aria-label="Original paper for Generative Adversarial Nets">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2016</th><td>David Silver, Demis Hassabis and the DeepMind team</td><td>AlphaGo</td><td>Combined deep neural networks and tree search to defeat a professional Go player on a full-sized board.</td><td><a href="https://doi.org/10.1038/nature16961" aria-label="Original paper for AlphaGo">Original paper ↗</a></td><td class="award"><a href="https://www.nobelprize.org/prizes/chemistry/2024/summary/">Nobel Prize in Chemistry</a> for Hassabis (2024, for protein structure prediction)</td></tr>
-<tr><th scope="row">2017</th><td>Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez, Łukasz Kaiser and Illia Polosukhin</td><td>Attention Is All You Need</td><td>Introduced the Transformer, using attention to model sequences and enabling more parallel training.</td><td><a href="https://arxiv.org/abs/1706.03762" aria-label="Original paper for Attention Is All You Need">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2018</th><td>Joy Buolamwini and Timnit Gebru</td><td>Gender Shades</td><td>Measured substantial differences in error rates across gender and skin-tone groups in commercial gender classifiers.</td><td><a href="https://proceedings.mlr.press/v81/buolamwini18a.html" aria-label="Original paper for Gender Shades">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2020</th><td>Tom Brown and the OpenAI team</td><td>GPT-3</td><td>Showed that a large language model could perform many tasks from a few examples in a prompt without updating its weights.</td><td><a href="https://arxiv.org/abs/2005.14165" aria-label="Original paper for GPT-3">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2021</th><td>John Jumper, Demis Hassabis and the DeepMind team</td><td>AlphaFold2</td><td>Demonstrated high-accuracy prediction of three-dimensional protein structures from amino-acid sequences.</td><td><a href="https://www.nature.com/articles/s41586-021-03819-2" aria-label="Original paper for AlphaFold2">Original paper ↗</a></td><td class="award"><a href="https://www.nobelprize.org/prizes/chemistry/2024/summary/">Nobel Prize in Chemistry</a> for Hassabis and Jumper (2024)</td></tr>
-<tr><th scope="row">2022</th><td>OpenAI team</td><td>ChatGPT research preview</td><td>Made conversational language models widely accessible through an interface that supports follow-up questions.</td><td><a href="https://openai.com/index/chatgpt/" aria-label="Release notes for ChatGPT research preview">Release notes ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2023</th><td>Hugo Touvron and the Meta AI team</td><td>LLaMA</td><td>Showed that a smaller language model trained on more text could outperform much larger models on several benchmarks.</td><td><a href="https://arxiv.org/abs/2302.13971" aria-label="Original paper for LLaMA">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2023</th><td>OpenAI team</td><td>GPT-4</td><td>Combined image and text inputs so users could ask questions about diagrams, photographs and documents.</td><td><a href="https://arxiv.org/abs/2303.08774" aria-label="Technical report for GPT-4">Technical report ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2023</th><td>Alexander Kirillov and the Meta AI team</td><td>Segment Anything</td><td>Let people mark a point or draw a box to isolate an object in an image without training a new model for each object type.</td><td><a href="https://arxiv.org/abs/2304.02643" aria-label="Original paper for Segment Anything">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2023</th><td>Tim Dettmers, Artidoro Pagnoni, Ari Holtzman and Luke Zettlemoyer</td><td>QLoRA</td><td>Reduced the memory needed to fine-tune a language model by keeping its weights frozen at four bits and training small adapters.</td><td><a href="https://arxiv.org/abs/2305.14314" aria-label="Original paper for QLoRA">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2023</th><td>Rafael Rafailov and colleagues</td><td>Direct Preference Optimisation (DPO)</td><td>Trained models directly on pairs of preferred and rejected answers, removing the need to train a separate reward model.</td><td><a href="https://arxiv.org/abs/2305.18290" aria-label="Original paper for Direct Preference Optimisation (DPO)">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2023</th><td>Albert Jiang and the Mistral AI team</td><td>Mistral 7B</td><td>Combined grouped-query attention with a sliding window to reduce the cost of generating text and processing long sequences.</td><td><a href="https://arxiv.org/abs/2310.06825" aria-label="Original paper for Mistral 7B">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2023</th><td>Carlos Jimenez and colleagues</td><td>SWE-bench</td><td>Turned 2,294 real GitHub issues into a test of whether language models could fix software and pass the relevant tests.</td><td><a href="https://arxiv.org/abs/2310.06770" aria-label="Original paper for SWE-bench">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2024</th><td>OpenAI team</td><td>Sora research preview</td><td>Represented video as patches across space and time, allowing one model to generate clips of different lengths, shapes and resolutions.</td><td><a href="https://openai.com/index/video-generation-models-as-world-simulators/" aria-label="Research report for Sora research preview">Research report ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2024</th><td>Google DeepMind</td><td>Gemini 1.5</td><td>Demonstrated that a model could locate and connect information across long videos, audio recordings and documents spanning millions of tokens.</td><td><a href="https://arxiv.org/abs/2403.05530" aria-label="Technical report for Gemini 1.5">Technical report ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2024</th><td>Josh Abramson, Google DeepMind and Isomorphic Labs</td><td>AlphaFold 3</td><td>Extended structure prediction to complexes involving proteins, DNA, RNA and small molecules, showing how different molecules fit together.</td><td><a href="https://www.nature.com/articles/s41586-024-07487-w" aria-label="Original paper for AlphaFold 3">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2024</th><td>OpenAI team</td><td>GPT-4o</td><td>Trained one model across text, vision and audio so spoken conversations could preserve cues such as tone and respond with less delay.</td><td><a href="https://openai.com/index/hello-gpt-4o/" aria-label="Announcement for GPT-4o">Announcement ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2024</th><td>European Parliament and Council of the European Union</td><td>EU Artificial Intelligence Act</td><td>Established a risk-based framework for AI in the EU, prohibiting certain practices and setting requirements for high-risk systems and general-purpose models.</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32024R1689" aria-label="Legislation for EU Artificial Intelligence Act">Legislation ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2024</th><td>OpenAI team</td><td>OpenAI o1</td><td>Showed that spending more computation on reasoning before answering improved performance on difficult maths, science and coding tasks.</td><td><a href="https://openai.com/index/learning-to-reason-with-llms/" aria-label="Research report for OpenAI o1">Research report ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2024</th><td>Anthropic</td><td>Model Context Protocol (MCP)</td><td>Introduced a common interface for connecting AI applications to data sources and tools, reducing the need for custom integrations.</td><td><a href="https://www.anthropic.com/news/model-context-protocol" aria-label="Announcement for Model Context Protocol (MCP)">Announcement ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2025</th><td>DeepSeek-AI team</td><td>DeepSeek-R1</td><td>Demonstrated how reinforcement learning could develop reasoning skills and how smaller models could learn from the resulting examples. Released model weights for reuse.</td><td><a href="https://arxiv.org/abs/2501.12948" aria-label="Technical report for DeepSeek-R1">Technical report ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2025</th><td>Yuri Chervonyi, Trieu Trinh and colleagues</td><td>AlphaGeometry2</td><td>Combined a language model with symbolic deduction to solve 84% of International Mathematical Olympiad geometry problems from 2000 to 2024.</td><td><a href="https://arxiv.org/abs/2502.03544" aria-label="Original paper for AlphaGeometry2">Original paper ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2025</th><td>Andrew Barto and Richard Sutton</td><td>Turing Award announcement</td><td>In March 2025, ACM announced its 2024 award for research explaining how agents learn from actions and rewards, including rewards that arrive much later.</td><td><a href="https://awards.acm.org/binaries/content/assets/press-releases/2025/march/turing-award-2024.pdf" aria-label="ACM announcement for Turing Award announcement">ACM announcement ↗</a></td><td class="award"><a href="https://awards.acm.org/binaries/content/assets/press-releases/2025/march/turing-award-2024.pdf">ACM A.M. Turing Award</a> (2024)</td></tr>
-<tr><th scope="row">2025</th><td>Google and industry partners</td><td>Agent2Agent Protocol (A2A)</td><td>Defined how agents built with different software can discover one another’s capabilities, exchange tasks and report progress.</td><td><a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" aria-label="Announcement for Agent2Agent Protocol (A2A)">Announcement ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2025</th><td>Google DeepMind</td><td>AlphaEvolve</td><td>Paired language models with automated tests to generate, score and refine algorithms for problems such as matrix multiplication and computing resource allocation.</td><td><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" aria-label="Research report for AlphaEvolve">Research report ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2025</th><td>World Labs</td><td>Marble</td><td>Turned prompts, images and video into persistent 3D environments that creators could explore, edit and export.</td><td><a href="https://worldlabs.ai/blog/marble-world-model" aria-label="Release notes for Marble">Release notes ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2026</th><td>Google DeepMind</td><td>Aletheia and Gemini Deep Think</td><td>Used a mathematical research agent to propose solutions, check its own arguments and revise proofs in collaboration with mathematicians.</td><td><a href="https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/" aria-label="Research report for Aletheia and Gemini Deep Think">Research report ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2026</th><td>Andrej Karpathy</td><td>Autonomous research agents (autoresearch)</td><td>Gave a coding agent a fixed time budget per experiment to change a training program, measure validation performance and retain improvements on a single GPU.</td><td><a href="https://github.com/karpathy/autoresearch" aria-label="Source code for Autonomous research agents (autoresearch)">Source code ↗</a></td><td class="award">—</td></tr>
-<tr><th scope="row">2026</th><td>Google DeepMind</td><td>Genie 4 preview</td><td>Demonstrated interactive world simulation in which users could explore a generated environment and change it through natural language instructions.</td><td><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" aria-label="Preview for Genie 4 preview">Preview ↗</a></td><td class="award">—</td></tr>
-</tbody></table></div>
+<tr><td>Google DeepMind</td><td>Aletheia and Gemini Deep Think</td><td>Used a mathematical research agent to propose solutions, check its own arguments and revise proofs in collaboration with mathematicians.</td><td><a href="https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/" aria-label="Research report for Aletheia and Gemini Deep Think">Research report ↗</a></td><td class="award">—</td></tr>
+<tr><td>Andrej Karpathy</td><td>Autonomous research agents (autoresearch)</td><td>Gave a coding agent a fixed time budget per experiment to change a training program, measure validation performance and retain improvements on a single GPU.</td><td><a href="https://github.com/karpathy/autoresearch" aria-label="Source code for Autonomous research agents (autoresearch)">Source code ↗</a></td><td class="award">—</td></tr>
+<tr><td>Google DeepMind</td><td>Genie 4 preview</td><td>Demonstrated interactive world simulation in which users could explore a generated environment and change it through natural language instructions.</td><td><a href="https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" aria-label="Preview for Genie 4 preview">Preview ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2025">
+<summary><b>2025</b><span class="preview">AI agents, mathematics and reinforcement learning</span><span class="total">6 entries</span></summary>
+<table aria-label="AI milestones in 2025">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>DeepSeek-AI team</td><td>DeepSeek-R1</td><td>Demonstrated how reinforcement learning could develop reasoning skills and how smaller models could learn from the resulting examples. Released model weights for reuse.</td><td><a href="https://arxiv.org/abs/2501.12948" aria-label="Technical report for DeepSeek-R1">Technical report ↗</a></td><td class="award">—</td></tr>
+<tr><td>Yuri Chervonyi, Trieu Trinh and colleagues</td><td>AlphaGeometry2</td><td>Combined a language model with symbolic deduction to solve 84% of International Mathematical Olympiad geometry problems from 2000 to 2024.</td><td><a href="https://arxiv.org/abs/2502.03544" aria-label="Original paper for AlphaGeometry2">Original paper ↗</a></td><td class="award">—</td></tr>
+<tr><td>Andrew Barto and Richard Sutton</td><td>Turing Award announcement</td><td>In March 2025, ACM announced its 2024 award for research explaining how agents learn from actions and rewards, including rewards that arrive much later.</td><td><a href="https://awards.acm.org/binaries/content/assets/press-releases/2025/march/turing-award-2024.pdf" aria-label="ACM announcement for Turing Award announcement">ACM announcement ↗</a></td><td class="award"><a href="https://awards.acm.org/binaries/content/assets/press-releases/2025/march/turing-award-2024.pdf">ACM A.M. Turing Award</a> (2024)</td></tr>
+<tr><td>Google and industry partners</td><td>Agent2Agent Protocol (A2A)</td><td>Defined how agents built with different software can discover one another’s capabilities, exchange tasks and report progress.</td><td><a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/" aria-label="Announcement for Agent2Agent Protocol (A2A)">Announcement ↗</a></td><td class="award">—</td></tr>
+<tr><td>Google DeepMind</td><td>AlphaEvolve</td><td>Paired language models with automated tests to generate, score and refine algorithms for problems such as matrix multiplication and computing resource allocation.</td><td><a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" aria-label="Research report for AlphaEvolve">Research report ↗</a></td><td class="award">—</td></tr>
+<tr><td>World Labs</td><td>Marble</td><td>Turned prompts, images and video into persistent 3D environments that creators could explore, edit and export.</td><td><a href="https://worldlabs.ai/blog/marble-world-model" aria-label="Release notes for Marble">Release notes ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2024">
+<summary><b>2024</b><span class="preview">Multimodal AI, governance and tool use</span><span class="total">7 entries</span></summary>
+<table aria-label="AI milestones in 2024">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>OpenAI team</td><td>Sora research preview</td><td>Represented video as patches across space and time, allowing one model to generate clips of different lengths, shapes and resolutions.</td><td><a href="https://openai.com/index/video-generation-models-as-world-simulators/" aria-label="Research report for Sora research preview">Research report ↗</a></td><td class="award">—</td></tr>
+<tr><td>Google DeepMind</td><td>Gemini 1.5</td><td>Demonstrated that a model could locate and connect information across long videos, audio recordings and documents spanning millions of tokens.</td><td><a href="https://arxiv.org/abs/2403.05530" aria-label="Technical report for Gemini 1.5">Technical report ↗</a></td><td class="award">—</td></tr>
+<tr><td>Josh Abramson, Google DeepMind and Isomorphic Labs</td><td>AlphaFold 3</td><td>Extended structure prediction to complexes involving proteins, DNA, RNA and small molecules, showing how different molecules fit together.</td><td><a href="https://www.nature.com/articles/s41586-024-07487-w" aria-label="Original paper for AlphaFold 3">Original paper ↗</a></td><td class="award">—</td></tr>
+<tr><td>OpenAI team</td><td>GPT-4o</td><td>Trained one model across text, vision and audio so spoken conversations could preserve cues such as tone and respond with less delay.</td><td><a href="https://openai.com/index/hello-gpt-4o/" aria-label="Announcement for GPT-4o">Announcement ↗</a></td><td class="award">—</td></tr>
+<tr><td>European Parliament and Council of the European Union</td><td>EU Artificial Intelligence Act</td><td>Established a risk-based framework for AI in the EU, prohibiting certain practices and setting requirements for high-risk systems and general-purpose models.</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32024R1689" aria-label="Legislation for EU Artificial Intelligence Act">Legislation ↗</a></td><td class="award">—</td></tr>
+<tr><td>OpenAI team</td><td>OpenAI o1</td><td>Showed that spending more computation on reasoning before answering improved performance on difficult maths, science and coding tasks.</td><td><a href="https://openai.com/index/learning-to-reason-with-llms/" aria-label="Research report for OpenAI o1">Research report ↗</a></td><td class="award">—</td></tr>
+<tr><td>Anthropic</td><td>Model Context Protocol (MCP)</td><td>Introduced a common interface for connecting AI applications to data sources and tools, reducing the need for custom integrations.</td><td><a href="https://www.anthropic.com/news/model-context-protocol" aria-label="Announcement for Model Context Protocol (MCP)">Announcement ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2023">
+<summary><b>2023</b><span class="preview">Language models, computer vision and evaluation</span><span class="total">7 entries</span></summary>
+<table aria-label="AI milestones in 2023">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Hugo Touvron and the Meta AI team</td><td>LLaMA</td><td>Showed that a smaller language model trained on more text could outperform much larger models on several benchmarks.</td><td><a href="https://arxiv.org/abs/2302.13971" aria-label="Original paper for LLaMA">Original paper ↗</a></td><td class="award">—</td></tr>
+<tr><td>OpenAI team</td><td>GPT-4</td><td>Combined image and text inputs so users could ask questions about diagrams, photographs and documents.</td><td><a href="https://arxiv.org/abs/2303.08774" aria-label="Technical report for GPT-4">Technical report ↗</a></td><td class="award">—</td></tr>
+<tr><td>Alexander Kirillov and the Meta AI team</td><td>Segment Anything</td><td>Let people mark a point or draw a box to isolate an object in an image without training a new model for each object type.</td><td><a href="https://arxiv.org/abs/2304.02643" aria-label="Original paper for Segment Anything">Original paper ↗</a></td><td class="award">—</td></tr>
+<tr><td>Tim Dettmers, Artidoro Pagnoni, Ari Holtzman and Luke Zettlemoyer</td><td>QLoRA</td><td>Reduced the memory needed to fine-tune a language model by keeping its weights frozen at four bits and training small adapters.</td><td><a href="https://arxiv.org/abs/2305.14314" aria-label="Original paper for QLoRA">Original paper ↗</a></td><td class="award">—</td></tr>
+<tr><td>Rafael Rafailov and colleagues</td><td>Direct Preference Optimisation (DPO)</td><td>Trained models directly on pairs of preferred and rejected answers, removing the need to train a separate reward model.</td><td><a href="https://arxiv.org/abs/2305.18290" aria-label="Original paper for Direct Preference Optimisation (DPO)">Original paper ↗</a></td><td class="award">—</td></tr>
+<tr><td>Albert Jiang and the Mistral AI team</td><td>Mistral 7B</td><td>Combined grouped-query attention with a sliding window to reduce the cost of generating text and processing long sequences.</td><td><a href="https://arxiv.org/abs/2310.06825" aria-label="Original paper for Mistral 7B">Original paper ↗</a></td><td class="award">—</td></tr>
+<tr><td>Carlos Jimenez and colleagues</td><td>SWE-bench</td><td>Turned 2,294 real GitHub issues into a test of whether language models could fix software and pass the relevant tests.</td><td><a href="https://arxiv.org/abs/2310.06770" aria-label="Original paper for SWE-bench">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2022">
+<summary><b>2022</b><span class="preview">ChatGPT research preview</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 2022">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>OpenAI team</td><td>ChatGPT research preview</td><td>Made conversational language models widely accessible through an interface that supports follow-up questions.</td><td><a href="https://openai.com/index/chatgpt/" aria-label="Release notes for ChatGPT research preview">Release notes ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2021">
+<summary><b>2021</b><span class="preview">AlphaFold2</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 2021">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>John Jumper, Demis Hassabis and the DeepMind team</td><td>AlphaFold2</td><td>Demonstrated high-accuracy prediction of three-dimensional protein structures from amino-acid sequences.</td><td><a href="https://www.nature.com/articles/s41586-021-03819-2" aria-label="Original paper for AlphaFold2">Original paper ↗</a></td><td class="award"><a href="https://www.nobelprize.org/prizes/chemistry/2024/summary/">Nobel Prize in Chemistry</a> for Hassabis and Jumper (2024)</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2020">
+<summary><b>2020</b><span class="preview">GPT-3</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 2020">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Tom Brown and the OpenAI team</td><td>GPT-3</td><td>Showed that a large language model could perform many tasks from a few examples in a prompt without updating its weights.</td><td><a href="https://arxiv.org/abs/2005.14165" aria-label="Original paper for GPT-3">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2018">
+<summary><b>2018</b><span class="preview">Gender Shades</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 2018">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Joy Buolamwini and Timnit Gebru</td><td>Gender Shades</td><td>Measured substantial differences in error rates across gender and skin-tone groups in commercial gender classifiers.</td><td><a href="https://proceedings.mlr.press/v81/buolamwini18a.html" aria-label="Original paper for Gender Shades">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2017">
+<summary><b>2017</b><span class="preview">Attention Is All You Need</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 2017">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan Gomez, Łukasz Kaiser and Illia Polosukhin</td><td>Attention Is All You Need</td><td>Introduced the Transformer, using attention to model sequences and enabling more parallel training.</td><td><a href="https://arxiv.org/abs/1706.03762" aria-label="Original paper for Attention Is All You Need">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2016">
+<summary><b>2016</b><span class="preview">AlphaGo</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 2016">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>David Silver, Demis Hassabis and the DeepMind team</td><td>AlphaGo</td><td>Combined deep neural networks and tree search to defeat a professional Go player on a full-sized board.</td><td><a href="https://doi.org/10.1038/nature16961" aria-label="Original paper for AlphaGo">Original paper ↗</a></td><td class="award"><a href="https://www.nobelprize.org/prizes/chemistry/2024/summary/">Nobel Prize in Chemistry</a> for Hassabis (2024, for protein structure prediction)</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2014">
+<summary><b>2014</b><span class="preview">Generative Adversarial Nets</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 2014">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Ian Goodfellow and co-authors</td><td>Generative Adversarial Nets</td><td>Trained a generator and discriminator against each other to learn to produce samples resembling training data.</td><td><a href="https://arxiv.org/abs/1406.2661" aria-label="Original paper for Generative Adversarial Nets">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2012">
+<summary><b>2012</b><span class="preview">AlexNet</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 2012">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton</td><td>AlexNet</td><td>Showed that a deep convolutional network trained on GPUs could substantially improve ImageNet classification.</td><td><a href="https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html" aria-label="Original paper for AlexNet">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> (2018) and <a href="https://www.nobelprize.org/prizes/physics/2024/summary/">Nobel Prize in Physics</a> (2024) for Hinton</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2009">
+<summary><b>2009</b><span class="preview">ImageNet</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 2009">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li and Fei-Fei Li</td><td>ImageNet</td><td>Created a large labelled image dataset that enabled benchmarking of visual recognition at scale.</td><td><a href="https://doi.org/10.1109/CVPR.2009.5206848" aria-label="Original paper for ImageNet">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-2003">
+<summary><b>2003</b><span class="preview">A Neural Probabilistic Language Model</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 2003">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Yoshua Bengio, Réjean Ducharme, Pascal Vincent and Christian Jauvin</td><td>A Neural Probabilistic Language Model</td><td>Learned distributed word representations jointly with a model that predicts the next word.</td><td><a href="https://www.jmlr.org/papers/v3/bengio03a.html" aria-label="Original paper for A Neural Probabilistic Language Model">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> for Bengio (2018), shared with Hinton and LeCun</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1998">
+<summary><b>1998</b><span class="preview">Gradient-Based Learning Applied to Document Recognition</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1998">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Yann LeCun, Léon Bottou, Yoshua Bengio and Patrick Haffner</td><td>Gradient-Based Learning Applied to Document Recognition</td><td>Demonstrated convolutional networks in a practical system for reading handwritten documents and checks.</td><td><a href="https://doi.org/10.1109/5.726791" aria-label="Original paper for Gradient-Based Learning Applied to Document Recognition">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> for LeCun and Bengio (2018), shared with Hinton</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1997">
+<summary><b>1997</b><span class="preview">Long Short-Term Memory</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1997">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Sepp Hochreiter and Jürgen Schmidhuber</td><td>Long Short-Term Memory</td><td>Introduced a recurrent architecture that can learn dependencies across long sequences.</td><td><a href="https://doi.org/10.1162/neco.1997.9.8.1735" aria-label="Original paper for Long Short-Term Memory">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1988">
+<summary><b>1988</b><span class="preview">Probabilistic Reasoning in Intelligent Systems</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1988">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Judea Pearl</td><td>Probabilistic Reasoning in Intelligent Systems</td><td>Systematised graphical models and methods for reasoning under uncertainty.</td><td><a href="https://doi.org/10.1016/C2009-0-27609-4" aria-label="Book for Probabilistic Reasoning in Intelligent Systems">Book ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> (2011)</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1986">
+<summary><b>1986</b><span class="preview">Learning representations by back-propagating errors</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1986">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>David Rumelhart, Geoffrey Hinton and Ronald Williams</td><td>Learning representations by back-propagating errors</td><td>Demonstrated how propagating errors through layers lets neural networks learn internal representations.</td><td><a href="https://doi.org/10.1038/323533a0" aria-label="Original paper for Learning representations by back-propagating errors">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> (2018) and <a href="https://www.nobelprize.org/prizes/physics/2024/summary/">Nobel Prize in Physics</a> (2024) for Hinton</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1985">
+<summary><b>1985</b><span class="preview">Boltzmann machines</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1985">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>David Ackley, Geoffrey Hinton and Terrence Sejnowski</td><td>Boltzmann machines</td><td>Described a learning algorithm for stochastic networks with hidden units.</td><td><a href="https://doi.org/10.1016/S0364-0213(85)80012-4" aria-label="Original paper for Boltzmann machines">Original paper ↗</a></td><td class="award"><a href="https://www.nobelprize.org/prizes/physics/2024/summary/">Nobel Prize in Physics</a> (2024) and <a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> (2018) for Hinton</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1983">
+<summary><b>1983</b><span class="preview">Adaptive elements and reinforcement learning</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1983">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Andrew Barto, Richard Sutton and Charles Anderson</td><td>Adaptive elements and reinforcement learning</td><td>Showed how a learning controller could balance a pole using evaluative feedback.</td><td><a href="https://doi.org/10.1109/TSMC.1983.6313077" aria-label="Original paper for Adaptive elements and reinforcement learning">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> for Barto and Sutton (2024)</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1982">
+<summary><b>1982</b><span class="preview">Hopfield network</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1982">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>John Hopfield</td><td>Hopfield network</td><td>Showed how a recurrent network could recover a stored pattern from partial or noisy input.</td><td><a href="https://doi.org/10.1073/pnas.79.8.2554" aria-label="Original paper for Hopfield network">Original paper ↗</a></td><td class="award"><a href="https://www.nobelprize.org/prizes/physics/2024/summary/">Nobel Prize in Physics</a> (2024)</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1979">
+<summary><b>1979</b><span class="preview">Gödel, Escher, Bach</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1979">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Douglas Hofstadter</td><td>Gödel, Escher, Bach</td><td>Explored self-reference and strange loops as ideas for understanding minds and machines.</td><td><a href="https://www.pulitzer.org/winners/douglas-r-hofstadter" aria-label="Pulitzer citation for Gödel, Escher, Bach">Pulitzer citation ↗</a></td><td class="award"><a href="https://www.pulitzer.org/winners/douglas-r-hofstadter">Pulitzer Prize</a> for General Nonfiction (1980)</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1966">
+<summary><b>1966</b><span class="preview">ELIZA</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1966">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Joseph Weizenbaum</td><td>ELIZA</td><td>Demonstrated how scripted pattern matching could sustain a text conversation.</td><td><a href="https://doi.org/10.1145/365153.365168" aria-label="Original paper for ELIZA">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1959">
+<summary><b>1959</b><span class="preview">Machine Learning Using the Game of Checkers</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1959">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Arthur Samuel</td><td>Machine Learning Using the Game of Checkers</td><td>Demonstrated that a program could improve at checkers from experience and self-play.</td><td><a href="https://doi.org/10.1147/rd.33.0210" aria-label="Original paper for Machine Learning Using the Game of Checkers">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1958">
+<summary><b>1958</b><span class="preview">The Perceptron</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1958">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Frank Rosenblatt</td><td>The Perceptron</td><td>Described a trainable model for pattern recognition using adjustable weights.</td><td><a href="https://doi.org/10.1037/h0042519" aria-label="Original paper for The Perceptron">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1956">
+<summary><b>1956</b><span class="preview">Logic Theorist</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1956">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Allen Newell, Herbert A. Simon and J. C. Shaw</td><td>Logic Theorist</td><td>Used heuristic search to prove theorems in symbolic logic.</td><td><a href="https://doi.org/10.1109/TIT.1956.1056797" aria-label="Original paper for Logic Theorist">Original paper ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> for Newell and Simon (1975). <a href="https://www.nobelprize.org/prizes/economic-sciences/1978/summary/">Nobel Memorial Prize in Economic Sciences</a> for Simon (1978).</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1955">
+<summary><b>1955</b><span class="preview">Dartmouth AI proposal</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1955">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon</td><td>Dartmouth AI proposal</td><td>Named an AI research programme and set out the agenda for the 1956 Dartmouth workshop.</td><td><a href="https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html" aria-label="Original proposal for Dartmouth AI proposal">Original proposal ↗</a></td><td class="award"><a href="https://amturing.acm.org/byyear.cfm">Turing Award</a> for Minsky (1969) and McCarthy (1971)</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1950">
+<summary><b>1950</b><span class="preview">Computing Machinery and Intelligence</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1950">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Alan Turing</td><td>Computing Machinery and Intelligence</td><td>Proposed the imitation game as a behavioural test for machine intelligence.</td><td><a href="https://doi.org/10.1093/mind/LIX.236.433" aria-label="Original paper for Computing Machinery and Intelligence">Original paper ↗</a></td><td class="award">OBE (1946)</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1943">
+<summary><b>1943</b><span class="preview">A Logical Calculus of the Ideas Immanent in Nervous Activity</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1943">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Warren McCulloch and Walter Pitts</td><td>A Logical Calculus of the Ideas Immanent in Nervous Activity</td><td>Showed how networks of idealised threshold neurons can implement logical operations.</td><td><a href="https://doi.org/10.1007/BF02478259" aria-label="Original paper for A Logical Calculus of the Ideas Immanent in Nervous Activity">Original paper ↗</a></td><td class="award">—</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1936">
+<summary><b>1936</b><span class="preview">On Computable Numbers</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1936">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Alan Turing</td><td>On Computable Numbers</td><td>Defined an abstract model of computation and showed that the general decision problem is unsolvable.</td><td><a href="https://doi.org/10.1112/plms/s2-42.1.230" aria-label="Original paper for On Computable Numbers">Original paper ↗</a></td><td class="award">OBE (1946)</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1931">
+<summary><b>1931</b><span class="preview">Incompleteness theorems</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1931">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Kurt Gödel</td><td>Incompleteness theorems</td><td>Showed that a consistent, effectively axiomatized system strong enough for arithmetic contains statements it cannot prove.</td><td><a href="https://doi.org/10.1007/BF01700692" aria-label="Original paper for Incompleteness theorems">Original paper ↗</a></td><td class="award">Albert Einstein Award (1951)</td></tr>
+</tbody></table>
+</details>
+<details class="year" id="year-1859">
+<summary><b>1859</b><span class="preview">The Riemann Hypothesis</span><span class="total">1 entry</span></summary>
+<table aria-label="AI milestones in 1859">
+<thead><tr><th scope="col">Scientist or team</th><th scope="col">Work</th><th scope="col">Major contribution</th><th scope="col">Reference</th><th scope="col">Selected prizes</th></tr></thead>
+<tbody>
+<tr><td>Bernhard Riemann</td><td>The Riemann Hypothesis</td><td>Conjectured that every nontrivial zero of the Riemann zeta function has real part ½. The conjecture connects the zeros of the zeta function to how regularly prime numbers are distributed.</td><td><a href="https://www.claymath.org/collections/riemanns-1859-manuscript/">Original manuscript ↗</a></td><td><a href="https://www.claymath.org/millennium/riemann-hypothesis/">Millennium Prize Problem ↗</a></td></tr>
+</tbody></table>
+</details>
+</div>
+<script>
+const timeline = document.getElementById('timeline');
+const years = Array.from(timeline.children);
+const expand = document.getElementById('expand');
+const order = document.getElementById('order');
+order.hidden = expand.hidden = false;
+function updateLabel() {
+  expand.textContent = years.every(year => year.open) ? 'Collapse all' : 'Expand all';
+}
+years.forEach(year => year.addEventListener('toggle', updateLabel));
+expand.onclick = () => {
+  const open = !years.every(year => year.open);
+  years.forEach(year => year.open = open);
+  updateLabel();
+};
+order.onclick = () => {
+  timeline.append(...years.reverse());
+  order.textContent = years[0].id === 'year-1859' ? 'Newest first' : 'Oldest first';
+};
+let saved;
+window.addEventListener('beforeprint', () => {
+  saved = years.filter(year => !year.open);
+  saved.forEach(year => year.open = true);
+});
+window.addEventListener('afterprint', () => saved?.forEach(year => year.open = false));
+</script>
 <p class="award">A dash indicates that no award is listed for the entry.</p>
 </main></body></html>
